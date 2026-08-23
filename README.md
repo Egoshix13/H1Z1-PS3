@@ -2,7 +2,7 @@
 
 An unofficial C# server implementation for the 2017 H1Z1: King of the Kill
 Preseason 3 client, built for preservation, research, and community
-development.
+development. There are still many bugs and issues but I am no longer going to work on it.
 
 
 
