@@ -4,6 +4,12 @@ An unofficial C# server implementation for the 2017 H1Z1: King of the Kill
 Preseason 3 client, built for preservation, research, and community
 development.
 
+
+
+https://github.com/user-attachments/assets/57b5035f-99f7-4f60-bf2e-95d55b8d7e9d
+
+
+
 This is an alpha focused on local solo play. Airdrops, spectator mode,
 duo/fives groups, daily challenges and a real voice service are not complete.
 
