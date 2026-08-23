@@ -9,6 +9,9 @@ development.
 https://github.com/user-attachments/assets/57b5035f-99f7-4f60-bf2e-95d55b8d7e9d
 
 
+Full youtube video here: https://www.youtube.com/watch?v=xYZ_iCj9jV4
+
+
 
 This is an alpha focused on local solo play. Airdrops, spectator mode,
 duo/fives groups, daily challenges and a real voice service are not complete.
