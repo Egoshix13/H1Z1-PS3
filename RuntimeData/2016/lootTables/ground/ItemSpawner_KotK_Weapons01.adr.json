@@ -1,0 +1,28 @@
+{
+  "type": "ground",
+  "spawnChance": 18,
+  "pools": [
+    {
+      "conditions": [],
+      "entries": [
+        { "type": "empty", "weight": 120 },
+        { "item": 10, "weight": 30, "count": { "min": 1, "max": 1 } },
+        { "item": 2229, "weight": 30, "count": { "min": 1, "max": 1 } },
+        { "item": 1374, "weight": 32, "count": { "min": 1, "max": 1 } },
+        { "item": 1373, "weight": 12, "count": { "min": 1, "max": 1 } },
+        { "item": 1718, "weight": 14, "count": { "min": 1, "max": 1 } },
+        { "item": 2, "weight": 16, "count": { "min": 1, "max": 1 } },
+        { "item": 1997, "weight": 16, "count": { "min": 1, "max": 1 } },
+        { "item": 2246, "weight": 6, "count": { "min": 1, "max": 1 } },
+        { "item": 1429, "weight": 28, "count": { "min": 5, "max": 15 } },
+        { "item": 2325, "weight": 28, "count": { "min": 5, "max": 15 } },
+        { "item": 1511, "weight": 26, "count": { "min": 4, "max": 8 } },
+        { "item": 1469, "weight": 10, "count": { "min": 3, "max": 8 } },
+        { "item": 1428, "weight": 12, "count": { "min": 5, "max": 15 } },
+        { "item": 1998, "weight": 12, "count": { "min": 5, "max": 15 } },
+        { "item": 1719, "weight": 8, "count": { "min": 4, "max": 8 } },
+        { "item": 112, "weight": 5, "count": { "min": 2, "max": 4 } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "targetId": "h1z1-kotk-0.23.4.161178-protocol1087",
+  "title": "H1Z1 King of the Kill Preseason 3 compatibility target",
+  "client": {
+    "build": "0.23.4.161178",
+    "protocol": "clientprotocol-1087",
+    "loginUdp": "loginudp-11",
+    "executable": {
+      "path": "H1Z1.exe",
+      "length": 54908352,
+      "hashMode": "binary",
+      "sha256": "a03e8f6d7d5db772ea2b94aa17f8d2849b1127c5c249cc8cb3bb6bd2df98a112"
+    }
+  },
+  "scope": {
+    "product": "king-of-the-kill",
+    "map": "z2",
+    "season": "preseason-3",
+    "certificationPlaylist": "solo",
+    "plannedPlaylists": [
+      "duo",
+      "fives"
+    ],
+    "excludedSystems": [
+      "just-survive-base-building",
+      "just-survive-crafting",
+      "live-daybreak-commerce"
+    ]
+  },
+  "serverAssets": [
+    {
+      "path": "Data/loginReply.bin",
+      "length": 15818,
+      "hashMode": "binary",
+      "sha256": "53da10a14b3248fa49bfb2cf667b8d81e5e3b73df0aa9c2486b882c23adaf9c3"
+    },
+    {
+      "path": "Data/itemDefinitions.json",
+      "length": 80929,
+      "hashMode": "text-lf",
+      "sha256": "d388116a9b32fa4ec9eaf8546902c0e69cde4b8151a08bc0a6843489666b645b"
+    },
+    {
+      "path": "Data/client/ClientItemDefinitions_1087.txt",
+      "length": 441572,
+      "hashMode": "binary",
+      "sha256": "a790e8b3b66968f5100e5ceb4e924120dfb28ffe94aecc666dd264dd47597a99"
+    },
+    {
+      "path": "Data/client/client_adr_index.txt",
+      "length": 125920,
+      "hashMode": "binary",
+      "sha256": "6f4812d68606379b323d01ee2c125aa1402fd1e68cf8707450eb4a51ddf1a7f6"
+    },
+    {
+      "path": "Data/client/Models_1087.txt",
+      "length": 89511,
+      "hashMode": "binary",
+      "sha256": "b6302bedfbefa23001f89b3d42a155aed7f3d4cd4d2af7eb7a3db8be18eed7b2"
+    },
+    {
+      "path": "Data/weaponDefinitionSchema.json",
+      "length": 18797,
+      "hashMode": "text-lf",
+      "sha256": "64fb7a83c42a120ea153d85bd77dcaf8072d6c8042e1b579f599ade2e2120968"
+    },
+    {
+      "path": "Data/weaponDefinitions.json",
+      "length": 944160,
+      "hashMode": "text-lf",
+      "sha256": "e67e1accc4150a734bdca90c434100ffd9c498162d4d6422bbfa015c3a8a9a44"
+    },
+    {
+      "path": "Data/capturedWeaponDefinitions.bin",
+      "length": 41281,
+      "hashMode": "binary",
+      "sha256": "28217b5228868d6c629b822ef5e3d8d29117594555d761bd2fe9295bfff1cf3e"
+    },
+    {
+      "path": "Data/projectileDefinitionSchema.json",
+      "length": 5043,
+      "hashMode": "text-lf",
+      "sha256": "90efe085e2122609f9a7c62f1deb9b0441267037b38d6639a181b81821ce73e4"
+    },
+    {
+      "path": "Data/projectileDefinitions.json",
+      "length": 288646,
+      "hashMode": "text-lf",
+      "sha256": "c95d1247d5593ad3c20196d2526ea81644ff97804be10713a62ade6b7a67f7c3"
+    },
+    {
+      "path": "Data/itemClassDefinitionSchema.json",
+      "length": 1306,
+      "hashMode": "text-lf",
+      "sha256": "ea8a56e2127caee520f2cc54ba42f9178d83f1712923df643699496306b4ea91"
+    },
+    {
+      "path": "Data/itemClassDefinitions.json",
+      "length": 18996,
+      "hashMode": "text-lf",
+      "sha256": "fafab8252276c53ffc975e04516eda7cfc70161bb77baf49a271e0f582fb0e59"
+    },
+    {
+      "path": "Data/capturedDynamicAppearance.bin",
+      "length": 664385,
+      "hashMode": "binary",
+      "sha256": "cc34c416b19f90fa15d6ca7656061a9575ca6a00316fd981fc96ec98c559b00f"
+    },
+    {
+      "path": "Data/kotk/kotk2017-loot.json",
+      "length": 42438,
+      "hashMode": "text-lf",
+      "sha256": "d2f9e7f64f1cf2be70dc62ffc7bd0e1ffaeeb96b1ae09abb96b97174fa840229"
+    },
+    {
+      "path": "Data/kotk/reference-loot-census.json",
+      "length": 6446,
+      "hashMode": "text-lf",
+      "sha256": "c3068de323244a25573684a06b6a9289c946371c38081a9cdbf381bbedf12cd7"
+    },
+    {
+      "path": "Data/kotk/kotk2017-ground-set.json",
+      "length": 20412,
+      "hashMode": "text-lf",
+      "sha256": "28b96bba9998b27cf7bf454bb12dfc8c50bd8231d0e8bdbb3fbba3ff96eb0bc4"
+    },
+    {
+      "path": "Data/kotk/staging-props.json",
+      "length": 198536,
+      "hashMode": "text-lf",
+      "sha256": "f3ce3667b1fbe05716d260a57b6d72e03b2e5c5a217c3ca1b06e451dc95de88b"
+    },
+    {
+      "path": "Data/kotk/z2-water.json",
+      "length": 37557,
+      "hashMode": "text-lf",
+      "sha256": "c0fe087fd0214350839137d183327d3f50bd5832176761a4d868bd4c09a24d21"
+    },
+    {
+      "path": "Data/kotk/z2-destructibles.json",
+      "length": 2239127,
+      "hashMode": "text-lf",
+      "sha256": "53ed89318a716578d781e7f4b4a28426e6265b49b02236c02cbd1fb3489d772d"
+    }
+  ]
+}

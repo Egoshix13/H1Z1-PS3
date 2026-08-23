@@ -1,0 +1,12 @@
+#*SLOT_ID^SLOT_TYPE_ID^SLOT_NAME_ID^SLOT_DESCRIPTION_ID^SLOT_ICON_ID^STATIC_VIEW_LOCATION^SELECT_PREVIEW_ONLY^
+1^1^979^0^1190^kotkappearancegearhead^0^
+2^1^981^0^1184^kotkappearancegearchest^0^
+3^1^13626^0^1183^kotkappearancegearback^0^
+4^1^983^0^1188^kotkappearancegearfeet^0^
+5^1^982^0^1193^kotkappearancegearlegs^0^
+6^1^980^0^1189^kotkappearancegearhands^0^
+8^1^11138^0^1187^kotkappearancegearface^0^
+9^1^12010^0^1186^kotkappearancegeareyes^0^
+10^1^11162^0^1185^kotkappearancegearbodyarmor^1^
+11^2^12060^0^1195^kotkappearanceweaponsguns^1^
+12^2^13944^0^1194^kotkappearanceweaponsmelee^1^

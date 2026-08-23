@@ -1,0 +1,18 @@
+{
+  "type": "ground",
+  "spawnChance": 60,
+  "pools": [
+    {
+      "conditions": [],
+      "entries": [
+        { "item": 1429, "weight": 25, "count": { "min": 5, "max": 15 } },
+        { "item": 2325, "weight": 25, "count": { "min": 5, "max": 15 } },
+        { "item": 1511, "weight": 20, "count": { "min": 4, "max": 8 } },
+        { "item": 1428, "weight": 15, "count": { "min": 6, "max": 12 } },
+        { "item": 1998, "weight": 15, "count": { "min": 6, "max": 12 } },
+        { "item": 1719, "weight": 10, "count": { "min": 4, "max": 8 } },
+        { "item": 1469, "weight": 10, "count": { "min": 3, "max": 8 } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+ "source": "Measured reference implementation: createLootThreaded() on a fresh Z2 BATTLE_ROYALE world, 3 independent boots",
+ "generatedBy": "loot-oracle.js + make-parity-baseline.py",
+ "boots": 3,
+ "when": [
+  "2026-08-21T19:54:47.912Z",
+  "2026-08-21T19:54:55.439Z",
+  "2026-08-21T19:55:00.866Z"
+ ],
+ "totalItems": {
+  "min": 19588,
+  "mean": 19685.7,
+  "max": 19840
+ },
+ "distinctItemIds": 34,
+ "stackUnits": {
+  "min": 64646,
+  "mean": 65163.7,
+  "max": 65540
+ },
+ "ammoToGun": {
+  "min": 1.2795,
+  "mean": 1.3,
+  "max": 1.2915
+ },
+ "roomDensityMean": {
+  "min": 2.415,
+  "mean": 2.4,
+  "max": 2.438
+ },
+ "categorySharePercent": {
+  "ammo": {
+   "min": 30.57,
+   "mean": 30.8,
+   "max": 31.163
+  },
+  "armour": {
+   "min": 1.275,
+   "mean": 1.3,
+   "max": 1.332
+  },
+  "backpack": {
+   "min": 10.933,
+   "mean": 11.2,
+   "max": 11.364
+  },
+  "helmet": {
+   "min": 4.819,
+   "mean": 5.0,
+   "max": 5.156
+  },
+  "med": {
+   "min": 23.837,
+   "mean": 24.3,
+   "max": 24.642
+  },
+  "throwable": {
+   "min": 3.221,
+   "mean": 3.4,
+   "max": 3.469
+  },
+  "weapon": {
+   "min": 23.755,
+   "mean": 23.9,
+   "max": 24.158
+  }
+ },
+ "byGroundTable": {
+  "ItemSpawnerHospital.adr": {
+   "min": 188,
+   "mean": 194.7,
+   "max": 208
+  },
+  "ItemSpawner_BattleRoyale_Ammo01.adr": {
+   "min": 34,
+   "mean": 41.0,
+   "max": 46
+  },
+  "ItemSpawner_BattleRoyale_FirstAidKit01.adr": {
+   "min": 1,
+   "mean": 1.0,
+   "max": 1
+  },
+  "ItemSpawner_KotK_Backpack01.adr": {
+   "min": 2146,
+   "mean": 2207.0,
+   "max": 2249
+  },
+  "ItemSpawner_KotK_FirstAidKit01.adr": {
+   "min": 2646,
+   "mean": 2720.0,
+   "max": 2797
+  },
+  "ItemSpawner_KotK_Gear01.adr": {
+   "min": 8392,
+   "mean": 8484.0,
+   "max": 8533
+  },
+  "ItemSpawner_KotK_Weapons01.adr": {
+   "min": 6018,
+   "mean": 6038.0,
+   "max": 6075
+  }
+ },
+ "byItem": {
+  "2": {
+   "min": 866,
+   "mean": 892.3,
+   "max": 914
+  },
+  "10": {
+   "min": 607,
+   "mean": 631.3,
+   "max": 645
+  },
+  "24": {
+   "min": 2895,
+   "mean": 3019.7,
+   "max": 3110
+  },
+  "65": {
+   "min": 166,
+   "mean": 181.7,
+   "max": 202
+  },
+  "78": {
+   "min": 1756,
+   "mean": 1773.0,
+   "max": 1784
+  },
+  "112": {
+   "min": 98,
+   "mean": 104.0,
+   "max": 109
+  },
+  "1373": {
+   "min": 229,
+   "mean": 249.3,
+   "max": 263
+  },
+  "1374": {
+   "min": 641,
+   "mean": 653.3,
+   "max": 665
+  },
+  "1428": {
+   "min": 1048,
+   "mean": 1069.7,
+   "max": 1090
+  },
+  "1429": {
+   "min": 1009,
+   "mean": 1035.0,
+   "max": 1076
+  },
+  "1469": {
+   "min": 183,
+   "mean": 208.0,
+   "max": 251
+  },
+  "1511": {
+   "min": 863,
+   "mean": 911.7,
+   "max": 948
+  },
+  "1602": {
+   "min": 241,
+   "mean": 260.0,
+   "max": 283
+  },
+  "1718": {
+   "min": 580,
+   "mean": 604.7,
+   "max": 621
+  },
+  "1719": {
+   "min": 552,
+   "mean": 581.3,
+   "max": 611
+  },
+  "1997": {
+   "min": 861,
+   "mean": 897.3,
+   "max": 950
+  },
+  "1998": {
+   "min": 1071,
+   "mean": 1097.3,
+   "max": 1129
+  },
+  "2112": {
+   "min": 205,
+   "mean": 222.3,
+   "max": 236
+  },
+  "2113": {
+   "min": 153,
+   "mean": 158.3,
+   "max": 164
+  },
+  "2115": {
+   "min": 148,
+   "mean": 158.3,
+   "max": 166
+  },
+  "2116": {
+   "min": 140,
+   "mean": 146.0,
+   "max": 152
+  },
+  "2117": {
+   "min": 139,
+   "mean": 149.7,
+   "max": 170
+  },
+  "2121": {
+   "min": 526,
+   "mean": 553.3,
+   "max": 569
+  },
+  "2124": {
+   "min": 532,
+   "mean": 559.0,
+   "max": 581
+  },
+  "2169": {
+   "min": 294,
+   "mean": 313.0,
+   "max": 328
+  },
+  "2170": {
+   "min": 286,
+   "mean": 314.7,
+   "max": 336
+  },
+  "2172": {
+   "min": 348,
+   "mean": 361.0,
+   "max": 371
+  },
+  "2229": {
+   "min": 590,
+   "mean": 653.3,
+   "max": 690
+  },
+  "2235": {
+   "min": 119,
+   "mean": 134.0,
+   "max": 145
+  },
+  "2236": {
+   "min": 157,
+   "mean": 179.7,
+   "max": 196
+  },
+  "2237": {
+   "min": 167,
+   "mean": 171.0,
+   "max": 174
+  },
+  "2246": {
+   "min": 122,
+   "mean": 130.0,
+   "max": 142
+  },
+  "2271": {
+   "min": 252,
+   "mean": 255.3,
+   "max": 261
+  },
+  "2325": {
+   "min": 1048,
+   "mean": 1057.0,
+   "max": 1062
+  }
+ },
+ "groundTableSpawnChance": {
+  "GasStation": 100,
+  "ItemSpawnerCommercial_Tier00.adr": 20,
+  "ItemSpawnerFarm.adr": 40,
+  "ItemSpawnerHospital.adr": 50,
+  "ItemSpawnerIndustrial_Tier00.adr": 15,
+  "ItemSpawnerRare_Tier00.adr": 15,
+  "ItemSpawnerResidential_Tier00.adr": 20,
+  "ItemSpawnerWorld_Tier00.adr": 20,
+  "ItemSpawner_AmmoBox02.adr": 20,
+  "ItemSpawner_AmmoBox02_12GaShotgun.adr": 40,
+  "ItemSpawner_AmmoBox02_1911.adr": 20,
+  "ItemSpawner_AmmoBox02_308Rifle.adr": 40,
+  "ItemSpawner_AmmoBox02_M16A4.adr": 40,
+  "ItemSpawner_BackpackOnGround001.adr": 8,
+  "ItemSpawner_BattleRoyale_Ammo01.adr": 60,
+  "ItemSpawner_BattleRoyale_FirstAidKit01.adr": 100,
+  "ItemSpawner_CannedFood.adr": 20,
+  "ItemSpawner_Clothes_BaseballCap.adr": 20,
+  "ItemSpawner_Clothes_Beanie.adr": 20,
+  "ItemSpawner_Clothes_FoldedShirt.adr": 20,
+  "ItemSpawner_Clothes_Helmet_Tactical_ChipsScratches.adr": 10,
+  "ItemSpawner_Clothes_MotorcycleHelmet.adr": 10,
+  "ItemSpawner_FirstAidKit.adr": 5,
+  "ItemSpawner_GasCan01.adr": 25,
+  "ItemSpawner_KotK_Backpack01.adr": 25,
+  "ItemSpawner_KotK_FirstAidKit01.adr": 30,
+  "ItemSpawner_KotK_Gear01.adr": 12,
+  "ItemSpawner_KotK_Weapons01.adr": 18,
+  "ItemSpawner_Log01.adr": 50,
+  "ItemSpawner_WaterContainer_Small_Purified.adr": 10,
+  "ItemSpawner_Weapon_45Auto.adr": 20,
+  "ItemSpawner_Weapon_Bat01.adr": 10,
+  "ItemSpawner_Weapon_Bat02.adr": 10,
+  "ItemSpawner_Weapon_Bow.adr": 20,
+  "ItemSpawner_Weapon_ClawHammer01.adr": 20,
+  "ItemSpawner_Weapon_CombatKnife01.adr": 20,
+  "ItemSpawner_Weapon_Crowbar01.adr": 35,
+  "ItemSpawner_Weapon_FireAxe01.adr": 20,
+  "ItemSpawner_Weapon_GrenadeFlashbang.adr": 20,
+  "ItemSpawner_Weapon_GrenadeGas.adr": 20,
+  "ItemSpawner_Weapon_GrenadeHE.adr": 20,
+  "ItemSpawner_Weapon_GrenadeSmoke.adr": 20,
+  "ItemSpawner_Weapon_Guitar01.adr": 20,
+  "ItemSpawner_Weapon_Hatchet01.adr": 20,
+  "ItemSpawner_Weapon_M16A4.adr": 40,
+  "ItemSpawner_Weapon_M24.adr": 50,
+  "ItemSpawner_Weapon_M9Auto.adr": 20,
+  "ItemSpawner_Weapon_Machete01.adr": 20,
+  "ItemSpawner_Weapon_Pipe01.adr": 20,
+  "ItemSpawner_Weapon_PumpShotgun01.adr": 40,
+  "ItemSpawner_Weapon_WoodAxe01.adr": 20,
+  "ItemSpawner_Z1_MilitaryBase_Hangar.adr": 20,
+  "ItemSpawner_Z1_MilitaryBase_MotorPool.adr": 50,
+  "ItemSpawner_Z1_MilitaryBase_Tents1.adr": 50,
+  "ItemSpawner_Z1_MilitaryBase_Tents2.adr": 10
+ },
+ "lootRespawnTimerMsConfig": 1200000,
+ "lootDespawnTimerMs": 2400000,
+ "itemDespawnTimerMs": 600000,
+ "lootablePropCount": 0
+}

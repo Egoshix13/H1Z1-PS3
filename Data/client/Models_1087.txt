@@ -1,0 +1,1095 @@
+#*ID^MODEL_FILE_NAME^RACE_ID^SCALE^DESCRIPTION^GENDER^AGE^DESCRIPTOR^MATERIAL_TYPE^WATER_DISPLACEMENT^TELEPORT_EFFECT_ID^CAMERA_DISTANCE^CAMERA_ANGLE^IS_VALID_FOR_PC^
+1^RoadFlare_Base.adr^0^1^Flare^0^0^^56^0^0^0^0^0^
+2^Common_Props_Meat_MeatRaw.adr^0^1^Raw Meat^0^0^^5^0^0^0^0^0^
+3^Common_Props_Meat_MeatCooked.adr^0^1^Cooked Meat^0^0^^5^0^0^0^0^0^
+4^Common_Props_Meat_MeatRotten.adr^0^1^Spoiled Meat^0^0^^5^0^0^0^0^0^
+5^Common_Props_Meat_MeatBurnt.adr^0^1^Burnt Meat^0^0^^5^0^0^0^0^0^
+6^Common_Props_Bandages_ClothScrap.adr^0^1^Cloth Scrap^0^0^^57^0^0^0^0^0^
+7^Common_Props_CannedFood_Coffee.adr^0^1^Canned Coffee^0^0^^2^0^0^0^0^0^
+8^Common_Props_CharcoaBag01.adr^0^1^Charcoal Bag^0^0^^2^0^0^0^0^0^
+9^Common_Props_BurlapBag.adr^0^1^Burlap Bag^0^0^^57^0^0^0^0^0^
+10^Common_Props_AmmoBox02.adr^0^1^Generic Ammo Box^0^0^^0^0^0^0^0^0^
+11^Common_Props_MetalSheet.adr^0^1^Metal Sheet^0^0^^2^0^0^0^0^0^
+12^Common_Props_SmallMetalPipe.adr^0^1^Metal Pipe^0^0^^2^0^0^0^0^0^
+13^Weapon_Pistol_45Auto.adr^0^1^Pistol^0^0^^2^0^0^0^0^0^
+14^Weapons_PumpShotgun01.adr^0^1^Shotgun^0^0^^2^0^0^0^0^0^
+15^Common_Props_FertilizerBag01.adr^0^1^Saltpeter^0^0^^5^0^0^0^0^0^
+16^Common_Props_GunpowderContainer01.adr^0^1^Gunpowder^0^0^^5^0^0^0^0^0^
+17^Weapon_Pistol_45Auto_OnGround.adr^0^1^NPC Spawn 45 Pistol^0^0^^2^0^0^0^0^0^
+18^Weapons_Crowbar01_OnGround.adr^0^1^NPC Spawn Crowbar^0^0^^2^0^0^0^0^0^
+19^Common_Props_Bedroom_Blanket01.adr^0^1^Blanket^0^0^^57^0^0^0^0^0^
+20^Common_Structures_ModularWall_Wall5m.adr^0^1^Wall^0^0^^2^0^0^0^0^0^
+21^Weapons_CombatKnife01_OnGround.adr^0^1^Weapons_CombatKnife01_OnGround^0^0^^2^0^0^0^0^0^
+22^Weapon_Hatchet01_OnGround.adr^0^1^NPC Spawn Hatchet^0^0^^2^0^0^0^0^0^
+23^Weapon_M16A4_OnGround.adr^0^1^NPC Spawn Assault Rifle^0^0^^2^0^0^0^0^0^
+24^Weapons_Machete01_OnGround.adr^0^1^NPC Spawn Machete^0^0^^2^0^0^0^0^0^
+25^RoadFlare_Base_OnGround.adr^0^1^NPC Spawn Road Flare^0^0^^0^0^0^0^0^0^
+26^Weapon_Torch_OnGround.adr^0^1^NPC Spawn Torch^0^0^^5^0^0^0^0^0^
+27^Weapon_WoodAxe01_OnGround.adr^0^1^NPC Spawn Wood Axe^0^0^^2^0^0^0^0^0^
+28^Common_Props_BarbedWire.adr^0^1^Barbed Wire^0^0^^2^0^0^0^0^0^
+29^Common_Props_MetalBits.adr^0^1^Metal_Bits^0^0^^5^0^0^0^0^0^
+30^Common_Props_MetalScrap.adr^0^1^Scrap_Metal^0^0^^5^0^0^0^0^0^
+31^Normandy_Flora_Radial_Twig01.adr^0^1^Flora_Twig^0^0^^5^0^0^0^0^0^
+32^Normandy_Flora_Radial_Grass01.adr^0^1^Flora_Grass^0^0^^5^0^0^0^0^0^
+33^InvisibleTriangle.adr^1^1^^0^0^^0^0^0^0^0^0^
+34^Common_Props_RabbitTrap_Open.adr^0^1^Open Rabbit Trap^0^0^^5^0^0^0^0^0^
+35^Common_Props_RabbitTrap_Closed.adr^0^1^Closed Rabbit Trap^0^0^^5^0^0^0^0^0^
+36^Common_Props_Furnace.adr^0^1^Furnace^0^0^^5^0^0^0^0^0^
+37^Common_Structures_Boards.adr^0^1^Wood Board^0^0^^5^0^0^0^0^0^
+38^Common_Structures_MetalBoard.adr^0^1^Metal Board^0^0^^2^0^0^0^0^0^
+39^Common_Props_Barricade_Wood01.adr^0^1^Wooden.Barricade^0^0^^5^0^0^0^0^0^
+40^Common_Props_Barricade_Wood02.adr^0^1^Wooden.Barricade.Worn^0^0^^5^0^0^0^0^0^
+41^Weapons_Bat01.adr^0^1^Aluminum Baseball Bat^0^0^^2^0^0^0^0^0^
+42^Weapons_Bat01_OnGround.adr^0^1^NPC Spawn Aluminum Baseball Bat^0^0^^2^0^0^0^0^0^
+43^Common_Props_BarbedWire_Posts.adr^0^1^Barbed Wire With Posts^0^0^^2^0^0^0^0^0^
+44^Common_Props_Plants_Ivy01.adr^0^1^Tall Ivy^0^0^^5^0^0^0^0^0^
+45^Common_Props_Plants_Ivy02.adr^0^1^Short Ivy^0^0^^5^0^0^0^0^0^
+46^Common_Structures_Carport01.adr^0^1^Carport^0^0^^5^0^0^0^0^0^
+47^Common_Structures_Farm_Shed01.adr^0^1^Metal Shed^0^0^^2^0^0^0^0^0^
+48^Common_Structures_PlayerBuilt_DirtFoundation20m.adr^0^1^Dirt Foundation Player Built^0^0^^10^0^0^0^0^0^
+49^Common_Structures_PlayerBuilt_PlywoodMetalGate.adr^0^1^Metal Gate Player Built^0^0^^2^0^0^0^0^0^
+50^Common_Structures_PlayerBuilt_PlywoodMetalWall.adr^0^1^Metal Wall Player Built^0^0^^2^0^0^0^0^0^
+51^Common_Structures_PlayerBuilt_Structure5mx5m.adr^0^1^Structure Player Built^0^0^^2^0^0^0^0^0^
+52^Common_Structures_PlayerBuilt_Structure5mx10m.adr^0^1^Large Structure Player Built^0^0^^2^0^0^0^0^0^
+53^Common_Structures_PlayerBuilt_StructureStairs.adr^0^1^Structure Stairs Player Built^0^0^^2^0^0^0^0^0^
+54^Common_Props_Tarp.adr^0^1^Tarp^0^0^^5^0^0^0^0^0^
+55^Common_Structures_PlayerBuilt_RainCatcher.adr^0^1^Rain Catcher^0^0^^5^0^0^0^0^0^
+56^Common_Props_SpikeTrap.adr^0^1^Wood Spikes^0^0^^5^0^0^0^0^0^
+57^Common_Props_Chest.adr^0^1^Chest^0^0^^5^0^0^0^0^0^
+58^Weapon_Flashlight_Military_OnGround.adr^0^1^Flashlight Military On Ground^0^0^^55^0^0^0^0^0^
+59^Common_Props_CropCorn_01.adr^0^1^Corn Sapling^0^0^^7^0^0^0^0^0^
+60^Common_Props_CropCorn_02.adr^0^1^Corn Growing^0^0^^7^0^0^0^0^0^
+61^Common_Props_CropCorn_03.adr^0^1^Corn Grown^0^0^^7^0^0^0^0^0^
+62^Common_Props_TilledMound_01.adr^0^1^Tilled Ground^0^0^^46^0^0^0^0^0^
+63^Common_Structures_PlayerBuilt_WoodShackDoor.adr^0^1^Wood Shack Door^0^0^^2^0^0^0^0^0^
+64^Common_Props_WoodPlank.adr^0^1^Wood.Plank^0^0^^2^0^0^0^0^0^
+65^Common_Props_WoodStick.adr^0^1^Wood.Stick^0^0^^2^0^0^0^0^0^
+66^Common_Props_Clothes_BaseballCap.adr^0^1^Baseball Cap^0^0^^2^0^0^0^0^0^
+67^Common_Props_Clothes_Beanie.adr^0^1^Beanie^0^0^^2^0^0^0^0^0^
+68^Common_Props_Clothes_MotorcycleHelmet.adr^0^1^Motorcycle Helmet^0^0^^2^0^0^0^0^0^
+69^Weapon_ClawHammer01.adr^0^1^Hammer^0^0^^2^0^0^0^0^0^
+70^Common_Props_CarParts_Battery.adr^0^1^^0^0^^2^0^0^0^0^0^
+71^Common_Props_CarParts_Headlights.adr^0^1^^0^0^^2^0^0^0^0^0^
+72^Common_Props_CarParts_SparkPlugs.adr^0^1^^0^0^^2^0^0^0^0^0^
+73^Common_Props_CarParts_Turbocharger.adr^0^1^^0^0^^2^0^0^0^0^0^
+143^Armor_TR_Male_LightAssault_Look001.adr^1^1^^1^21^^3^0^0^0^0^1^
+144^Armor_TR_Female_LightAssault_Look001.adr^1^1^^1^21^^3^0^0^0^0^0^
+7225^Common_OffRoader.adr^0^1^OffRoader^0^0^^25^0^0^0^0^0^
+7226^Common_OffRoader_Destroyed.adr^0^1^Destroyed OffRoader^0^0^^2^0^0^0^0^0^
+8002^Normandy_Props_Trees_Dead_Stump01.adr^0^1^^0^0^^2^0^0^0^0^0^
+8004^Normandy_Castle_Tower01.adr^0^1^^0^0^^2^0^0^0^0^0^
+8006^Normandy_Props_Trees_Dead_Fallen01.adr^0^1^^0^0^^2^0^0^0^0^0^
+8007^Normandy_Props_Trees_Dead01.adr^0^1^^0^0^^2^0^0^0^0^0^
+8008^Common_Structures_Proxy_PitchedRoof.adr^0^1^^0^0^^2^0^0^0^0^0^
+8009^Common_Structures_Proxy_SolidWall.adr^1^1^^0^0^^10^0^0^0^0^0^
+8010^Common_Structures_Proxy_Foundation.adr^1^1^^0^0^^10^0^0^0^0^0^
+8011^Common_Structures_Proxy_SolidWall_broken.adr^1^1^^0^0^^10^0^0^0^0^0^
+8012^Common_Props_Oil_Drum01.adr^1^1^^0^0^^2^0^0^0^0^0^
+8013^Common_Props_Crate_Box01.adr^1^1^^0^0^^5^0^0^0^0^0^
+8014^Common_Props_Crate_Long01.adr^1^1^Rectangular^0^0^^5^0^0^0^0^0^
+8015^Common_Props_Crate_Destroyed01.adr^1^1^^0^0^^5^0^0^0^0^0^
+8016^Weapon_Common_Revolver001.adr^0^1^^0^0^^2^0^0^0^0^0^
+8017^Weapon_NC_PistolMag.adr^0^1^^0^0^^2^0^0^0^0^0^
+8018^Common_Props_WaterContainer_Large.adr^0^1^5 gallon^0^0^^55^0^0^0^0^0^
+8019^Common_Props_WaterContainer_Small.adr^0^1^^0^0^^56^0^0^0^0^0^
+8020^Common_Props_CannedFood_Beets.adr^0^1^^0^0^^2^0^0^0^0^0^
+8021^Common_Props_Signs_StopSign01.adr^0^1^^0^0^^2^0^0^0^0^0^
+8022^Common_Props_Signs_StopSign01_Destroyed.adr^0^1^^0^0^^2^0^0^0^0^0^
+8023^Common_Props_AmmoBoxe01.adr^0^1^Ammo Box^0^0^^0^0^0^0^0^0^
+8024^Common_Props_ChainLinkFence1x1.adr^0^1^Fence.ChainLink.1x1^0^0^^2^0^0^0^0^0^
+8025^Common_Props_ChainLinkFence1x2.adr^0^1^Fence.ChainLink.1x2^0^0^^2^0^0^0^0^0^
+8026^Common_Props_GlassWindow01.adr^0^1^WindowGlass.House^0^0^^6^0^0^0^0^0^
+8027^Common_Props_GlassWindow01_Destroyed01.adr^0^1^WindowGlass.House.Destroyed1^0^0^^6^0^0^0^0^0^
+8028^Common_Props_GlassWindow01_Destroyed02.adr^0^1^WindowGlass.House.Destroyed2^0^0^^6^0^0^0^0^0^
+8029^Common_Props_GlassWindow01_Destroyed03.adr^0^1^WindowGlass.House.Destroyed3^0^0^^6^0^0^0^0^0^
+8030^Common_Props_Signs_Speedsign25.adr^0^1^Sign.SpeedLimt.25mph^0^0^^2^0^0^0^0^0^
+8031^Common_Props_Signs_Speedsign55.adr^0^1^Sign.SpeedLimt.55mph^0^0^^2^0^0^0^0^0^
+8032^Common_Props_Signs_TownSign01.adr^0^1^Sign.Town.Oblivion^0^0^^2^0^0^0^0^0^
+8033^Common_Props_Fences_WoodPlanksGrey1x1.adr^0^1^Fence.Wood.Grey1x1^0^0^^5^0^0^0^0^0^
+8034^Common_Props_Fences_WoodPlanksGreyGap1x1.adr^0^1^Fence.Wood.GreyGap1x1^0^0^^5^0^0^0^0^0^
+8035^Common_Props_Fences_WoodPlanksGreyPlank.adr^0^1^Fence.Wood.GreyPlank^0^0^^5^0^0^0^0^0^
+8036^Common_Props_Fences_WoodPlanksGreyPosts1x1.adr^0^1^Fence.Wood.GreyPosts1x1^0^0^^5^0^0^0^0^0^
+8037^Common_Props_Fences_WoodPlanksGreyPosts1x2.adr^0^1^Fence.Wood.GreyPosts1x2^0^0^^5^0^0^0^0^0^
+8038^Common_Props_Fences_WoodPlanksRedWoodPosts1x2.adr^0^1^Fence.Wood.RedWoodPosts1x2^0^0^^5^0^0^0^0^0^
+8039^Common_Props_Fences_WoodPlanksRedwood1x1.adr^0^1^Fence.Wood.Redwood1x1^0^0^^5^0^0^0^0^0^
+8040^Common_Props_Fences_WoodPlanksRedwoodGap1x1.adr^0^1^Fence.Wood.RedwoodGap1x1^0^0^^5^0^0^0^0^0^
+8041^Common_Props_Fences_WoodPlanksRedwoodPlank.adr^0^1^Fence.Wood.RedwoodPlank^0^0^^5^0^0^0^0^0^
+8042^Common_Props_Fences_WoodPlanksRedwoodPosts1x1.adr^0^1^Fence.Wood.RedwoodPosts1x1^0^0^^5^0^0^0^0^0^
+9000^SurvivorMale_Skin_01.adr^1^1^Player.Survivor^1^21^^3^0^0^0^0^1^
+9001^ZombieMale001.adr^1^1^teal shirt^1^21^^58^0^0^0^0^1^
+9002^Deer001.adr^1^1^Doe^1^21^^3^0^0^0^0^1^
+9003^Wolf001.adr^1^1^^1^21^^3^0^0^0^0^1^
+9004^ZombieMale002.adr^1^1^red shirt^1^21^^58^0^0^0^0^1^
+9005^Common_Props_Furniture_Dresser01.adr^0^1^^0^0^^5^0^0^0^0^0^
+9006^Common_Props_Furniture_Armoire01.adr^0^1^^0^0^^5^0^0^0^0^0^
+9007^Common_Props_GarbageCan01.adr^0^1^Garbage Can with wheels - plastic Common DTO^0^0^^0^0^0^0^0^0^
+9008^Common_Props_GarbageCan01_destroyed.adr^0^1^Garbage Can with wheels - plastic Common Physx - destroyed DTO^0^0^^0^0^0^0^0^0^
+9009^Common_Props_Doors_ResidentialDoor01.adr^0^1^^0^0^^5^0^0^0^0^0^
+9010^Common_Props_Kitchen_Dishwasher.adr^0^1^^0^0^^2^0^0^0^0^0^
+9011^Common_Props_Cabinets_Kitchen01.adr^0^1^^0^0^^5^0^0^0^0^0^
+9012^Common_Props_Cabinets_Kitchen02.adr^0^1^^0^0^^5^0^0^0^0^0^
+9013^ItemSpawnerWorld_Tier00.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9014^Common_Props_OldCan01.adr^0^1^^0^0^^2^0^0^0^0^0^
+9015^Common_Props_OldCan02.adr^0^1^on its side^0^0^^2^0^0^0^0^0^
+9016^Common_Props_OldSodaCan01.adr^0^1^forehead crushed!^0^0^^2^0^0^0^0^0^
+9017^Common_Props_OldSodaCan02.adr^0^1^Dr. Jonas^0^0^^2^0^0^0^0^0^
+9018^Common_Props_OldSodaCan03.adr^0^1^Dr. Jonas^0^0^^2^0^0^0^0^0^
+9019^Common_Props_OldSodaCan04.adr^0^1^Case-Cola^0^0^^2^0^0^0^0^0^
+9020^Common_Props_OldSodaCan05.adr^0^1^Case-Cola^0^0^^2^0^0^0^0^0^
+9021^Common_Props_OldStyrofoamCup01.adr^0^1^on its side^0^0^^56^0^0^0^0^0^
+9022^Common_Props_PaperScrap01.adr^0^1^smaller^0^0^^0^0^0^0^0^0^
+9023^Common_Props_PaperScrap02.adr^0^1^smaller^0^0^^0^0^0^0^0^0^
+9024^Common_Props_OldStyrofoamContainer01.adr^0^1^semi-closed^0^0^^56^0^0^0^0^0^
+9025^Common_Props_OldChipBag01.adr^0^1^OldChipBag.01^0^0^^0^0^0^0^0^0^
+9026^Common_Props_Cabinets_Kitchen03.adr^0^1^Cabinets.Kitchen.3^0^0^^5^0^0^0^0^0^
+9027^Common_Props_Cabinets_Kitchen04.adr^0^1^upper^0^0^^5^0^0^0^0^0^
+9028^Common_Props_Cabinets_Kitchen05.adr^0^1^Cabinets.Kitchen.5^0^0^^5^0^0^0^0^0^
+9029^Common_Props_Kitchen_Stove.adr^0^1^Appliance.Stove^0^0^^2^0^0^0^0^0^
+9030^Common_Props_Kitchen_Fridge.adr^0^1^Appliance.Fridge^0^0^^2^0^0^0^0^0^
+9031^Common_Props_Cabinets_Bathroom01.adr^0^1^Cabinets.Bathroom.1^0^0^^5^0^0^0^0^0^
+9032^Common_Props_Cabinets_BathroomSink.adr^0^1^Cabinets.Bathroom.1.Sink^0^0^^5^0^0^0^0^0^
+9033^Common_Props_Cabinets_KitchenSink.adr^0^1^^0^0^^5^0^0^0^0^0^
+9034^Common_Props_FileCabinet01.adr^0^1^Office.FileCabinet01^0^0^^2^0^0^0^0^0^
+9035^Common_Props_ToolCabinet01.adr^0^1^Commercial.ToolCabinet01^0^0^^2^0^0^0^0^0^
+9037^Common_Props_Dumpster.adr^0^1^Dumpster01^0^0^^2^0^0^0^0^0^
+9038^Common_Props_Desk01.adr^0^1^Office.Desk01^0^0^^5^0^0^0^0^0^
+9039^Common_Props_CanOpener01.adr^0^1^CanOpener^0^0^^2^0^0^0^0^0^
+9040^Common_Structures_Foundations_5x5m.adr^0^1^5x5 Foundation^0^0^^2^0^0^0^0^0^
+9041^Common_Props_Campfire.adr^0^1^Campfire^0^0^^5^0^0^0^0^0^
+9042^ItemSpawner_Log01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9043^Common_Props_Log_Log01.adr^0^1^Log01^0^0^^5^0^0^0^0^0^
+9044^Weapon_Colt1911.adr^0^1^Weapon.M1911^0^0^^2^0^0^0^0^0^
+9055^Weapon_Hatchet01.adr^0^1^Hatchet^0^0^^5^0^0^0^0^0^
+9058^Common_Props_Gravestone01.adr^0^1^Gravestone01^0^0^^0^0^0^0^0^0^
+9059^Common_Props_Furniture_CafeChair01.adr^0^1^Cafe Chair 01^0^0^^5^0^0^0^0^0^
+9060^Common_Props_Furniture_CafeTable01.adr^0^1^Cafe Table 01^0^0^^5^0^0^0^0^0^
+9061^Common_Props_Oil_Drum01_Open.adr^1^1^Oil drum without the top lid^0^0^^2^0^0^0^0^0^
+9062^Common_Props_GarbageCan02.adr^0^1^Garbage Can - metal DTO^0^0^^0^0^0^0^0^0^
+9063^Common_Props_PostalBox01.adr^1^1^^0^0^^2^0^0^0^0^0^
+9064^Common_Props_SugarBox.adr^0^1^Sugar for crafting^0^0^^5^0^0^0^0^0^
+9065^Common_Props_SaltBox01.adr^0^1^Salt for crafting^0^0^^5^0^0^0^0^0^
+9066^Common_Props_Bandages_BandageRoll.adr^0^1^Bandage^0^0^^57^0^0^0^0^0^
+9067^Common_CoverScalingCube.adr^0^1^Cube^0^0^^2^0^0^0^0^0^
+9068^Common_Props_Manhole.adr^0^1^Manhole Cover^0^0^^2^0^0^0^0^0^
+9069^Common_Props_Oil_Drum01_Fire.adr^0^1^OilDrum.Fire^0^0^^0^0^0^0^0^0^
+9070^ItemSpawnerResidential_Tier00.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9071^ItemSpawnerCommercial_Tier00.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9072^ItemSpawnerIndustrial_Tier00.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9073^ItemSpawnerRare_Tier00.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9074^Common_Props_ToolCabinet01.adr^0^1^big red tool box^0^0^^2^0^0^0^0^0^
+9075^Common_Structures_Houses_Shed.adr^0^1^Shed^0^0^^5^0^0^0^0^0^
+9076^Common_Structures_Houses_ShedDoor.adr^0^1^Shed Door^0^0^^5^0^0^0^0^0^
+9077^Common_Props_Palette01.adr^0^1^Palette01^0^0^^5^0^0^0^0^0^
+9078^Common_Props_Crate_Parts01.adr^0^1^Crate.Parts01^0^0^^5^0^0^0^0^0^
+9079^Common_Props_Crate_Parts02.adr^0^1^Crate.Parts02^0^0^^5^0^0^0^0^0^
+9080^Common_Props_Crate_Parts03.adr^0^1^Crate.Parts03^0^0^^5^0^0^0^0^0^
+9081^Weapons_Crowbar01.adr^0^1^Crowbar^0^0^^2^0^0^0^0^0^
+9082^Weapons_Machete01.adr^0^1^Machete^0^0^^2^0^0^0^0^0^
+9083^Weapons_CombatKnife01.adr^0^1^Weapons_CombatKnife01^0^0^^2^0^0^0^0^0^
+9084^Weapon_Empty.adr^0^1^Empty^0^0^^3^0^0^0^0^0^
+9085^Weapon_Torch.adr^0^1^Torch^0^0^^5^0^0^0^0^0^
+9086^Common_Props_RoofHVACUnit.adr^0^1^Roof VAC Unit^0^0^^2^0^0^0^0^0^
+9087^Weapon_M16A4.adr^0^1^M16A4^0^0^^2^0^0^0^0^0^
+9088^Common_Props_Crate_Box02.adr^0^1^Crate Box^0^0^^5^0^0^0^0^0^
+9090^SpeedTree.RedMaple^0^1^Fake model for SpeedTree RedMaple^0^0^^5^0^0^0^0^0^
+9091^SpeedTree.RedMaple.Stump^0^1^SpeedTree.RedMaple.Stump^0^0^^5^0^0^0^0^0^
+9092^SpeedTree.RedMaple.Burnt^0^1^SpeedTree.RedMaple.Burnt^0^0^^5^0^0^0^0^0^
+9093^BackpackOnGround001.adr^0^1^BackpackOnGround^0^0^^0^0^0^0^0^0^
+9094^SpeedTree.WesternRedCedar^0^1^Fake model for SpeedTree WesternRedCedar^0^0^^5^0^0^0^0^0^
+9095^SpeedTree.WesternRedCedar.Stump^0^1^SpeedTree.WesternRedCedar.Stump^0^0^^5^0^0^0^0^0^
+9096^SpeedTree.GreenMaple.Stump^0^1^SpeedTree.GreenMaple.Stump^0^0^^5^0^0^0^0^0^
+9097^SpeedTree.GreenMaple^0^1^Fake model for SpeedTree GreenMaple^0^0^^5^0^0^0^0^0^
+9098^SpeedTree.GreenMaple.Burnt^0^1^SpeedTree.GreenMaple.Burnt^0^0^^5^0^0^0^0^0^
+9099^SpeedTree.GreenMapleDead^0^1^Fake model for SpeedTree GreenMapleDead^0^0^^5^0^0^0^0^0^
+9100^SpeedTree.GreenMapleDead.Stump^0^1^SpeedTree.GreenMapleDead.Stump^0^0^^5^0^0^0^0^0^
+9101^SpeedTree.GreenMapleDead.Burnt^0^1^SpeedTree.GreenMapleDead.Burnt^0^0^^5^0^0^0^0^0^
+9102^NPCSpawner_ZombieLazy.adr^0^1^Zombie Male 01^1^0^^0^0^0^0^0^0^
+9103^NPCSpawner_Wolf001.adr^0^1^Wolf^0^0^^2^0^0^0^0^0^
+9104^NPCSpawner_Deer001.adr^0^1^Deer^0^0^^2^0^0^0^0^0^
+9105^Common_Props_WreckedCar01.adr^0^1^Wrecked Car^0^0^^2^0^0^0^0^0^
+9106^Common_Props_Doors_ResidentialDoor01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^5^0^0^0^0^0^
+9107^Common_Props_WreckedCar01_Destroyed.adr^0^1^Wrecked Car^0^0^^2^0^0^0^0^0^
+9108^Common_Props_WreckedTruck01.adr^0^1^Wrecked Truck^0^0^^2^0^0^0^0^0^
+9109^Common_Props_WreckedTruck01_Destroyed.adr^0^1^Wrecked Truck^0^0^^2^0^0^0^0^0^
+9110^Common_Props_WreckedVan01.adr^0^1^Wrecked Van^0^0^^2^0^0^0^0^0^
+9111^Common_Props_WreckedVan01_Destroyed.adr^0^1^Wrecked Van^0^0^^2^0^0^0^0^0^
+9112^Common_Props_Fences_StoneWallWroughtIron.adr^0^1^Stone Wall Wrought Iron^0^0^^2^0^0^0^0^0^
+9113^Common_Props_BarbedWireFence1x1.adr^0^1^Barbed Wire Fence 1X1^0^0^^0^0^0^0^0^0^
+9114^Common_Props_BarbedWireFence1x2.adr^0^1^Barbed Wire Fence 1X2^0^0^^0^0^0^0^0^0^
+9115^Common_Structures_PlayerBuilt_DirtFoundation20m.adr^0^1^MitchTest.DirtFoundation^0^0^^10^0^0^0^0^0^
+9116^Common_Structures_PlayerBuilt_Structure5mx5m.adr^0^1^Mitch.Test.MetalPB^0^0^^2^0^0^0^0^0^
+9117^Common_Structures_PlayerBuilt_PlywoodMetalWall.adr^0^1^MitchTest.MetalWall^0^0^^2^0^0^0^0^0^
+9118^Common_Structures_PlayerBuilt_PlywoodMetalGate.adr^0^1^MitchTest.Gate^0^0^^2^0^0^0^0^0^
+9119^SpeedTree.BlackBerry^0^1^Fake model for SpeedTree BlackBerry^0^0^^5^0^0^0^0^0^
+9120^SpeedTree.BlackBerry.Stump^0^1^Fake model for SpeedTree BlackBerry Stump^0^0^^5^0^0^0^0^0^
+9121^Common_Props_Well.adr^0^1^WaterWell^0^0^^10^0^0^0^0^0^
+9122^SpeedTree.Trout^0^1^Fake model for SpeedTree Trout^0^0^^51^0^0^0^0^0^
+9123^SpeedTree.Trout.Stump^0^1^Fake model for SpeedTree Trout Stump^0^0^^51^0^0^0^0^0^
+9124^Common_Props_Furniture_Armoire02_Rustic.adr^0^1^^0^0^^5^0^0^0^0^0^
+9125^Common_Props_Furniture_Dresser02_Rustic.adr^0^1^^0^0^^5^0^0^0^0^0^
+9126^Common_Props_Canteen.adr^0^1^^0^0^^2^0^0^0^0^0^
+9127^Common_Props_ChestDEMOonly.adr^0^1^^0^0^^5^0^0^0^0^0^
+9128^RainbowTrout.adr^0^1^RainbowTrout^0^0^^2^0^0^0^0^0^
+9129^Common_Props_BurlapBag.adr^0^1^^0^0^^55^0^0^0^0^0^
+9130^Common_Structures_PlayerBuilt_WoodFoundation15m.adr^0^1^Wooden Deck on Stilts Player Built^0^0^^5^0^0^0^0^0^
+9131^E3Demo_Canteen.adr^0^1^^0^0^^2^0^0^0^0^0^
+9132^E3Demo_Rifle.adr^0^1^^0^0^^2^0^0^0^0^0^
+9133^E3Demo_AmmoBox.adr^0^1^^0^0^^2^0^0^0^0^0^
+9134^Projectile_LongBow01_Arrow.adr^0^1^Arrow Model^0^0^^5^0^0^0^0^0^
+9135^Common_Props_GasCan01.adr^0^1^^0^0^^55^0^0^0^0^0^
+9136^Common_Props_Doors_ChurchDoor01.adr^0^1^^0^0^^5^0^0^0^0^0^
+9137^Common_Props_Bedroom_NightStand01.adr^0^1^^0^0^^5^0^0^0^0^0^
+9138^ItemSpawnerCommercial_Tier01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9139^ItemSpawnerCommercial_Tier02.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9140^ItemSpawnerIndustrial_Tier01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9141^ItemSpawnerIndustrial_Tier02.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9142^ItemSpawnerRare_Tier01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9143^ItemSpawnerRare_Tier02.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9144^ItemSpawnerResidential_Tier01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9145^ItemSpawnerResidential_Tier02.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9146^ItemSpawnerWorld_Tier01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9147^ItemSpawnerWorld_Tier02.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9149^Common_Props_LivingRoom_Ottoman01.adr^0^1^^0^0^^57^0^0^0^0^0^
+9150^Common_Props_LivingRoom_Ottoman02_Leather.adr^0^1^^0^0^^57^0^0^0^0^0^
+9151^Common_Props_LivingRoom_EntertainmentCenter01.adr^0^1^^0^0^^5^0^0^0^0^0^
+9152^Weapon_Flashlight_Military.adr^0^1^^0^0^^2^0^0^0^0^0^
+9153^E3Demo_EmptyWaterBottle.adr^0^1^^0^0^^56^0^0^0^0^0^
+9154^E3Demo_Tshirt.adr^0^1^^0^0^^2^0^0^0^0^0^
+9155^Weapon_Spear01.adr^0^1^WeaponSpear01^0^0^^5^0^0^0^0^0^
+9156^Common_Props_WaterContainer_Small_Empty.adr^0^1^^0^0^^56^0^0^0^0^0^
+9157^Common_Props_WaterContainer_Small_Dirty.adr^0^1^^0^0^^56^0^0^0^0^0^
+9158^Projectile_Spear01.adr^0^1^Spear Projectile Model^0^0^^5^0^0^0^0^0^
+9159^Common_Props_WaterContainer_Small_Purified.adr^0^1^^0^0^^56^0^0^0^0^0^
+9161^Weapon_Torch_Placed.adr^0^1^NPC Spawn Torch^0^0^^5^0^0^0^0^0^
+9162^Weapons_Bow01_OnGround.adr^0^1^Weapons_Bow01_OnGround^0^0^^5^0^0^0^0^0^
+9163^Common_Props_CropSeeds_OnGround.adr^0^1^CropSeeds^0^0^^0^0^0^0^0^0^
+9164^Common_Props_CropCorn_OnGround.adr^0^1^Corn^0^0^^7^0^0^0^0^0^
+9165^Common_Props_Doors_ResidentialDoor02.adr^0^1^^0^0^^5^0^0^0^0^0^
+9166^Common_Props_Doors_ResidentialDoor02_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^5^0^0^0^0^0^
+9167^Common_Props_Doors_ResidentialDoor03.adr^0^1^^0^0^^5^0^0^0^0^0^
+9168^Common_Props_Doors_ResidentialDoor03_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^5^0^0^0^0^0^
+9169^Common_Props_Doors_ResidentialDoor04.adr^0^1^^0^0^^5^0^0^0^0^0^
+9170^Common_Props_Doors_ResidentialDoor04_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^5^0^0^0^0^0^
+9171^Common_Props_Doors_ResidentialDoor05.adr^0^1^^0^0^^2^0^0^0^0^0^
+9172^Common_Props_Doors_ResidentialDoor05_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^2^0^0^0^0^0^
+9173^Weapon_Torch_Blue.adr^0^1^Weapon_Torch_Blue^0^0^^2^0^0^0^0^0^
+9174^Common_Props_BearTrap01.adr^0^1^BearTrapClosed^0^0^^2^0^0^0^0^0^
+9175^Common_Props_BearTrapOpen01.adr^0^1^BearTrapOpen^0^0^^2^0^0^0^0^0^
+9176^Common_Props_LandMine01.adr^0^1^LandMine^0^0^^2^0^0^0^0^0^
+9177^ItemSpawnerFarm.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9178^Common_Props_WreckedTruck01_OpenDoors.adr^0^1^Wrecked Truck^0^0^^2^0^0^0^0^0^
+9179^Common_Props_WreckedCar01_OpenDoors.adr^0^1^Wrecked Car^0^0^^2^0^0^0^0^0^
+9180^Common_Structures_PlayerBuilt_Loveshack5mx5m.adr^0^1^Metal Shack ^0^0^^5^0^0^0^0^0^
+9181^Common_Structures_PlayerBuilt_LoveShackDoor.adr^0^1^Shack Door^0^0^^5^0^0^0^0^0^
+9182^Common_Props_Lighter.adr^0^1^Lighter^0^0^^2^0^0^0^0^0^
+9183^Common_Props_Doors_BuisnessDoorGlass01.adr^0^1^^0^0^^66^0^0^0^0^0^
+9184^Common_Props_Doors_BuisnessDoorGlassBroken01.adr^0^1^^0^0^^66^0^0^0^0^0^
+9185^Common_Props_Doors_BuisnessDoorGlassBroken02.adr^0^1^^0^0^^66^0^0^0^0^0^
+9186^Common_Props_Doors_BuisnessDoorGlassBroken03.adr^0^1^^0^0^^66^0^0^0^0^0^
+9187^Bear_Brown.adr^1^1^^1^21^^3^0^0^0^0^1^
+9188^ZombieMale_Bob_Tshirt.adr^0^1^^1^0^^58^0^0^0^0^0^
+9189^Common_Props_CropWheat03.adr^0^1^WheatGrown^0^0^^7^0^0^0^0^0^
+9190^Common_Props_CropWheat02.adr^0^1^WheatGrowing^0^0^^7^0^0^0^0^0^
+9191^Common_Props_CropWheat01.adr^0^1^WheatSapling^0^0^^7^0^0^0^0^0^
+9192^Common_Structures_PlayerBuilt_LoveshackSmall.adr^0^1^Small Metal Shack^0^0^^2^0^0^0^0^0^
+9193^ZombieMale_Bob_Shredded.adr^0^1^^1^0^^58^0^0^0^0^0^
+9194^Weapons_Bat02_Nails.adr^0^1^NailBatSoeLive2014^0^0^^5^0^0^0^0^0^
+9195^Weapons_Bat02_Nails_OnGround.adr^0^1^NailBatSoeLive2014OnGround^0^0^^5^0^0^0^0^0^
+9196^Common_Props_Bedroom_TVStand01.adr^0^1^^0^0^^5^0^0^0^0^0^
+9197^Weapons_Bat02.adr^0^1^Wood Baseball Bat^0^0^^5^0^0^0^0^0^
+9198^Weapons_Bat02_OnGround.adr^0^1^Wood Baseball Bat On Ground^0^0^^5^0^0^0^0^0^
+9199^Weapon_Binoculars_OnGround.adr^0^1^NPC_SpawnWeapon_Binoculars_OnGround^0^0^^2^0^0^0^0^0^
+9200^Weapon_Binoculars.adr^0^1^Binoculars^0^0^^2^0^0^0^0^0^
+9201^Weapon_Crossbow01.adr^0^1^Weapon_Crossbow01^0^0^^2^0^0^0^0^0^
+9202^Weapon_Crossbow01_OnGround.adr^0^1^NPC_Spawn_Weapon_Crossbow01_OnGround^0^0^^2^0^0^0^0^0^
+9203^Weapon_M24.adr^0^1^Weapon_M24_Sniper_Rifle^0^0^^2^0^0^0^0^0^
+9204^Weapon_M24_OnGround.adr^0^1^NPC_Spawn_Weapon_M24_OnGround^0^0^^2^0^0^0^0^0^
+9205^Common_Props_Barbeque01.adr^0^1^Barbeque^0^0^^2^0^0^0^0^0^
+9206^Weapons_Pipe01_Bolts.adr^0^1^PipeBoltsSoeLive2014^0^0^^2^0^0^0^0^0^
+9207^Weapons_Pipe01_Bolts_OnGround.adr^0^1^PipeBoltsSoeLive2014OnGround^0^0^^2^0^0^0^0^0^
+9208^Weapons_Pipe01.adr^0^1^Weapon_Pipe^0^0^^2^0^0^0^0^0^
+9209^Weapons_Pipe01_OnGround.adr^0^1^Weapons_Pipe01_OnGround^0^0^^2^0^0^0^0^0^
+9210^Projectile_LongBow01_Arrow_Apex.adr^0^1^Projectile.LongbowArrow.Apex^0^0^^5^0^0^0^0^0^
+9211^Projectile_Spear01_Apex.adr^0^1^Projectile.Spear.Apex^0^0^^5^0^0^0^0^0^
+9212^Rabbit_Tan.adr^1^1^^1^21^^3^0^0^0^0^1^
+9213^Weapons_LongBowA.adr^0^1^Bow.Rough.Crafted^0^0^^5^0^0^0^0^0^
+9214^Weapons_LongBowA_OnGround.adr^0^1^Bow.Rough.Crafted.On.Ground^0^0^^5^0^0^0^0^0^
+9215^Vehicle_C130.adr^0^1^AirDropC130^0^0^^2^0^0^0^0^0^
+9216^Projectile_LongBow01_Arrow_Collision.adr^0^1^Arrow NPC Model^0^0^^5^0^0^0^0^0^
+9217^Projectile_Spear01_Collision.adr^0^1^Spear Projectile NPC Model^0^0^^5^0^0^0^0^0^
+9218^Common_Props_MilitaryCrate.adr^1^1^Crate.Military for air drops.^0^0^^0^0^0^0^0^0^
+9219^Common_Props_MilitaryCrate_Parachute.adr^1^1^Crate.Military.Parachute for air drops.^0^0^^56^0^0^0^0^0^
+9220^Common_Props_Doors_BuisnessDoorGlass01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^2^0^0^0^0^0^
+9221^Common_Props_FirstAidKit.adr^0^1^FirstAidKit^0^0^^56^0^0^0^0^0^
+9222^Common_Props_CargoContainer01.adr^0^1^CargoContainer01^0^0^^2^0^0^0^0^0^
+9223^Common_Structures_PlayerBuilt_WoodShack.adr^0^1^Wood Shack Basic^0^0^^5^0^0^0^0^0^
+9224^Common_Props_Doors_OfficeDoor01.adr^0^1^^0^0^^2^0^0^0^0^0^
+9225^Common_Props_Office_FilingCabinet.adr^0^1^^0^0^^2^0^0^0^0^0^
+9226^Common_Props_Office_Cabinets01.adr^0^1^^0^0^^5^0^0^0^0^0^
+9227^Common_Props_Office_Cabinets02.adr^0^1^^0^0^^5^0^0^0^0^0^
+9228^Common_Props_Office_Cabinets03.adr^0^1^^0^0^^5^0^0^0^0^0^
+9229^Common_Props_Office_CubeCabinet.adr^0^1^^0^0^^2^0^0^0^0^0^
+9230^Raven.adr^1^1^^1^21^^3^0^0^0^0^1^
+9231^Common_Props_Doors_UnisexLeft01.adr^0^1^^0^0^^2^0^0^0^0^0^
+9232^Common_Props_Doors_MensLeft01.adr^0^1^^0^0^^2^0^0^0^0^0^
+9233^Common_Props_Doors_WomensLeft01.adr^0^1^^0^0^^2^0^0^0^0^0^
+9234^Common_Props_Doors_MensLeft01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^2^0^0^0^0^0^
+9235^Common_Props_Doors_UnisexLeft01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^5^0^0^0^0^0^
+9236^Common_Props_Doors_WomensLeft01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^2^0^0^0^0^0^
+9237^Common_Props_Cabinets_Bathroom02.adr^0^1^^0^0^^5^0^0^0^0^0^
+9238^Common_Props_IndustrialElements_RedBarrel01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9239^Common_Props_Cabinets_Kitchen06.adr^0^1^^0^0^^5^0^0^0^0^0^
+9240^SurvivorMale_Skin_01.adr^0^1^The new model^0^0^^3^0^0^0^0^1^
+9241^StandingAimDummy_Green.adr^0^1^^0^0^^2^0^0^0^0^0^
+9242^Common_Props_Doors_ChurchDoor01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^5^0^0^0^0^0^
+9243^Common_Props_Doors_FreezerDoor01.adr^0^1^^0^0^^2^0^0^0^0^0^
+9244^Common_Props_Doors_FreezerDoor01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9245^Common_Props_Doors_OfficeDoor01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^2^0^0^0^0^0^
+9246^Common_Props_Doors_IndustrialDoor01.adr^0^1^^0^0^^2^0^0^0^0^0^
+9247^Common_Props_Doors_IndustrialDoor01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9248^Common_Props_DirtStash.adr^0^1^Dirt.Stash^0^0^^45^0^0^0^0^0^
+9249^Common_Props_Clothes_FoldedShirt.adr^0^1^Shirt^0^0^^57^0^0^0^0^0^
+9250^Common_Props_MRE.adr^0^1^^0^0^^0^0^0^0^0^0^
+9251^ZombieMale_Bob_Skin_Base.adr^0^1^^1^0^^58^0^0^0^0^0^
+9252^Weapon_ClawHammer01_OnGround.adr^0^1^Hammer on ground^0^0^^2^0^0^0^0^0^
+9253^Deer_Buck.adr^1^1^Buck^1^21^^3^0^0^0^0^1^
+9254^Common_Props_Lockers_LockerPolice.adr^0^1^^0^0^^2^0^0^0^0^0^
+9255^Common_Props_Lockers_LockerWeapons.adr^0^1^^0^0^^2^0^0^0^0^0^
+9256^Common_Props_Lab_GlassCabinet01.adr^0^1^^0^0^^6^0^0^0^0^0^
+9257^Weapons_RedBrick01.adr^0^1^^0^0^^2^0^0^0^0^0^
+9258^Common_PickupTruck.adr^0^1^PickupTruck^0^0^^25^0^0^0^0^0^
+9259^Projectile_RedBrick01.adr^0^1^Projectile.Red.Brick^0^0^^2^0^0^0^0^0^
+9260^ItemSpawner_Weapon_45Auto.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9261^ItemSpawner_Weapon_Bat01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9262^ItemSpawner_Weapon_Bat02.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9263^ItemSpawner_Weapon_ClawHammer01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9264^ItemSpawner_Weapon_CombatKnife01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9265^ItemSpawner_Weapon_Crossbow01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9266^ItemSpawner_Weapon_Crowbar01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9267^ItemSpawner_Weapon_Hatchet01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9268^ItemSpawner_Weapon_M16A4.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9269^ItemSpawner_Weapon_Machete01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9270^ItemSpawner_Weapon_Pipe01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9271^ItemSpawner_Weapon_PumpShotgun01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9272^ItemSpawner_Weapon_RedBrick01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9273^ItemSpawner_Weapon_WoodAxe01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9274^Projectile_RoadFlare.adr^0^1^Projectile_RoadFlare.adr^0^0^^0^0^0^0^0^0^
+9275^Projectile_Hatchet01.adr^0^1^Projectile_Hatchet01.adr^0^0^^0^0^0^0^0^0^
+9276^Projectile_Machete01.adr^0^1^Projectile_Machete01.adr^0^0^^0^0^0^0^0^0^
+9277^ItemSpawner_AmmoBox01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9278^ItemSpawner_AmmoBox02.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9279^ItemSpawner_Weapon_M24.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9280^SpeedTree.WesternCedarSapling^0^1^Fake model for SpeedTree WesternCedarSapling^0^0^^5^0^0^0^0^0^
+9281^SpeedTree.WesternCedarSapling.Stump^0^1^Fake model for SpeedTree WesternCedarSapling.Stump^0^0^^5^0^0^0^0^0^
+9282^SpeedTree.SaplingMaple^0^1^Fake model for SpeedTree SaplingMaple^0^0^^5^0^0^0^0^0^
+9283^SpeedTree.SaplingMaple.Stump^0^1^Fake model for SpeedTree SaplingMaple.Stump^0^0^^5^0^0^0^0^0^
+9284^SpeedTree.WhiteBirch^0^1^Fake model name for the SpeedTree.WhiteBirch^0^0^^5^0^0^0^0^0^
+9285^SpeedTree.WhiteBirch.Stump^0^1^Fake model for the SpeedTree.WhiteBirch.Stump ^0^0^^2^0^0^0^0^0^
+9286^Weapons_PumpShotgun01_OnGround.adr^0^1^^0^0^^2^0^0^0^0^0^
+9287^Common_Props_AmmoBoxe01b.adr^0^1^blue Ammo Box^0^0^^0^0^0^0^0^0^
+9288^ItemSpawner_BackpackOnGround001.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9289^ItemSpawner_CannedFood.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9290^ItemSpawner_Clothes_BaseballCap.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9291^ItemSpawner_Clothes_Beanie.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9292^ItemSpawner_Clothes_FoldedShirt.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9293^ItemSpawner_Clothes_MotorcycleHelmet.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9294^ItemSpawner_FirstAidKit.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9295^ItemSpawner_GasCan01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9296^ItemSpawner_WaterContainer_Small_Purified.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9297^ItemSpawner_AmmoBox02_12GaShotgun.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9298^ItemSpawner_AmmoBox02_308Rifle.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9299^ItemSpawner_AmmoBox02_M16A4.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9300^ItemSpawner_AmmoBox02_1911.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9301^Common_Vehicle_PoliceCar01.adr^0^1^PoliceCar^0^0^^25^0^0^0^0^0^
+9302^Common_DPO_Vehicle_PickupTruck_proxy.adr^0^1^^0^0^^0^0^0^0^0^0^
+9303^Common_DPO_Vehicle_PoliceCar01_proxy.adr^0^1^^0^0^^0^0^0^0^0^0^
+9304^Common_DPO_Vehicle_PickupTruck_rural_proxy.adr^0^1^^0^0^^0^0^0^0^0^0^
+9305^Common_DPO_Vehicle_PickupTruck_urban_proxy.adr^0^1^^0^0^^0^0^0^0^0^0^
+9306^Common_DPO_Vehicle_PoliceCar01_rural_proxy.adr^0^1^^0^0^^0^0^0^0^0^0^
+9307^Common_DPO_Vehicle_PoliceCar01_urban_proxy.adr^0^1^^0^0^^0^0^0^0^0^0^
+9308^Common_DPO_Vehicle_Offroader_proxy.adr^0^1^^0^0^^0^0^0^0^0^0^
+9309^Common_DPO_Vehicle_Offroader_rural_proxy.adr^0^1^^0^0^^0^0^0^0^0^0^
+9310^Common_DPO_Vehicle_Offroader_urban_proxy.adr^0^1^^0^0^^0^0^0^0^0^0^
+9311^Weapons_Bat01_3P.adr^0^1^Aluminum.Baseball.Bat^0^0^^2^0^0^0^0^0^
+9312^Weapons_Bat01_OnGround.adr^0^1^Aluminum.Baseball.Bat.On.Ground^0^0^^2^0^0^0^0^0^
+9313^Weapons_Bat02_OnGround.adr^0^1^Wooden.Baseball.Bat.On.Ground^0^0^^2^0^0^0^0^0^
+9314^Weapons_CraftedHatchet_OnGround.adr^0^1^Crafted_Hatchet_OnGround^0^0^^2^0^0^0^0^0^
+9315^Common_PickupTruck_Destroyed.adr^0^1^Destroyed PickupTruck^0^0^^2^0^0^0^0^0^
+9316^Common_Vehicle_PoliceCar01_Destroyed.adr^0^1^Destroyed PoliceCar Chassis^0^0^^2^0^0^0^0^0^
+9317^Weapons_Branch_OnGround.adr^0^1^Branch^0^0^^5^0^0^0^0^0^
+9318^Weapons_Guitar_OnGround.adr^0^1^Guitar^0^0^^2^0^0^0^0^0^
+9319^ItemSpawner_Weapon_Guitar01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9320^Common_Vehicle_PoliceCar01_Destroyed_Bumper_Front.adr^0^1^Destroyed PoliceCar Front Bumper^0^0^^2^0^0^0^0^0^
+9321^Common_Vehicle_PoliceCar01_Destroyed_Bumper_Rear.adr^0^1^Destroyed PoliceCar Rear Bumper^0^0^^2^0^0^0^0^0^
+9322^Common_Vehicle_PoliceCar01_Destroyed_Grill.adr^0^1^Destroyed PoliceCar Grill^0^0^^2^0^0^0^0^0^
+9323^Common_Vehicle_PoliceCar01_Destroyed_SirenLight.adr^0^1^Destroyed PoliceCar LightBar^0^0^^2^0^0^0^0^0^
+9324^Common_Vehicle_PoliceCar01_Destroyed_Tire_LeftFront.adr^0^1^Destroyed PoliceCar Left Front Tire^0^0^^2^0^0^0^0^0^
+9325^Weapons_FireAxe_OnGround.adr^0^1^^0^0^^0^0^0^0^0^0^
+9326^Common_Props_PicNicTable_01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9327^Weapons_CraftedHatchet02_OnGround.adr^0^1^Crafted_Hatchet_OnGround_02^0^0^^2^0^0^0^0^0^
+9328^Common_Props_Bedroom_BedCombined01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9329^Common_Props_Bedroom_BedCombined02.adr^0^1^^0^0^^0^0^0^0^0^0^
+9330^Common_Props_Bedroom_BedCombined03.adr^0^1^^0^0^^0^0^0^0^0^0^
+9331^Common_Props_Bedroom_Mattress01.adr^0^1^Mattress01^0^0^^0^0^0^0^0^0^
+9332^Common_Props_Doors_CamperDoor01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9333^Common_Props_Doors_CamperDoor01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9334^Common_Props_Doors_CamperDoorGlassBroken01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9335^Common_Props_Doors_CamperDoorGlassBroken02.adr^0^1^^0^0^^0^0^0^0^0^0^
+9336^Common_Props_Bedroom_BedFrame01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9337^Common_Props_FireHydrant.adr^0^1^^0^0^^0^0^0^0^0^0^
+9338^SpeedTree.DevilClub^0^1^Fake model name for the SpeedTree.DevilClub^0^0^^5^0^0^0^0^0^
+9339^SpeedTree.VineMaple^0^1^Fake model name for the SpeedTree.VineMaple^0^0^^5^0^0^0^0^0^
+9340^SpeedTree.RedCedar^0^1^Fake model name for the SpeedTree.RedCedar^0^0^^5^0^0^0^0^0^
+9341^SpeedTree.DevilClub.Stump^0^1^Fake model name for the SpeedTree.DevilClub.Stump^0^0^^5^0^0^0^0^0^
+9342^SpeedTree.VineMaple.Stump^0^1^Fake model name for the SpeedTree.VineMaple.Stump^0^0^^5^0^0^0^0^0^
+9344^SpeedTree.RedCedar.Stump^0^1^Fake model name for the SpeedTree.RedCedar.Stump^0^0^^5^0^0^0^0^0^
+9346^SpeedTree.RedCedar.Detached^0^1^Fake model name for SpeedTree.RedCedar.Detached^0^0^^5^0^0^0^0^0^
+9347^Common_Props_TreasureChest.adr^0^1^Loot.Cache^0^0^^2^0^0^0^0^0^
+9348^ItemSpawner_Weapon_FireAxe01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9349^Common_Props_BundleOfArrows.adr^0^1^^0^0^^0^0^0^0^0^0^
+9351^ItemSpawner_BattleRoyale_Weapons01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9352^Common_Props_Cabinets_CabinetSet01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9353^Common_Props_Cabinets_CabinetSet02.adr^0^1^^0^0^^0^0^0^0^0^0^
+9354^ItemSpawner_BattleRoyale_Gear01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9355^ItemSpawner_BattleRoyale_FirstAidKit01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9356^ItemSpawner_BattleRoyale_Backpack01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9357^ItemSpawner_BattleRoyale_AmmoBox02_M16A4.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9358^ItemSpawner_BattleRoyale_AmmoBox02_308Rifle.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9359^ItemSpawner_BattleRoyale_AmmoBox02_1911.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9360^ItemSpawner_BattleRoyale_AmmoBox02_12GaShotgun.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9361^ItemSpawner_BattleRoyale_Ammo01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9362^Common_Props_Cabinets_CabinetSet03.adr^0^1^^0^0^^0^0^0^0^0^0^
+9363^Common_Props_Cabinets_CabinetSet04.adr^0^1^^0^0^^0^0^0^0^0^0^
+9364^Common_Props_Cabinets_CabinetSet05.adr^0^1^^0^0^^0^0^0^0^0^0^
+9365^Common_Props_Cabinets_CabinetSet06.adr^0^1^^0^0^^0^0^0^0^0^0^
+9366^Common_Props_Cabinets_CabinetSet07.adr^0^1^^0^0^^0^0^0^0^0^0^
+9367^Common_Props_Cabinets_CabinetSet08.adr^0^1^^0^0^^0^0^0^0^0^0^
+9368^Common_Props_Cabinets_CabinetSet09.adr^0^1^^0^0^^0^0^0^0^0^0^
+9369^Common_Props_Cabinets_CabinetSet10.adr^0^1^^0^0^^0^0^0^0^0^0^
+9370^Common_Props_Cabinets_CabinetSet11.adr^0^1^^0^0^^0^0^0^0^0^0^
+9371^Vehicle_Common_NullObserver.adr^0^1^Observer Camera Vehicle^0^0^^2^0^0^0^0^0^
+9372^Common_Props_Bomb.adr^0^1^Bomb^0^0^^2^0^0^0^0^0^
+9373^Common_Props_Auto_Mech_TrashCan_Fire.adr^0^1^^0^0^^0^0^0^0^0^0^
+9374^Common_Parachute01.adr^0^1^Parachute^0^0^^25^0^0^0^0^0^
+9376^SpeedTree.PaperBirch^0^1^Fake model name for the SpeedTree.PaperBirch^0^0^^5^0^0^0^0^0^
+9377^SpeedTree.PaperBirch.Stump^0^1^Fake model name for the SpeedTree.PaperBirch.Stump^0^0^^5^0^0^0^0^0^
+9379^SpeedTree.PaperBirch.Detached^0^1^Fake name for the SpeedTree.PaperBirch.Detached^0^0^^5^0^0^0^0^0^
+9380^SpeedTree.OregonOak^0^1^Fake model name for the SpeedTree.OregonOak^0^0^^5^0^0^0^0^0^
+9381^SpeedTree.OregonOak.Stump^0^1^Fake model name for the SpeedTree.OregonOak.Stump^0^0^^5^0^0^0^0^0^
+9383^SpeedTree.OregonOak.Detached^0^1^Fake model for the SpeedTree.OregonOak.Detached^0^0^^5^0^0^0^0^0^
+9384^Common_Props_CargoContainer01_Lights.adr^0^1^Used for air drops^0^0^^0^0^0^0^0^0^
+9385^Common_ParachuteSinglePoly.adr^0^1^Minimal model to represent an undeployed parachute^0^0^^0^0^0^0^0^0^
+9386^NPCSpawner_ZombieWalker.adr^0^1^^1^0^^0^0^0^0^0^0^
+9387^Common_Props_Barell01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9388^ItemSpawner_IndustrialElements_SpecialAmmoCrate01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9389^Common_Props_IndustrialElements_SpecialAmmoCrate01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9390^Common_TestRoom_MaterialSet_01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9391^Common_Props_BurlapBagLRG.adr^0^1^Burlap Bag^0^0^^57^0^0^0^0^0^
+9392^Weapons_Wrench.adr^0^1^Repair Wrench^0^0^^2^0^0^0^0^0^
+9393^Weapons_Wrench_OnGround.adr^0^1^Repair Wrench Spawn NPC Model^0^0^^2^0^0^0^0^0^
+9394^Common_Props_Dam_WaterValve01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9395^Common_Props_Dryer.adr^0^1^^0^0^^0^0^0^0^0^0^
+9396^Common_Props_Washer.adr^0^1^^0^0^^0^0^0^0^0^0^
+9397^Weapons_LongBowB.adr^0^1^Bow.Rough.Crafted^0^0^^5^0^0^0^0^0^
+9398^Weapons_LongBowB_OnGround.adr^0^1^Bow.Crafted.On.Ground^0^0^^5^0^0^0^0^0^
+9399^Common_Props_Bathroom_Toilet01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9400^Common_Props_MailBox01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9401^Common_Props_MailBox02.adr^0^1^^0^0^^0^0^0^0^0^0^
+9402^Common_Props_Fence_Ranch1x1.adr^0^1^^0^0^^0^0^0^0^0^0^
+9403^Common_Props_Fence_Ranch1x2.adr^0^1^^0^0^^0^0^0^0^0^0^
+9406^Common_Props_WorkBench01.adr^0^1^Workbench^0^0^^0^0^0^0^0^0^
+9407^Common_Structures_PlayerBuilt_PlywoodMetalWall2.adr^0^1^Metal Wall Player Built, upper wall has no sockets^0^0^^2^0^0^0^0^0^
+9408^Common_Structures_PlayerBuilt_Structure5mX5m2.adr^0^1^Structure Player Built, Upper level has no sockets^0^0^^2^0^0^0^0^0^
+9411^Common_Structures_PlayerBuilt_Structure5mX10m2.adr^0^1^Large Structure, Second level no sockets^0^0^^2^0^0^0^0^0^
+9412^Weapon_Candle_Round01.adr^0^1^Candle.Full^0^0^^0^0^0^0^0^0^
+9413^Weapon_Candle_Round02.adr^0^1^Candle.Slightly.Used^0^0^^0^0^0^0^0^0^
+9414^Weapon_Candle_Round03.adr^0^1^Candle.Heavily.Used^0^0^^0^0^0^0^0^0^
+9415^Weapon_Candle_Round04.adr^0^1^Candle.Burnt.Out^0^0^^0^0^0^0^0^0^
+9416^RoadFlare_Base_Placed.adr^0^1^ParachuteRocketFlare^0^0^^0^0^0^0^0^0^
+9417^Common_Props_Map_Folded_County.adr^0^1^High Quality Map^0^0^^0^0^0^0^0^0^
+9418^Common_Props_Clothes_TacticalHelmet.adr^0^1^^0^0^^0^0^0^0^0^0^
+9419^Common_Props_Clothes_Respirator.adr^0^1^^0^0^^0^0^0^0^0^0^
+9420^Weapons_Bow01_OnGround.adr^0^1^Bow.Recurve^0^0^^55^0^0^0^0^0^
+9421^ItemSpawner_Weapon_Bow.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9422^Weapon_Pistol_380Auto_OnGround.adr^0^1^On Ground R51 (380Auto)^0^0^^2^0^0^0^0^0^
+9423^Weapons_M9Auto_OnGround.adr^0^1^On Ground M9Auto^0^0^^2^0^0^0^0^0^
+9424^Common_DPO_ConeOrange.adr^0^1^Inisible cone used for navigation markers^0^0^^0^0^0^0^0^0^
+9425^Common_DPO_ConeOrange.adr^0^1^^0^0^^0^0^0^0^0^0^
+9426^SurvivorMale_CaucasianBase_FullBody.adr  ^0^1^^1^0^^3^0^0^0^0^1^
+9427^Common_Props_Map_Folded_County_Crude.adr^0^1^Crude starting map of pleasant valley area^0^0^^0^0^0^0^0^0^
+9428^Common_Props_BeeBoxHive.adr^0^1^Bee box^0^0^^0^0^0^0^0^0^
+9429^Common_Props_Clothes_Workboots.adr^0^1^^0^0^^0^0^0^0^0^0^
+9430^Weapons_HandCuffs_OnGround.adr^0^1^^0^0^^0^0^0^0^0^0^
+9431^Common_Props_DuctTape_DuctTapeFullRoll.adr^0^1^Duct.Tape^0^0^^0^0^0^0^0^0^
+9432^Common_Props_TintedWindow01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9433^Common_Props_TintedWindow01_Destroyed01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9434^Common_Props_TintedWindow01_Destroyed02.adr^0^1^^0^0^^0^0^0^0^0^0^
+9435^Common_Props_TintedWindow01_Destroyed03.adr^0^1^^0^0^^0^0^0^0^0^0^
+9436^Weapon_Candle_Round01_Unlit.adr^0^1^Candle.Unlit^0^0^^0^0^0^0^0^0^
+9437^Weapon_Torch_Blue_Placed.adr^0^1^^0^0^^0^0^0^0^0^0^
+9438^Common_Props_Firehouse_Cots.adr^0^1^^0^0^^0^0^0^0^0^0^
+9439^Weapons_MolotovCocktail_3P.adr^0^1^Weapons_MolotovCocktail_3P.adr^0^0^^0^0^0^0^0^0^
+9440^Projectile_MolotovCocktail.adr^0^1^Projectile_MolotovCocktail^0^0^^0^0^0^0^0^0^
+9441^SurvivorFemale_CaucasianBase_FullBody.adr^0^1^^2^0^^3^0^0^0^0^1^
+9442^StandingAimDummy_Red.adr^0^1^^0^0^^0^0^0^0^0^0^
+9443^Projectile_Grenades_HEGrenade.adr^0^1^Projectile_Grenades_HEGrenade.adr^0^0^^0^0^0^0^0^0^
+9444^Common_DPO_Guts01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9445^Common_Props_Clothes_Goggles_NightVision.adr^0^1^^0^0^^0^0^0^0^0^0^
+9446^Common_Structures_PlayerBuilt_PlywoodMetalWallWithDoor.adr^0^1^Metal.Wall.With.Door^0^0^^2^0^0^0^0^0^
+9447^Weapons_Grenades_FlashBang_3P.adr^0^1^Flashbang^0^0^^0^0^0^0^0^0^
+9448^Weapons_Grenades_FlashBang_OnGround.adr^0^1^Flashbang on ground^0^0^^0^0^0^0^0^0^
+9449^Weapons_MolotovCocktail_OnGround.adr^0^1^Weapons_MolotovCocktail_OnGround.adr^0^0^^0^0^0^0^0^0^
+9450^Weapons_Grenades_SmokeGrenade_OnGround.adr^0^1^Weapons_Grenades_SmokeGrenade_OnGround.adr^0^0^^0^0^0^0^0^0^
+9451^Common_Props_Doors_RestaurantDoor01_Placer.adr^0^1^^0^0^^0^0^0^0^0^0^
+9452^Common_Props_Doors_RestaurantDoorGlassBroken01.adr^0^1^^0^0^^66^0^0^0^0^0^
+9453^Common_Props_Doors_RestaurantDoorGlassBroken02.adr^0^1^^0^0^^66^0^0^0^0^0^
+9454^Common_Props_Doors_RestaurantDoorGlassBroken03.adr^0^1^^0^0^^66^0^0^0^0^0^
+9455^Common_Props_Doors_RestaurantDoor01.adr^0^1^^0^0^^66^0^0^0^0^0^
+9456^Common_Props_SleepingPad.adr^0^1^Sleeping.Mat^0^0^^0^0^0^0^0^0^
+9457^Common_Props_Military_SandBags_Bag01.adr^0^1^SandBags_Bag01^0^0^^0^0^0^0^0^0^
+9458^Common_Props_Military_SandBags_Bag02.adr^0^1^SandBags_Bag02^0^0^^0^0^0^0^0^0^
+9459^Common_Props_Military_SandBags_End01.adr^0^1^SandBags_End01^0^0^^0^0^0^0^0^0^
+9460^Common_Props_Military_SandBags_End02.adr^0^1^SandBags_End02^0^0^^0^0^0^0^0^0^
+9461^Common_Props_Military_SandBags_Round_Corner01.adr^0^1^SandBags_Round_Corner01^0^0^^0^0^0^0^0^0^
+9462^Common_Props_Military_SandBags_Straight_Medium01.adr^0^1^SandBags_Straight_Medium01^0^0^^0^0^0^0^0^0^
+9463^Common_Props_Military_SandBags_Straight_Long01.adr^0^1^SandBags_Straight_Long01^0^0^^0^0^0^0^0^0^
+9464^Common_Props_Military_SandBags_Bag02_Base.adr^0^1^Sandbag for player bases^0^0^^0^0^0^0^0^0^
+9465^Common_Props_Military_SandBags_Straight_Long02_Base.adr^0^1^Sandbag wall for player bases^0^0^^0^0^0^0^0^0^
+9466^ItemSpawner_Weapon_M9Auto.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9467^ItemSpawner_Weapon_380Auto.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9468^Projectile_Grenades_SmokeGrenade.adr^0^1^Projectile_Grenades_Smoke_Grenade^0^0^^0^0^0^0^0^0^
+9469^SurvivorMale_Skin_01.adr^0^1^^1^0^^3^0^0^0^0^1^
+9470^ItemSpawner_Weapon_Molotov.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9471^ItemSpawner_Weapon_GrenadeFlashbang.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9472^ItemSpawner_Weapon_GrenadeHE.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9473^ItemSpawner_Weapon_GrenadeSmoke.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9474^SurvivorFemale_Skin_01.adr^0^1^^2^0^^3^0^0^0^0^1^
+9476^Weapons_Grenades_HEGrenade_OnGround.adr^0^1^^0^0^^0^0^0^0^0^0^
+9477^Weapons_Arrow01.adr^0^1^^0^0^^5^0^0^0^0^0^
+9478^Projectile_Grenades_FlashBang.adr^0^1^^0^0^^0^0^0^0^0^0^
+9479^Weapons_Grenades_GasGrenade_OnGround.adr^0^1^^0^0^^0^0^0^0^0^0^
+9480^Projectile_Grenades_GasGrenade.adr^0^1^^0^0^^0^0^0^0^0^0^
+9481^ItemSpawner_Weapon_GrenadeGas.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9483^Weapons_Pistol_44Magnum01_OnGround.adr^0^1^Magnum_OnGround^0^0^^2^0^0^0^0^0^
+9484^SurvivorMale_Armor_Makeshift_Wood.adr^0^1^SurvivorMale_Armor_Makeshift_Wood^0^0^^0^0^0^0^0^0^
+9485^SurvivorMale_Armor_Makeshift_WoodMetal.adr^0^1^SurvivorMale_Armor_Makeshift_WoodMetal^0^0^^0^0^0^0^0^0^
+9486^HandCuffs_Key_OnGround.adr^0^1^HandCuffs_Key_OnGround^0^0^^0^0^0^0^0^0^
+9487^Common_Structures_PlayerBuilt_FoundationRamp.adr^0^1^FoundationRamp^0^0^^5^0^0^0^0^0^
+9488^Common_Structures_PlayerBuilt_FoundationStairs.adr^0^1^FoundationStairs^0^0^^5^0^0^0^0^0^
+9489^Common_Structures_MilitaryBase_Tower.adr^0^1^MilitaryBaseTower^0^0^^0^0^0^0^0^0^
+9490^Weapon_AK47_OnGround.adr^0^1^NPC Spawn AK-47^0^0^^2^0^0^0^0^0^
+9491^Common_Props_Clothes_Gloves_Basic.adr^0^1^Fingerless.Gloves^0^0^^0^0^0^0^0^0^
+9492^Common_Structures_PlayerBuilt_FoundationExpansion.adr^0^1^Foundation_Expansion^0^0^^5^0^0^0^0^0^
+9493^Common_Structures_PlayerBuilt_Tower.adr^0^1^Player_Built_Tower^0^0^^5^0^0^0^0^0^
+9494^Common_Props_Doors_BuisnessDoorMetal01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9495^Common_Props_Doors_BuisnessDoorMetal01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9496^Common_Props_Doors_ResidentialFront01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9497^Common_Props_Doors_ResidentialFront01.adr^0^1^^0^0^^5^0^0^0^0^0^
+9498^Common_Props_Doors_PushDoor01.adr^0^1^^0^0^^2^0^0^0^0^0^
+9499^Common_Props_Doors_PushDoor01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9500^Common_Props_Auto_Mech_ToolCaseBlue.adr^0^1^tall blue^0^0^^0^0^0^0^0^0^
+9501^Common_Props_Auto_Mech_ToolCaseRed.adr^0^1^tall red and silver^0^0^^0^0^0^0^0^0^
+9502^Common_Props_Radio_GMRS.adr^0^1^Radio.HandCrankGMRS^0^0^^2^0^0^0^0^0^
+9503^ItemSpawner_Weapon_AK47.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9504^Common_Props_Clothes_GlassesBiker.adr^0^1^^0^0^^0^0^0^0^0^0^
+9505^ItemSpawner_SandBag01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9506^SurvivorMale_Chest_Shirt_TankTop_Plain_PurpleAshFlameSkull.adr^0^1^^1^0^^0^0^0^0^0^1^
+9507^Common_Props_MilitaryBase_BunkBed.adr^0^1^^0^0^^0^0^0^0^0^0^
+9508^SurvivorMale_Head_Hat_Boonie.adr^0^1^^1^0^^0^0^0^0^0^0^
+9509^SurvivorFemale_Head_Hat_Boonie.adr^0^1^^2^0^^0^0^0^0^0^0^
+9510^ZombieFemale_Skin_01.adr^0^1^^2^0^^0^0^0^0^0^0^
+9511^ZombieFemale_Head_01.adr^0^1^^2^0^^0^0^0^0^0^0^
+9512^SurvivorFemale_Face_Mask_SkiMask.adr^0^1^^2^0^^0^0^0^0^0^0^
+9513^SurvivorMale_Face_Mask_SkiMask.adr^0^1^^1^0^^0^0^0^0^0^0^
+9514^SurvivorMale_Hands_Gloves_Fingerless.adr^0^1^^1^0^^0^0^0^0^0^0^
+9515^SurvivorMale_Hands_Gloves_FingerlessStuds.adr^0^1^^1^0^^0^0^0^0^0^0^
+9516^SurvivorFemale_Hands_Gloves_Fingerless.adr^0^1^^2^0^^0^0^0^0^0^0^
+9517^SurvivorFemale_Hands_Gloves_FingerlessStuds.adr^0^1^^2^0^^0^0^0^0^0^0^
+9519^Weapons_PumpShotgun01_3P.adr^0^1^^0^0^^2^0^0^0^0^0^
+9525^SurvivorMale_Chest_Shirt_TintTshirt.adr^0^1^^1^0^^0^0^0^0^0^0^
+9526^SurvivorMale_Chest_Shirt_TankTop.adr^0^1^^1^0^^0^0^0^0^0^0^
+9527^SurvivorFemale_Chest_Shirt_TankTop.adr^0^1^^2^0^^0^0^0^0^0^0^
+9528^SurvivorMale_Legs_Pants_ShortShorts.adr^0^1^^1^0^^0^0^0^0^0^0^
+9529^SurvivorFemale_Legs_Pants_ShortShorts.adr^0^1^^2^0^^0^0^0^0^0^0^
+9530^SurvivorFemale_Chest_Shirt_TintTshirt.adr^0^1^^2^0^^0^0^0^0^0^0^
+9531^SurvivorMale_Armor_Kevlar_Military.adr^0^1^^1^0^^0^0^0^0^0^0^
+9532^SurvivorFemale_Armor_Kevlar_Military.adr^0^1^^2^0^^0^0^0^0^0^0^
+9533^Weapon_AK47.adr^0^1^^0^0^^2^0^0^0^0^0^
+9534^Weapon_AK47_3P.adr^0^1^^0^0^^2^0^0^0^0^0^
+9535^Weapons_CombatKnife01_3P.adr^0^1^Weapons_CombatKnife01_3P^0^0^^2^0^0^0^0^0^
+9536^ZombieFemale_Hair_01.adr^0^1^^2^0^^0^0^0^0^0^0^
+9537^ItemSpawner_Weapon_44Magnum.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9538^Hospital_Props_Vial.adr^0^1^^0^0^^6^0^0^0^0^0^
+9539^ItemSpawnerHospital.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9540^Weapons_Syringe_OnGround.adr^0^1^^0^0^^0^0^0^0^0^0^
+9543^Hospital_Props_VialEmpty.adr^0^1^^0^0^^6^0^0^0^0^0^
+9544^ItemSpawner_Clothes_GlassesBiker.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9545^ItemSpawner_Clothes_NightvisionGoggles.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9546^ItemSpawner_Clothes_Respirator.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9547^ItemSpawner_Clothes_TacticalHelmet.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9548^ItemSpawner_Clothes_Workboots.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9549^ZombieFemale_Eyes_01.adr^0^1^^2^0^^0^0^0^0^0^0^
+9550^Hospital_Props_Spectrometer.adr^0^1^^0^0^^0^0^0^0^0^0^
+9551^Hospital_Props_Desk.adr^0^1^^0^0^^0^0^0^0^0^0^
+9552^Hospital_Props_DrugCabinet.adr^0^1^^0^0^^0^0^0^0^0^0^
+9553^Hospital_Props_LabCountertop.adr^0^1^^0^0^^0^0^0^0^0^0^
+9554^Hospital_Props_SinkCountertop.adr^0^1^^0^0^^0^0^0^0^0^0^
+9555^Hospital_Props_MorgueRefrigerator.adr^0^1^^0^0^^0^0^0^0^0^0^
+9556^Hospital_Props_GrossingStation.adr^0^1^^0^0^^0^0^0^0^0^0^
+9557^SurvivorMale_Head_Hat_Ranger.adr^0^1^^1^0^^0^0^0^0^0^0^
+9558^SurvivorFemale_Head_Hat_Ranger.adr^0^1^^2^0^^0^0^0^0^0^0^
+9559^BodyBag01.adr^0^1^^1^0^^0^0^0^0^0^0^
+9560^BodyBag02.adr^0^1^^1^0^^0^0^0^0^0^0^
+9561^BodyBag01.adr^0^1^^2^0^^0^0^0^0^0^0^
+9562^BodyBag02.adr^0^1^^2^0^^0^0^0^0^0^0^
+9563^Hospital_Props_LabWorkBench.adr^0^1^^0^0^^0^0^0^0^0^0^
+9564^SurvivorMale_Chest_Shirt_Scrubs.adr^0^1^^1^0^^0^0^0^0^0^0^
+9565^SurvivorMale_Legs_Pants_Scrubs.adr^0^1^^1^0^^0^0^0^0^0^0^
+9566^SurvivorMale_Face_SurgeonMask.adr^0^1^^1^0^^0^0^0^0^0^0^
+9567^SurvivorMale_Feet_Gators.adr^0^1^^1^0^^0^0^0^0^0^0^
+9568^SurvivorMale_Head_Hat_ScrubsCap.adr^0^1^^1^0^^0^0^0^0^0^0^
+9569^SurvivorFemale_Chest_Shirt_Scrubs.adr^0^1^^2^0^^0^0^0^0^0^0^
+9570^SurvivorFemale_Head_Hat_ScrubsCap.adr^0^1^^2^0^^0^0^0^0^0^0^
+9571^SurvivorFemale_Legs_Pants_Scrubs.adr^0^1^^1^0^^0^0^0^0^0^0^
+9572^SurvivorFemale_Face_SurgeonMask.adr^0^1^^2^0^^0^0^0^0^0^0^
+9573^SurvivorFemale_Feet_Gators.adr^0^1^^2^0^^0^0^0^0^0^0^
+9574^Hospital_Props_Locker.adr^0^1^^0^0^^0^0^0^0^0^0^
+9575^SurvivorMale_Head_Hat_Hardhat.adr^0^1^^1^0^^0^0^0^0^0^0^
+9576^SurvivorFemale_Head_Hat_Hardhat.adr^0^1^^2^0^^0^0^0^0^0^0^
+9577^SurvivorFemale_Head_01.adr^0^1^^2^0^^0^0^0^0^0^0^
+9578^SurvivorFemale_Eyes_01.adr^0^1^^2^0^^0^0^0^0^0^0^
+9579^SurvivorMale_Eyes_EyePatch_Standard.adr^0^1^^1^0^^0^0^0^0^0^0^
+9580^SurvivorFemale_Eyes_EyePatch_Standard.adr^0^1^^2^0^^0^0^0^0^0^0^
+9581^Common_Props_LootBagLRG.adr^0^1^Bag left behind when a player is killed^0^0^^57^0^0^0^0^0^
+9582^SurvivorFemale_Head_02.adr^0^1^^2^0^^0^0^0^0^0^0^
+9583^Common_Props_Armor_Kevlar_Basic.adr^0^1^Ground spawn kevlar vest^0^0^^0^0^0^0^0^0^
+9584^SurvivorMale_Chest_Shirt_Ghillie.adr^0^1^^1^0^^0^0^0^0^0^0^
+9585^SurvivorMale_Head_01.adr^0^1^^1^0^^0^0^0^0^0^0^
+9586^SurvivorMale_Eyes_01.adr^0^1^^1^0^^0^0^0^0^0^0^
+9587^SurvivorMale_Head_02.adr^0^1^^1^0^^0^0^0^0^0^0^
+9588^Vehicle_Common_ATV01.adr^0^1^ATV^0^0^^25^0^0^0^0^0^
+9589^SurvivorMale_Hair_ShortMessy.adr^0^1^^1^0^^0^0^0^0^0^0^
+9590^SurvivorFemale_Hair_ShortBun.adr^0^1^^2^0^^0^0^0^0^0^0^
+9591^Weapon_M16A4_3P.adr^0^1^^0^0^^2^0^0^0^0^0^
+9592^SurvivorMale_Feet_CombatBoots.adr^0^1^^1^0^^0^0^0^0^0^0^
+9593^Vehicle_Common_ATV01_Destroyed.adr^0^1^Destroyed ATV^0^0^^2^0^0^0^0^0^
+9594^SurvivorMale_Head_Hat_Ghillie.adr^0^1^^1^0^^0^0^0^0^0^0^
+9595^SurvivorMale_Legs_Pants_Ghillie.adr^0^1^^1^0^^0^0^0^0^0^0^
+9596^SurvivorFemale_Feet_CombatBoots.adr^0^1^^2^0^^0^0^0^0^0^0^
+9597^SurvivorMale_Face_Shemaug.adr^0^1^^1^0^^0^0^0^0^0^0^
+9598^SurvivorFemale_Face_Shemaug.adr^0^1^^2^0^^0^0^0^0^0^0^
+9599^SurvivorMale_Chest_GhillieSuit.adr^0^1^^1^0^^0^0^0^0^0^0^
+9600^SurvivorFemale_Chest_GhillieSuit.adr^0^1^^2^0^^0^0^0^0^0^0^
+9601^Common_Props_MilitaryBase_RoadBlock_Gate.adr^0^1^MilitaryBase.RoadBlock.Gate Common_Props - horiz board DTO^0^0^^0^0^0^0^0^0^
+9602^ItemSpawnerHospital.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9603^Task_Nurse_Hospital_Props_Desk01.adr^0^1^ICU Desk for Hospital Task^0^0^^5^0^0^0^0^0^
+9604^Task_Hospital_Researcher_Radio.adr^0^2^Radio for Researcher Task^0^0^^0^0^0^0^0^0^
+9605^Task_Patient_Records_FileCabinet01.adr^0^1^Records file for Patient Hospital Task^0^0^^57^0^0^0^0^0^
+9606^Task_Patient_Quarantine_FileCabinet01.adr^0^1^Quarantine Cabinet for Patient Hospital Task^0^0^^57^0^0^0^0^0^
+9607^Task_Patient_Hospital_Props_Desk01.adr^0^1^Morgue Desk for Hospital Patient Task^0^0^^57^0^0^0^0^0^
+9608^Task_Patient_Safe_FileCabinet01.adr^0^1^Locked Cabinet for Patient Task^0^0^^57^0^0^0^0^0^
+9609^Task_Orderly_Hospital_Props_Desk01.adr^0^1^Radiology Desk for Orderly Hospital Task^0^0^^57^0^0^0^0^0^
+9610^Task_Hospital_Orderly_ToolCabinet01.adr^0^1^Toolbox for Orderly Hospital Task^0^0^^57^0^0^0^0^0^
+9611^Task_Hospital_Researcher_TreasureChest.adr^0^0.5^Turn in cache for Researcher Hospital Task^0^0^^57^0^0^0^0^0^
+9612^Task_Hospital_Researcher_Locker.adr^0^1^Turn in for Lockbox A Hospital Task^0^0^^57^0^0^0^0^0^
+9613^Task_Orderly_Hospital_PaperDebris.adr^0^1^Crumpled Note for Orderly Hospital Task^0^0^^57^0^0^0^0^0^
+9614^Task_Nurse_Hospital_Props_DrugCabinet.adr^0^1^Nurse Cabinet for Hospital Task^0^0^^5^0^0^0^0^0^
+9615^Task_Hospital_Researcher_Locker02.adr^0^1^Turn in for Lockbox B Hospital Task^0^0^^57^0^0^0^0^0^
+9616^Task_Hospital_Researcher_Locker03.adr^0^1^Turn in for Lockbox C Hospital Task^0^0^^57^0^0^0^0^0^
+9617^Task_Hospital_Researcher_Locker04.adr^0^1^Turn in for Lockbox D Hospital Task^0^0^^57^0^0^0^0^0^
+9618^Common_DPO_NPCSpawner_HospitalLady.adr^0^1^Task.Npc.Hospital.Klavisk^2^0^^0^0^0^0^0^0^
+9619^Common_Props_Clothes_TacticalHelmet.adr^0^1^^0^0^^0^0^0^0^0^0^
+9620^SurvivorFemale_Face_SurgeonMask.adr^0^1^^2^0^^0^0^0^0^0^0^
+9621^SurvivorMale_Head_Mask_Scarecrow.adr^0^1^^1^0^^0^0^0^0^0^0^
+9622^SurvivorMale_Back_Backpack_Military.adr^0^1^Backpack_Military^1^0^^0^0^0^0^0^0^
+9623^SurvivorFemale_Back_Backpack_Military.adr^0^1^Backpack_Military^2^0^^0^0^0^0^0^0^
+9624^SurvivorFemale_Head_Mask_Scarecrow.adr^0^1^^2^0^^0^0^0^0^0^0^
+9625^SurvivorMale_Face_SurgeonMask.adr^0^1^^1^0^^0^0^0^0^0^0^
+9626^SurvivorMale_Armor_Kevlar_Basic_Patches.adr^0^1^^1^0^^0^0^0^0^0^0^
+9627^SurvivorMale_Armor_Kevlar_Basic_Velcro.adr^0^1^^1^0^^0^0^0^0^0^0^
+9628^SurvivorFemale_Armor_Kevlar_Basic_Patches.adr^0^1^^2^0^^0^0^0^0^0^0^
+9629^SurvivorFemale_Armor_Kevlar_Basic_Velcro.adr^0^1^^2^0^^0^0^0^0^0^0^
+9630^SurvivorFemale_Legs_Pants_Leggings.adr^0^1^^2^0^^0^0^0^0^0^0^
+9631^SurvivorMale_Legs_Pants_Leggings.adr^0^1^^1^0^^0^0^0^0^0^0^
+9632^SurvivorMale_Feet_Conveys_Tintable.adr^0^1^^1^0^^0^0^0^0^0^0^
+9633^SurvivorFemale_Feet_Conveys_Tintable.adr^0^1^^2^0^^0^0^0^0^0^0^
+9634^ZombieMale_Skin_01.adr^0^1^^1^0^^0^0^0^0^0^0^
+9635^ZombieMale_Head_01.adr^0^1^^1^0^^0^0^0^0^0^0^
+9636^SurvivorMale_Head_Helmet_Tactical_ChipsScratches.adr^0^1^^1^0^^0^0^0^0^0^0^
+9637^SurvivorFemale_Head_Helmet_Tactical_ChipsScratches.adr^0^1^^2^0^^0^0^0^0^0^0^
+9638^SurvivorMale_Chest_Jacket_Suit.adr^0^1^^1^0^^0^0^0^0^0^0^
+9639^SurvivorMale_Head_Helmet_TacticalAntlers.adr^0^1^^1^0^^0^0^0^0^0^0^
+9640^SurvivorFemale_Head_Helmet_TacticalAntlers.adr^0^1^^2^0^^0^0^0^0^0^0^
+9641^SurvivorFemale_Chest_Jacket_Suit.adr^0^1^^2^0^^0^0^0^0^0^0^
+9642^SurvivorMale_Legs_Pants_Slacks.adr^0^1^^1^0^^0^0^0^0^0^0^
+9643^SurvivorFemale_Legs_Pants_Slacks.adr^0^1^^2^0^^0^0^0^0^0^0^
+9644^NPC_Explosive_Barrel_Red01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9645^SurvivorMale_Head_Helmet_Motorcycle_Tintable.adr^0^1^^1^0^^0^0^0^0^0^0^
+9646^SurvivorMale_Head_HelmetSpikes_Motorcycle_Tintable.adr^0^1^^1^0^^0^0^0^0^0^0^
+9647^SurvivorFemale_Head_Helmet_Motorcycle_Tintable.adr^0^1^^2^0^^0^0^0^0^0^0^
+9648^SurvivorFemale_Head_HelmetSpikes_Motorcycle_Tintable.adr^0^1^^2^0^^0^0^0^0^0^0^
+9649^SurvivorMale_Armor_Badass_Basic.adr^0^1^^1^0^^0^0^0^0^0^0^
+9650^SurvivorFemale_Armor_Badass_Basic.adr^0^1^^2^0^^0^0^0^0^0^0^
+9651^SurvivorMale_Face_Mask_HockeyMask.adr^0^1^^1^0^^0^0^0^0^0^0^
+9652^SurvivorFemale_Face_Mask_HockeyMask.adr^0^1^^2^0^^0^0^0^0^0^0^
+9653^SurvivorFemale_Chest_Hoodie_Up_Tintable.adr^0^1^^2^0^^0^0^0^0^0^0^
+9654^SurvivorMale_Chest_Hoodie_Up_Tintable.adr^0^1^^1^0^^0^0^0^0^0^0^
+9655^SurvivorMale_Head_Helmet_TacticalSantaHat.adr^0^1^^1^0^^0^0^0^0^0^0^
+9656^SurvivorFemale_Head_Helmet_TacticalSantaHat.adr^0^1^^2^0^^0^0^0^0^0^0^
+9657^Common_Props_Traps_FireTrap.adr^0^1^Trap.Fire^0^0^^5^0^0^0^0^0^
+9658^Common_Props_Traps_FlashTrap.adr^0^1^Trap.Flash^0^0^^5^0^0^0^0^0^
+9659^Common_Props_Traps_GasTrap.adr^0^1^Trap.Gas^0^0^^5^0^0^0^0^0^
+9660^ItemSpawner_Z1_MilitaryBase_Hangar.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9661^ItemSpawner_Z1_MilitaryBase_MotorPool.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9662^ItemSpawner_Z1_MilitaryBase_Tents1.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9663^ItemSpawner_Z1_MilitaryBase_Tents2.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9664^SurvivorMale_Hair_ShortBun.adr^0^1^^1^0^^0^0^0^0^0^0^
+9665^SurvivorMale_Hair_Afro.adr^0^1^^1^0^^0^0^0^0^0^0^
+9666^SurvivorFemale_Hair_Afro.adr^0^1^^2^0^^0^0^0^0^0^0^
+9667^Screamer_01.adr^0^1^^2^0^^0^0^0^0^0^0^
+9668^SurvivorMale_Chest_Jacket_Farmer.adr^0^1^^1^0^^0^0^0^0^0^0^
+9669^SurvivorMale_Chest_Jacket_FarmerLeather.adr^0^1^^1^0^^0^0^0^0^0^0^
+9670^SurvivorFemale_Chest_Jacket_Farmer.adr^0^1^^2^0^^0^0^0^0^0^0^
+9671^SurvivorFemale_Chest_Jacket_FarmerLeather.adr^0^1^^2^0^^0^0^0^0^0^0^
+9672^SurvivorFemale_Hair_MediumMessy.adr^0^1^^2^0^^0^0^0^0^0^0^
+9673^SurvivorFemale_Hair_ShortMessy.adr^0^1^^2^0^^0^0^0^0^0^0^
+9674^Weapon_M24_3P.adr^0^1^Weapon_M24_Sniper_Rifle_3P^0^0^^2^0^0^0^0^0^
+9675^ZombieFemale_Head_02.adr^0^1^^2^0^^0^0^0^0^0^0^
+9676^ZombieFemale_Head_03.adr^0^1^Must use ZombieFemale_EyeLeft_01.adr!!^2^0^^0^0^0^0^0^0^
+9677^ZombieFemale_EyeLeft_01.adr^0^1^This goes to ZombieFemale_Head_03.adr!!^2^0^^0^0^0^0^0^0^
+9678^ZombieMale_Head_02.adr^0^1^^1^0^^0^0^0^0^0^0^
+9679^SurvivorMale_Legs_Pants_KneePads.adr^0^1^^1^0^^0^0^0^0^0^0^
+9680^SurvivorFemale_Legs_Pants_KneePads.adr^0^1^^2^0^^0^0^0^0^0^0^
+9681^SurvivorMale_Face_Bandana.adr^0^1^^1^0^^0^0^0^0^0^0^
+9682^SurvivorFemale_Face_Bandana.adr^0^1^^2^0^^0^0^0^0^0^0^
+9683^SurvivorMale_Eyes_Glasses_BugEye.adr^0^1^^1^0^^0^0^0^0^0^0^
+9684^SurvivorFemale_Eyes_Glasses_BugEye.adr^0^1^^2^0^^0^0^0^0^0^0^
+9685^SurvivorMale_Eyes_Glasses_BikerBasic.adr^0^1^^1^0^^0^0^0^0^0^0^
+9686^SurvivorFemale_Eyes_Glasses_BikerBasic.adr^0^1^^2^0^^0^0^0^0^0^0^
+9687^SurvivorFemale_Eyes_Glasses_MetalFrame.adr^0^1^^2^0^^0^0^0^0^0^0^
+9688^SurvivorMale_Eyes_Glasses_MetalFrame.adr^0^1^^1^0^^0^0^0^0^0^0^
+9689^SurvivorMale_Eyes_Glasses_Goggles.adr^0^1^^1^0^^0^0^0^0^0^0^
+9690^SurvivorFemale_Eyes_Glasses_Goggles.adr^0^1^^2^0^^0^0^0^0^0^0^
+9691^SurvivorFemale_Head_04.adr^0^1^^2^0^^0^0^0^0^0^0^
+9692^ZombieMale_Head_03.adr^0^1^^1^0^^0^0^0^0^0^0^
+9693^Weapon_Katana01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9694^Weapon_Katana01_3P.adr^0^1^^0^0^^0^0^0^0^0^0^
+9695^Weapon_Katana01_OnGround.adr^0^1^^0^0^^0^0^0^0^0^0^
+9696^Weapon_Katana01_OnGround.adr^0^1^Account.Weapon.Melee.Katana^0^0^^0^0^0^0^0^0^
+9697^SurvivorMale_Chest_Parka_M65.adr^0^1^^1^0^^0^0^0^0^0^0^
+9698^SurvivorFemale_Chest_Parka_M65.adr^0^1^^2^0^^0^0^0^0^0^0^
+9699^SurvivorMale_Back_Backpack_Survivor.adr^0^1^^1^0^^0^0^0^0^0^0^
+9700^SurvivorFemale_Back_Backpack_Survivor.adr^0^1^^2^0^^0^0^0^0^0^0^
+9701^City_Props_GasLamp_Fixture.adr^0^1^Light.GasLampFixture^0^0^^0^0^0^0^0^0^
+9702^City_Props_GasLamp_Fixture_Damage01.adr^0^1^Light.GasLampFixture first level of damage^0^0^^0^0^0^0^0^0^
+9703^City_Props_GasLamp_Fixture_Damage02.adr^0^1^Light.GasLampFixture second level of damage^0^0^^0^0^0^0^0^0^
+9704^SurvivorFemale_Eyes_Glasses_Goggles_Glow.adr^0^1^^2^0^^0^0^0^0^0^0^
+9705^SurvivorMale_Eyes_Glasses_Goggles_Glow.adr^0^1^^1^0^^0^0^0^0^0^0^
+9706^BackpackOnGround_ManSport.adr^0^1^BackpackOnGround_ManSport^0^0^^57^0^0^0^0^0^
+9707^BackpackOnGround_Survivor.adr^0^1^BackpackOnGround_Survivor^0^0^^0^0^0^0^0^0^
+9708^Common_Props_Clothes_Conveys.adr^0^1^Common_Props_Clothes_Conveys^0^0^^57^0^0^0^0^0^
+9709^Common_Props_BundleOfExplosiveArrows.adr^0^1^Common_Props_BundleOfExplosiveArrows^0^0^^5^0^0^0^0^0^
+9710^Common_Props_BundleOfIncindiaryArrows.adr^0^1^Common_Props_BundleOfIncindiaryArrows^0^0^^5^0^0^0^0^0^
+9711^City_Props_WallLight.adr^0^1^Light.WallLight with conduit for alleys^0^0^^0^0^0^0^0^0^
+9712^City_Props_WallLight_Damage01.adr^0^1^Light.WallLight Damaged with conduit for alleys^0^0^^0^0^0^0^0^0^
+9716^Vehicle_Common_Helicopter01_IgnitionVFX01.adr^0^1^MarkerHelicopter^0^0^^2^0^0^0^0^0^
+9717^Common_Props_GarbageCanLid02.adr^0^1^^0^0^^0^0^0^0^0^0^
+9718^Common_Props_PatioUmbrellaTable01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9719^SurvivorMale_Head_Hat_Cowboy.adr^0^1^^1^0^^0^0^0^0^0^0^
+9720^SurvivorFemale_Head_Hat_Cowboy.adr^0^1^^2^0^^0^0^0^0^0^0^
+9721^Common_Props_PatioChair01.adr^0^1^Lawn chair to be destroyed^0^0^^0^0^0^0^0^0^
+9722^Common_Props_Gravestone02.adr^0^1^Gravestone02^0^0^^0^0^0^0^0^0^
+9723^Common_Props_Gravestone02_Destroyed01.adr^0^1^Gravestone02.Damaged^0^0^^0^0^0^0^0^0^
+9724^Common_Props_Gravestone03.adr^0^1^Gravestone03.Obelisk^0^0^^0^0^0^0^0^0^
+9725^Church_Props_StainedGlass.adr^0^1^WindowGlass.Church^0^0^^6^0^0^0^0^0^
+9726^Church_Props_StainedGlass_Destroyed01.adr^0^1^WindowGlass.Church.Destroyed1^0^0^^6^0^0^0^0^0^
+9727^SurvivorMale_Head_Mask_Skull.adr^0^1^^1^0^^0^0^0^0^0^0^
+9728^SurvivorFemale_Head_Mask_Skull.adr^0^1^^2^0^^0^0^0^0^0^0^
+9729^SurvivorMale_Face_Mask_Luchador.adr^0^1^SurvivorMale_Face_Mask_Luchador.adr^0^0^SurvivorMale_Face_Mask_Luchador.adr^0^0^0^0^0^0^
+9730^SurvivorFemale_Face_Mask_Luchador.adr^0^1^SurvivorFemale_Face_Mask_Luchador.adr^2^0^^0^0^0^0^0^0^
+9731^SurvivorMale_Legs_Pants_ShortsKneepads.adr^0^1^SurvivorMale_Legs_Pants_ShortsKneepads.adr^1^0^^0^0^0^0^0^0^
+9732^SurvivorMale_Chest_Shirt_HalfTop.adr^0^1^^1^0^^0^0^0^0^0^0^
+9733^SurvivorFemale_Chest_Shirt_HalfTop.adr^0^1^^2^0^^0^0^0^0^0^0^
+9734^Trex_Dinosaur.adr^0^1^Trex^0^0^^0^0^0^0^0^0^
+9735^SurvivorFemale_Legs_Pants_ShortsKneepads.adr^0^1^SurvivorFemale_Legs_Pants_ShortsKneepads.adr^2^0^^0^0^0^0^0^0^
+9736^Common_Props_Clothes_FoldedPants.adr^0^1^Common_Props_Clothes_FoldedPants^0^0^^0^0^0^0^0^0^
+9737^BackpackOnGround_FannyPack.adr^0^1^BackpackOnGround_FannyPack^0^0^^0^0^0^0^0^0^
+9738^City_Props_Dumpster.adr^0^1^City_Props_Dumpster.adr^0^0^City_Props_Dumpster.adr^0^0^0^0^0^0^
+9739^SurvivorMale_Chest_Hoodie_Down_Tintable.adr^0^1^^1^0^^0^0^0^0^0^0^
+9740^SurvivorFemale_Chest_Hoodie_Down_Tintable.adr^0^1^^2^0^^0^0^0^0^0^0^
+9741^SurvivorMale_Chest_Parka_M65_Down.adr^0^1^^1^0^^0^0^0^0^0^0^
+9742^SurvivorFemale_Chest_Parka_M65_Down.adr^0^1^^2^0^^0^0^0^0^0^0^
+9743^SurvivorMale_Armor_WrestlingBelt_Basic.adr^0^1^^1^0^^0^0^0^0^0^0^
+9744^SurvivorFemale_Armor_WrestlingBelt_Basic.adr^0^1^^1^0^^0^0^0^0^0^0^
+9745^SurvivorMale_Hair_AfroMohawk.adr^0^1^^1^0^^0^0^0^0^0^0^
+9746^SurvivorFemale_Hair_AfroMohawk.adr^0^1^^2^0^^0^0^0^0^0^0^
+9747^SurvivorMale_Hair_SpikeMohawk.adr^0^1^^1^0^^0^0^0^0^0^0^
+9748^SurvivorFemale_Hair_SpikeMohawk.adr^0^1^^2^0^^0^0^0^0^0^0^
+9749^SurvivorMale_HatHair_Long.adr^0^1^^1^0^^0^0^0^0^0^0^
+9750^SurvivorFemale_HatHair_Long.adr^0^1^^2^0^^0^0^0^0^0^0^
+9751^SurvivorMale_HatHair_Short.adr^0^1^^1^0^^0^0^0^0^0^0^
+9752^SurvivorFemale_HatHair_Short.adr^0^1^^2^0^^0^0^0^0^0^0^
+9753^SurvivorMale_Hands_Gloves_Padded.adr^0^1^SurvivorMale_Hands_Gloves_Padded^1^0^^0^0^0^0^0^0^
+9754^SurvivorFemale_Hands_Gloves_Padded.adr^0^1^SurvivorFemale_Hands_Gloves_Padded.adr^0^0^SurvivorFemale_Hands_Gloves_Padded.adr^0^0^0^0^0^0^
+9755^SurvivorFemale_Feet_WrestlingBoots.adr^0^1^^2^0^^0^0^0^0^0^0^
+9756^SurvivorMale_Feet_WrestlingBoots.adr^0^1^^1^0^^0^0^0^0^0^0^
+9757^Residential_Props_LivingRoom_TV.adr^0^1^Furniture TV^0^0^^0^0^0^0^0^0^
+9758^SurvivorMale_Head_Mask_BunnyBlue.adr^0^1^^1^0^^0^0^0^0^0^0^
+9759^SurvivorMale_Head_Mask_BunnyPink.adr^0^1^^1^0^^0^0^0^0^0^0^
+9760^SurvivorFemale_Head_Mask_BunnyBlue.adr^0^1^^2^0^^0^0^0^0^0^0^
+9761^SurvivorFemale_Head_Mask_BunnyPink.adr^0^1^^2^0^^0^0^0^0^0^0^
+9762^SurvivorMale_Armor_FootballPads_Spiked.adr^0^1^SurvivorMale_Armor_FootballPads_Spiked.adr^1^0^SurvivorMale_Armor_FootballPads_Spiked.adr^0^0^0^0^0^0^
+9763^SurvivorFemale_Armor_FootballPads_Spiked.adr^0^1^SurvivorFemale_Armor_FootballPads_Spiked.adr^2^0^SurvivorFemale_Armor_FootballPads_Spiked.adr^0^0^0^0^0^0^
+9764^City_Props_StopLight.adr^0^1^City_Props_StopLight.adr^0^0^City_Props_StopLight.adr^0^0^0^0^0^0^
+9765^ZombieMale_Head_04.adr^0^1^^1^0^^0^0^0^0^0^0^
+9766^FPSurvivorMale001.adr^0^1^Survivor Male First Person Arms^1^0^^0^0^0^0^0^0^
+9767^FPSurvivorFemale001.adr^0^1^Survivor Female First Person Arms^2^0^^0^0^0^0^0^0^
+9768^Vehicle_Common_Helicopter01_Ignition01_CharacterDrop.adr^0^1^IgnitionPlayerSpawnHelicopter^0^0^^2^0^0^0^0^0^
+9769^SurvivorMale_Head_04.adr^0^1^^1^0^SurvivorMale_Head_04.adr^0^0^0^0^0^0^
+9770^Common_OffRoader_Prop_NoLOD.adr^0^1^Airdrop.OffRoader^0^0^^0^0^0^0^0^0^
+9771^SurvivorFemale_Head_Helmet_Wrestling.adr^0^1^Head.Helmet.Wrestling.Female^2^0^^0^0^0^0^0^0^
+9772^SurvivorMale_Head_Helmet_Wrestling.adr^0^1^Head.Helmet.Wrestling.Male^1^0^^0^0^0^0^0^0^
+9773^SurvivorFemale_ExplodedHead_01.adr^0^1^SurvivorFemale_ExplodedHead_01.adr^2^0^^0^0^0^0^0^0^
+9774^ZombieFemale_ExplodedHead_01.adr^0^1^ZombieFemale_ExplodedHead_01.adr^2^0^^0^0^0^0^0^0^
+9775^City_Props_StreetLight.adr^0^1^Light.StreetLight.City - basic^0^0^^0^0^0^0^0^0^
+9776^City_Props_Tree01.adr^0^1^Tree in city with metal bars around it DTO^0^0^^0^0^0^0^0^0^
+9777^SurvivorMale_Armor_Tactical.adr^0^1^SurvivorMale_Armor_Tactical.adr^1^0^^0^0^0^0^0^0^
+9778^SurvivorFemale_Armor_Tactical.adr^0^1^SurvivorFemale_Armor_Tactical.adr^2^0^^0^0^0^0^0^0^
+9779^SurvivorMale_Chest_Shirt_Henley.adr^0^1^SurvivorMale_Chest_Shirt_Henley.adr^1^0^^0^0^0^0^0^0^
+9780^SurvivorFemale_Chest_Shirt_Henley.adr^0^1^SurvivorFemale_Chest_Shirt_Henley.adr^2^0^^0^0^0^0^0^0^
+9781^Common_OffRoader_Destroyed_Bumper_Front.adr^0^1^Destroyed OffRoader Front Bumper^0^0^^2^0^0^0^0^0^
+9782^Common_OffRoader_Destroyed_Bumper_Rear.adr^0^1^Destroyed OffRoader Rear Bumper^0^0^^2^0^0^0^0^0^
+9783^Common_OffRoader_Destroyed_Tire_LeftFront.adr^0^1^Destroyed OffRoader Left Front Tire^0^0^^2^0^0^0^0^0^
+9784^Common_OffRoader_Destroyed_Tire_Spare.adr^0^1^Destroyed OffRoader Spare Tire^0^0^^2^0^0^0^0^0^
+9785^Common_PickupTruck_Destroyed_Bumper_Front.adr^0^1^Destroyed PickupTruck Front Bumper^0^0^^2^0^0^0^0^0^
+9786^Common_PickupTruck_Destroyed_Bumper_Rear.adr^0^1^Destroyed PickupTruck Rear Bumper^0^0^^2^0^0^0^0^0^
+9787^Common_PickupTruck_Destroyed_Tire_LeftFront.adr^0^1^Destroyed PickupTruck Left Front Tire^0^0^^2^0^0^0^0^0^
+9788^Common_PickupTruck_Destroyed_Tire_RightRear.adr^0^1^Destroyed PickupTruck Right Rear Tire^0^0^^2^0^0^0^0^0^
+9789^Vehicle_Common_ATV01_Destroyed_Grill.adr^0^1^Destroyed ATV Grill^0^0^^2^0^0^0^0^0^
+9790^Vehicle_Common_ATV01_Destroyed_HandleBars.adr^0^1^Destroyed ATV Handle Bars^0^0^^2^0^0^0^0^0^
+9791^Vehicle_Common_ATV01_Destroyed_Tire_LeftFront.adr^0^1^Destroyed ATV Left Front Tire^0^0^^2^0^0^0^0^0^
+9792^Vehicle_Common_ATV01_Destroyed_Tire_RightRear.adr^0^1^Destroyed ATV Right Rear Tire^0^0^^2^0^0^0^0^0^
+9793^SurvivorFemale_Feet_Workboots.adr^0^1^SurvivorFemale_Feet_Workboots.adr^2^0^^0^0^0^0^0^0^
+9794^SurvivorMale_Feet_Workboots.adr^0^1^SurvivorMale_Feet_Workboots.adr^1^0^^0^0^0^0^0^0^
+9795^Common_Props_StreetNameSign_SPine_Maple.adr^0^1^Sign.StreetName_SPine_Maple^0^0^^2^0^0^0^0^0^
+9796^SurvivorMale_Back_Backpack_Tactical.adr^0^1^^1^0^^0^0^0^0^0^0^
+9797^SurvivorFemale_Back_Backpack_Tactical.adr^0^1^^2^0^^0^0^0^0^0^0^
+9798^SurvivorMale_Head_Hat_BaseballCap.adr^0^1^SurvivorMale_Head_Hat_BaseballCap.adr^1^0^^0^0^0^0^0^0^
+9799^SurvivorFemale_Head_Hat_BaseballCap.adr^0^1^SurvivorFemale_Head_Hat_BaseballCap.adr^2^0^^0^0^0^0^0^0^
+9800^SurvivorMale_Head_Hat_BackwardsBaseballCap.adr^0^1^SurvivorMale_Head_Hat_BackwardsBaseballCap.adr^1^0^^0^0^0^0^0^0^
+9801^SurvivorFemale_Head_Hat_BackwardsBaseballCap.adr^0^1^SurvivorFemale_Head_Hat_BackwardsBaseballCap.adr^2^0^^0^0^0^0^0^0^
+9802^ItemSpawner_KotK_Weapons01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9803^ItemSpawner_KotK_Backpack01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9804^ItemSpawner_KotK_FirstAidKit01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9805^ItemSpawner_KotK_Gear01.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9806^SurvivorMale_Legs_Pants_Underwear.adr^0^1^SurvivorMale_Legs_Pants_Underwear.adr^1^0^^0^0^0^0^0^0^
+9807^SurvivorFemale_Legs_Pants_Underwear.adr^0^1^SurvivorFemale_Legs_Pants_Underwear.adr^2^0^^0^0^0^0^0^0^
+9808^SurvivorFemale_Chest_Bra.adr^0^1^SurvivorFemale_Chest_Bra.adr^2^0^^0^0^0^0^0^0^
+9809^City_Structures_Buildings_Int_WallHole01.adr^0^1^Building wall with hole busted through it. NO LONGER A DTO. See WallHoleBlocker^0^0^^0^0^0^0^0^0^
+9810^City_Structures_Buildings_Int_WallHoleBlocked01.adr^0^1^Building wall NOT busted through yet. DTO^0^0^^0^0^0^0^0^0^
+9811^Common_Props_StreetNameSign_Oak_Third.adr^0^1^Sign.StreetName_Oak_Third^0^0^^0^0^0^0^0^0^
+9812^Common_Props_StreetNameSign_Aspen_Third.adr^0^1^Sign.StreetName_Aspen_Third^0^0^^0^0^0^0^0^0^
+9813^Residential_Props_Fence_Tall01_Side01.adr^0^1^Fence.Tall1x1 Residential^0^0^^0^0^0^0^0^0^
+9814^Residential_Props_Fence_Tall01_Post01.adr^0^1^Fence.Tall Post Residential^0^0^^0^0^0^0^0^0^
+9815^Residential_Props_Fence_Tall01_Gate01.adr^0^1^Fence.Tall Gate Residential^0^0^^0^0^0^0^0^0^
+9816^Farm_Props_Fences_Fence01.adr^0^1^Fence.1x1 Farm^0^0^^0^0^0^0^0^0^
+9817^Farm_Props_Fences_Fence02.adr^0^1^Fence.1x2 Farm^0^0^^0^0^0^0^0^0^
+9818^Farm_Props_Fences_Post01.adr^0^1^Fence.Post Farm^0^0^^0^0^0^0^0^0^
+9819^Farm_Props_Fences_FenceGate01.adr^0^1^Fence.Gate Farm^0^0^^0^0^0^0^0^0^
+9820^Industrial_Props_ChainLinkFence_Straight.adr^0^1^Fence.ChainLink.1x1 Industrial^0^0^^0^0^0^0^0^0^
+9821^Industrial_Props_ChainLinkFence_Corner.adr^0^1^Fence.ChainLink.Corner Industrial^0^0^^0^0^0^0^0^0^
+9822^Industrial_Props_ChainLinkFence_Gate.adr^0^1^Fence.ChainLink.Gate Industrial - half fence and open gate^0^0^^0^0^0^0^0^0^
+9823^SurvivorMale_Head_Helmet_ParaMilitary.adr^0^1^^1^0^^0^0^0^0^0^0^
+9824^SurvivorMale_Head_Helmet_ParaMilitaryFull.adr^0^1^^1^0^^0^0^0^0^0^0^
+9825^SurvivorFemale_Head_Helmet_ParaMilitaryFull.adr^0^1^^2^0^^0^0^0^0^0^0^
+9826^SurvivorFemale_Head_Helmet_ParaMilitary.adr^0^1^^2^0^^0^0^0^0^0^0^
+9827^SurvivorMale_Head_Hat_Crown.adr^0^1^^1^0^^0^0^0^0^0^0^
+9828^SurvivorFemale_Head_Hat_Crown.adr^0^1^^2^0^^0^0^0^0^0^0^
+9830^SurvivorMale_Chest_Shirt_PoloLongSleeve.adr^0^1^SurvivorMale_Chest_Shirt_PoloLongSleeve.adr^1^0^^0^0^0^0^0^0^
+9831^SurvivorFemale_Chest_Shirt_PoloLongSleeve.adr^0^1^SurvivorFemale_Chest_Shirt_PoloLongSleeve.adr^2^0^^0^0^0^0^0^0^
+9832^Common_Props_StreetNameSign_Aspen_Second.adr^0^1^Sign.StreetName_Aspen_Second^0^0^^0^0^0^0^0^0^
+9833^SurvivorFemale_Legs_Pants_Paramilitary.adr^0^1^Wear.Legs.Pants.Tech.Female^0^0^^0^0^0^0^0^0^
+9834^SurvivorMale_Legs_Pants_Paramilitary.adr^0^1^Wear.Legs.Pants.Tech.Male^0^0^^0^0^0^0^0^0^
+9835^Industrial_Props_ChainLinkFence_Breach.adr^0^1^Fence.ChainLink.1x1 Breach Industrial - big hole in fence^0^0^^0^0^0^0^0^0^
+9836^Industrial_Props_ChainLinkFence_Post.adr^0^1^Fence.ChainLink.Post Industrial - just the pole^0^0^^0^0^0^0^0^0^
+9839^Weapons_Pistol_44Magnum01.adr^0^1^First Person Magnum^0^0^^2^0^0^0^0^0^
+9840^Weapons_Pistol_44Magnum01_3P.adr^0^1^Third Person Magnum^0^0^^2^0^0^0^0^0^
+9841^SurvivorMale_Legs_Pants_CargoInBoots.adr^0^1^^1^0^^0^0^0^0^0^0^
+9842^SurvivorFemale_Legs_Pants_CargoInBoots.adr^0^1^^2^0^^0^0^0^0^0^0^
+9843^SurvivorMale_Head_Mask_Jester.adr^0^1^SurvivorMale_Head_Mask_Jester.adr^0^0^SurvivorMale_Head_Mask_Jester.adr^0^0^0^0^0^0^
+9844^SurvivorFemale_Head_Mask_Jester.adr^0^1^SurvivorFemale_Head_Mask_Jester.adr^0^0^SurvivorFemale_Head_Mask_Jester.adr^0^0^0^0^0^0^
+9845^City_Props_StreetLightParking.adr^0^1^Light.StreetLightParking.City - square lights, concrete base^0^0^^0^0^0^0^0^0^
+9846^City_Props_FireHydrant.adr^0^1^City_Props_FireHydrant.adr^0^0^City_Props_FireHydrant.adr^0^0^0^0^0^0^
+9847^Weapons_M9Auto.adr^0^1^Firtst Person M9Auto^0^0^^2^0^0^0^0^0^
+9848^Weapons_M9Auto_3P.adr^0^1^Third Person M9Auto^0^0^^2^0^0^0^0^0^
+9851^Common_Props_Target_Round10cmRings.adr^0^1^^0^0^^0^0^0^0^0^0^
+9852^SurvivorMale_Head_Mask_Unicorn.adr^0^1^^1^0^^0^0^0^0^0^0^
+9853^SurvivorFemale_Head_Mask_Unicorn.adr^0^1^^2^0^^0^0^0^0^0^0^
+9854^SurvivorMale_Face_Respirator_FullFace.adr^0^1^^1^0^^0^0^0^0^0^0^
+9855^SurvivorMale_Face_Respirator_FFSteamPunk.adr^0^1^^1^0^^0^0^0^0^0^0^
+9856^SurvivorFemale_Face_Respirator_FullFace.adr^0^1^^2^0^^0^0^0^0^0^0^
+9857^SurvivorFemale_Face_Respirator_FFSteamPunk.adr^0^1^^2^0^^0^0^0^0^0^0^
+9858^SurvivorFemale_Head_Mask_UncleSam.adr^0^1^^2^0^^0^0^0^0^0^0^
+9859^SurvivorMale_Head_Mask_UncleSam.adr^0^1^^1^0^^0^0^0^0^0^0^
+9860^Common_Props_CarParts_Keys.adr^0^1^Key.Vehicle.OnGround^0^0^^0^0^0^0^0^0^
+9879^Weapons_Bow01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9880^Weapons_Bow01_3P.adr^0^1^^0^0^^0^0^0^0^0^0^
+9881^Common_DPO_DoorProxy_Industrial.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9882^Common_DPO_DoorProxy_Office.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9883^Common_DPO_DoorProxy_Residential.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9884^Doors_Commercial_01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9885^Weapon_Pistol_380Auto.adr^0^1^First Person 380Auto^0^0^^2^0^0^0^0^0^
+9886^Weapon_Pistol_380Auto_3P.adr^0^1^Third Person 380Auto^0^0^^2^0^0^0^0^0^
+9887^Hospital_Door01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9888^Hospital_Door01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9889^Hospital_DoorDouble01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9890^Hospital_DoorDouble01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9891^Hospital_DoorDoubleMetal01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9892^Hospital_DoorDoubleMetal01_Placer.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9893^SurvivorMale_Head_03.adr^0^1^SurvivorMale_Head_03.adr^1^0^^0^0^0^0^0^0^
+9894^SurvivorFemale_Head_03.adr^0^1^SurvivorFemale_Head_03.adr^2^0^^0^0^0^0^0^0^
+9897^Doors_Business_Glass.adr^0^1^^0^0^^0^0^0^0^0^0^
+9898^Doors_Business_GlassBroken01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9899^Doors_Business_GlassBroken02.adr^0^1^^0^0^^0^0^0^0^0^0^
+9900^Doors_Business_GlassBroken03.adr^0^1^^0^0^^0^0^0^0^0^0^
+9901^Doors_Cabin_01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9902^Doors_Cabin_Broken01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9903^Doors_Industrial_01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9904^Doors_Residential_Front.adr^0^1^^0^0^^0^0^0^0^0^0^
+9905^Doors_Residential_Interior.adr^0^1^^0^0^^0^0^0^0^0^0^
+9906^Common_DPO_DoorProxy_ResidentialFront.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9907^Common_DPO_DoorProxy_CommercialGlass.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9908^Common_DPO_DoorProxy_Cabin.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+9909^SurvivorMale_Feet_SilentBoots.adr^0^1^^1^0^^0^0^0^0^0^0^
+9910^SurvivorFemale_Feet_SilentBoots.adr^0^1^^2^0^^0^0^0^0^0^0^
+9911^Industrial_Props_Crates_Crate01.adr^0^1^^0^0^^0^0^0^0^0^0^
+9912^Industrial_Props_Crates_Crate02.adr^0^1^^0^0^^0^0^0^0^0^0^
+9913^City_Props_NewsPaperVending.adr^0^1^NewsPaper Vending Machine DTO^0^0^^0^0^0^0^0^0^
+9914^SurvivorMale_Head_Helmet_Shogun.adr^0^1^^1^0^^0^0^0^0^0^0^
+9915^SurvivorFemale_Head_Helmet_Shogun.adr^0^1^^2^0^^0^0^0^0^0^0^
+9916^City_Props_ParkingMeter.adr^0^1^ParkingMeter DTO^0^0^^0^0^0^0^0^0^
+9917^City_Props_PostalBox01.adr^0^1^PostalBox - big blue mailbox on sidewalk DTO^0^0^^0^0^0^0^0^0^
+9918^City_Props_TrafficSigns_Town.adr^0^1^TrafficSigns for in city and suburbs DTO^0^0^^0^0^0^0^0^0^
+9919^City_Props_GarbageCan01.adr^0^1^Garbage cans - multiple with trash on ground DTO^0^0^^0^0^0^0^0^0^
+9920^City_Props_GarbageCan02.adr^0^1^Garbage can - concrete DTO^0^0^^0^0^0^0^0^0^
+9921^City_Props_UtilityBox.adr^0^1^Utility Box - big metal box on concrete slab on sidewalk DTO^0^0^^0^0^0^0^0^0^
+9922^SurvivorMale_Armor_Shogun.adr^0^1^^1^0^^0^0^0^0^0^0^
+9923^SurvivorFemale_Armor_Shogun.adr^0^1^^2^0^^0^0^0^0^0^0^
+9924^Residential_Props_CommunalMailbox.adr^0^1^Mailbox - big box with mailboxes for a whole neighborhood DTO^0^0^^0^0^0^0^0^0^
+9925^Residential_Props_MunicipalGarbageCans.adr^0^1^Garbage Can with wheels - plastic Z2 DTO^0^0^^0^0^0^0^0^0^
+9926^SurvivorMale_Hair_MediumMessy.adr^0^1^^1^0^^0^0^0^0^0^0^
+9927^City_Props_TrafficSigns_StopSigns.adr^0^1^Stop Sign - City Z2 DTO^0^0^^0^0^0^0^0^0^
+9929^City_Props_ParkingMeter_Damaged.adr^0^1^ParkingMeter Damaged DTO^0^0^^0^0^0^0^0^0^
+9940^DTO_PostalBox_Legs.adr^0^1^PostalBox Damaged DTO^0^0^^0^0^0^0^0^0^
+9941^DTO_CommunalMailbox_Stump.adr^0^1^Communal Mailbox Damaged DTO^0^0^^0^0^0^0^0^0^
+9942^DTO_Signs_TrafficsignPole.adr^0^1^TrafficSigns Damaged DTO^0^0^^0^0^0^0^0^0^
+9943^City_Props_StreetSigns_StreetNames_Sign.adr^0^1^Single street name sign. DTO^0^0^^0^0^0^0^0^0^
+9944^DTO_Signs_StreetsignPole.adr^0^1^Street name sign with post - Damaged. DTO^0^0^^0^0^0^0^0^0^
+9946^DTO_NewspaperVending01_Base.adr^0^1^NewsPaper Vending Machine - Damaged DTO^0^0^^0^0^0^0^0^0^
+9947^DTO_Signs_TrafficsignPole_Double.adr^0^1^TrafficSigns - Large metal highway sign with two posts. Damaged DTO^0^0^^0^0^0^0^0^0^
+9948^City_Props_TrafficSigns_HighWay_LargeSigns_Road_TwoPost01.adr^0^1^TrafficSigns - Large metal highway sign with two posts. DTO^0^0^^0^0^0^0^0^0^
+9950^City_Props_StreetSigns_StreetNames_SignPost.adr^0^1^Single street name sign with post. DTO^0^0^^0^0^0^0^0^0^
+9952^Weapon_Spear01_OnGround.adr^0^1^WeaponSpear01_OnGround^0^0^^5^0^0^0^0^0^
+9981^DTO_Signs_TrafficsignHighway_Wood_Base.adr^0^1^TrafficSigns - Wooden highway sign with two posts. Damaged DTO^0^0^^0^0^0^0^0^0^
+9982^City_Props_TrafficSigns_HighWay_LargeSigns_Wood_TwoPost01.adr^0^1^TrafficSigns - Wooden highway sign with two posts. DTO^0^0^^0^0^0^0^0^0^
+9983^SurvivorMale_Legs_Pants_Baggy.adr^0^1^^1^0^^0^0^0^0^0^0^
+9984^SurvivorFemale_Legs_Pants_Baggy.adr^0^1^^2^0^^0^0^0^0^0^0^
+9987^Commercial_Props_PendantLighting.adr^0^1^Light for commercial buildings. DTO^0^0^^0^0^0^0^0^0^
+9988^Commercial_Props_PendantLighting_Damaged.adr^0^1^Light for commercial buildings. Damaged DTO^0^0^^0^0^0^0^0^0^
+9989^SurvivorFemale_Chest_Shirt_GamerJersey.adr^0^1^^2^0^^0^0^0^0^0^0^
+9990^SurvivorMale_Chest_Shirt_GamerJersey.adr^0^1^^1^0^^0^0^0^0^0^0^
+9991^Weapon_Pistol_45Auto_3P.adr^0^1^Weapon_Pistol_45Auto_3P.adr^0^0^^2^0^0^0^0^0^
+9992^City_Props_TrafficSigns_HighWay.adr^0^1^TrafficSigns - Small highway sign for city. DTO^0^0^^0^0^0^0^0^0^
+9993^CampGround_Props_Cooler.adr^0^1^Cooler for campground. DTO^0^0^^0^0^0^0^0^0^
+9994^Cabins_Props_Barrels_Basket01.adr^0^1^Wooden basket for cabins. DTO^0^0^^0^0^0^0^0^0^
+9995^CampGround_Props_Tent01.adr^0^1^Tent.Campground small dome tent DTO^0^0^^0^0^0^0^0^0^
+9996^CampGround_Props_Tent01_Damaged.adr^0^1^Tent.Campground small dome tent DTO damaged^0^0^^0^0^0^0^0^0^
+9997^Residential_Props_PatioFurnitureSet_Chair.adr^0^1^Plastic patio chair. DTO^0^0^^0^0^0^0^0^0^
+9998^Residential_Props_PatioFurnitureSet_Table.adr^0^1^Plastic patio table. DTO^0^0^^0^0^0^0^0^0^
+9999^CampGround_Props_FoldingChair01.adr^0^1^Small folding camping chair. DTO^0^0^^0^0^0^0^0^0^
+10000^Church_Props_FoldingChairs.adr^0^1^Standard folding chair. DTO^0^0^^0^0^0^0^0^0^
+10001^Restaurant_Props_CafeTableandChairs_Chair.adr^0^1^Outdoor chair for cafes. DTO^0^0^^0^0^0^0^0^0^
+10002^Restaurant_Props_CafeTableandChairs_Table.adr^0^1^Outdoor table for cafes. DTO^0^0^^0^0^0^0^0^0^
+10003^Restaurant_Props_CafeTableandChairs_Umbrella.adr^0^1^Outdoor umbrella for cafe table set. DTO^0^0^^0^0^0^0^0^0^
+10004^Restaurant_Props_SquareTableAndChairs_Chair.adr^0^1^Restaurant chair. DTO^0^0^^0^0^0^0^0^0^
+10005^Common_Props_SpikeTrap_10m.adr^0^1^Wood Spikes 10m^0^0^^5^0^0^0^0^0^
+10006^SurvivorMale_Legs_Pants_StraightLeg.adr^0^1^SurvivorMale_Legs_Pants_StraightLeg.adr^1^0^^0^0^0^0^0^0^
+10007^SurvivorFemale_Legs_Pants_StraightLeg.adr^0^1^SurvivorFemale_Legs_Pants_StraightLeg.adr^2^0^^0^0^0^0^0^0^
+10008^SurvivorFemale_Legs_Pants_SkinnyLeg.adr^0^1^SurvivorFemale_Legs_Pants_SkinnyLeg.adr^2^0^^0^0^0^0^0^0^
+10009^SurvivorMale_Legs_Pants_SkinnyLeg.adr^0^1^SurvivorMale_Legs_Pants_SkinnyLeg.adr^0^0^^0^0^0^0^0^0^
+10010^Industrial_Props_Barriers_CrowdBarrier01.adr^0^1^Metal crowd barrier^0^0^^0^0^0^0^0^0^
+10011^SurvivorMale_Head_Mask_Ape.adr^0^1^^1^0^^0^0^0^0^0^0^
+10012^SurvivorFemale_Head_Mask_Ape.adr^0^1^^2^0^^0^0^0^0^0^0^
+10013^DTO_Lights_Dam_LightEmergency.adr^0^1^Damaged red emergency light for the dam. DTO ^0^0^^0^0^0^0^0^0^
+10014^DTO_Lights_Dam_LightLamp.adr^0^1^Damaged ceiling light for the dam. DTO^0^0^^0^0^0^0^0^0^
+10015^DTO_Lights_Dam_LightWall.adr^0^1^Damaged wall light for the dam. DTO^0^0^^0^0^0^0^0^0^
+10016^DTO_Lights_Residential_BedroomLampTall.adr^0^1^Damaged tall bedroom lamp for houses. DTO^0^0^^0^0^0^0^0^0^
+10017^DTO_Lights_Residential_BedroomLampSm.adr^0^1^Damaged small bedroom lamp for houses. DTO^0^0^^0^0^0^0^0^0^
+10018^Dam_Props_LightEmergency.adr^0^1^Red emergency light for the dam. DTO ^0^0^^0^0^0^0^0^0^
+10019^Dam_Props_LightLamp.adr^0^1^Ceiling light for the dam. DTO^0^0^^0^0^0^0^0^0^
+10020^Dam_Props_LightWall.adr^0^1^Wall light for the dam. DTO^0^0^^0^0^0^0^0^0^
+10021^Dam_Props_LightFlood.adr^0^1^Floodlight for the dam. DTO^0^0^^0^0^0^0^0^0^
+10022^Residential_Props_Bedroom_LampSmall.adr^0^1^Small bedroom lamp for houses. DTO^0^0^^0^0^0^0^0^0^
+10023^Residential_Props_Bedroom_LampLarge.adr^0^1^Tall bedroom lamp for houses. DTO^0^0^^0^0^0^0^0^0^
+10024^City_Structures_Blockade_Floodlight01.adr^0^1^Blockade floodlight. DTO^0^0^^0^0^0^0^0^0^
+10025^Residential_Props_Bedroom_CeilingFan_Spinning.adr^0^1^Ceiling fan turned on - Spinning blades. DTO^0^0^^0^0^0^0^0^0^
+10026^Residential_Props_Bedroom_CeilingFan.adr^0^1^Ceiling fan turned off. DTO^0^0^^0^0^0^0^0^0^
+10027^City_Props_StopLight_NoLeftTurnLight.adr^0^1^City_Props_StopLight with LeftTurnLight hidden^0^0^^0^0^0^0^0^0^
+10028^City_Props_StopLight_NoArm.adr^0^1^City_Props_StopLight with entire arm hidden^0^0^^0^0^0^0^0^0^
+10029^Common_DPO_MarketCrate_Crate01.adr^1^1^Market crate - shoot to open.^0^0^^5^0^0^0^0^0^
+10030^Commercial_Props_ShoppingCart.adr^0^1^ShoppingCart Z2 DTO^0^0^^0^0^0^0^0^0^
+10031^SurvivorMale_Back_Backpack_Mansport_Tintable.adr^0^1^^1^0^^0^0^0^0^0^0^
+10032^SurvivorFemale_Back_Backpack_Mansport_Tintable.adr^0^1^^2^0^^0^0^0^0^0^0^
+10033^Survivormale_Head_Mask_Pumpkin.adr^0^1^^1^0^^0^0^0^0^0^0^
+10034^SurvivorFemale_Head_Mask_Pumpkin.adr^0^1^^2^0^^0^0^0^0^0^0^
+10035^Common_Props_MilitaryBase_HighFence1x1_Corner.adr^0^1^Fence.ChainLink.High1x1Corner MilitaryBase - tall chainlink fence^0^0^^0^0^0^0^0^0^
+10036^Common_Props_MilitaryBase_HighFence1x1.adr^0^1^Fence.ChainLink.High1x1 MilitaryBase - tall chainlink fence^0^0^^0^0^0^0^0^0^
+10037^Common_Props_MilitaryBase_HighFence1x2.adr^0^1^Fence.ChainLink.High1x2 MilitaryBase - tall chainlink fence^0^0^^0^0^0^0^0^0^
+10038^SurvivorMale_Feet_Jeds.adr^0^1^^1^0^^0^0^0^0^0^0^
+10039^SurvivorFemale_Feet_Jeds.adr^0^1^^2^0^^0^0^0^0^0^0^
+10040^Common_Props_Clothes_Jeds.adr^0^1^Common_Props_Clothes_Jeds^0^0^^0^0^0^0^0^0^
+10041^SurvivorMale_Head_Mask_Pig.adr^0^1^^1^0^^0^0^0^0^0^0^
+10042^SurvivorFemale_Head_Mask_Pig.adr^0^1^^2^0^^0^0^0^0^0^0^
+10043^SurvivorMale_Chest_Hoodie_Up.adr^0^1^SurvivorMale_Chest_Hoodie_Up.adr^0^0^^0^0^0^0^0^0^
+10044^SurvivorFemale_Chest_Hoodie_Up.adr^0^1^SurvivorFemale_Chest_Hoodie_Up.adr^0^0^^0^0^0^0^0^0^
+10045^SurvivorMale_Chest_Hoodie_Down.adr^0^1^SurvivorMale_Chest_Hoodie_Down.adr^0^0^^0^0^0^0^0^0^
+10046^SurvivorFemale_Chest_Hoodie_Down.adr^0^1^SurvivorFemale_Chest_Hoodie_Down.adr^0^0^^0^0^0^0^0^0^
+10047^Common_Props_MilitaryBase_RoadBlock_GatePost.adr^0^1^MilitaryBase.RoadBlock.Post Common_Props - gate board attaches to this - DTO^0^0^^0^0^0^0^0^0^
+10048^Common_Props_MilitaryBase_RoadBlock_Support.adr^0^1^MilitaryBase.RoadBlock.Support Common_Props - gate board rests on this - DTO^0^0^^0^0^0^0^0^0^
+10049^^0^1^^0^0^^0^0^0^0^0^0^
+10050^Common_Props_Clothes_SkiMask.adr^0^1^Common_Props_Clothes_SkiMask^0^0^^0^0^0^0^0^0^
+10051^CampGround_Props_Lantern01_Destroyed.adr^0^1^Damaged campground lantern DTO^0^0^^0^0^0^0^0^0^
+10053^CampGround_Props_Lantern01.adr^0^1^Campground lantern DTO^0^0^^0^0^0^0^0^0^
+10054^Common_DPO_DoorProxy_Camper.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+10055^Vehicles_Camper01_Door.adr^0^1^^0^0^^0^0^0^0^0^0^
+10056^SurvivorMale_Armor_Homemade.adr^0^1^^1^0^^0^0^0^0^0^0^
+10057^SurvivorFemale_Armor_Homemade.adr^0^1^^2^0^^0^0^0^0^0^0^
+10058^Common_Props_Armor_Homemade.adr^0^1^Common_Props_Armor_Homemade.adr^0^0^^0^0^0^0^0^0^
+10059^SurvivorFemale_Hair_MediumWavy.adr^0^1^SurvivorFemale_Hair_MediumWavy.adr^2^0^^0^0^0^0^0^0^
+10060^Common_OffRoader_Tintable.adr^0^1^^0^0^^0^0^0^0^0^0^
+10063^SurvivorMale_Chest_Jacket_Tactical.adr^0^1^SurvivorMale_Chest_Jacket_Tactical^1^0^^0^0^0^0^0^0^
+10064^SurvivorFemale_Chest_Jacket_Tactical.adr^0^1^SurvivorFemale_Chest_Jacket_Tactical^2^0^^0^0^0^0^0^0^
+10065^Common_Props_Gunbench.adr^0^1^Weapon Workbench^0^0^^0^0^0^0^0^0^
+10066^SurvivorMale_Head_Mask_Demon.adr^0^1^^1^0^^0^0^0^0^0^0^
+10067^SurvivorFemale_Head_Mask_Demon.adr^0^1^^2^0^^0^0^0^0^0^0^
+10072^SurvivorMale_Legs_Pants_Warmups.adr^0^1^SurvivorMale_Legs_Pants_Warmups.adr^1^0^^0^0^0^0^0^0^
+10073^SurvivorFemale_Legs_Pants_Warmups.adr^0^1^SurvivorFemale_Legs_Pants_Warmups.adr^2^0^^0^0^0^0^0^0^
+10075^Hospital_Props_BodyBag01.adr^0^1^^0^0^^0^0^0^0^0^0^
+10076^Hospital_Props_BodyBag02.adr^0^1^^0^0^^0^0^0^0^0^0^
+10078^Commercial_Props_FireExtinguisher.adr^0^1^^0^0^^0^0^0^0^0^0^
+10079^Commercial_Props_FireExtinguisher_JustHanger.adr^0^1^^0^0^^0^0^0^0^0^0^
+10080^NPCSpawner_FireExtinguisher.adr^0^1^^0^0^^0^0^0^0^0^0^
+10082^Common_DPO_DoorProxy_BathroomStall.adr^0^1^DO NOT DELETE!! Used to place objects in the world^0^0^^0^0^0^0^0^0^
+10083^Doors_Office_BathroomStall.adr^0^1^ ^0^0^^0^0^0^0^0^0^
+10084^Vehicle_Common_PickupTruck_Tintable.adr^0^1^Vehicle PickupTruck Tintable^0^0^^0^0^0^0^0^0^
+10085^Common_Vehicle_Sedan_Tintable_01.adr^0^1^^0^0^^0^0^0^0^0^0^
+10087^SurvivorMale_Head_Mask_Paperbag.adr^0^1^^1^0^^0^0^0^0^0^0^
+10088^SurvivorFemale_Head_Mask_Paperbag.adr^0^1^^2^0^^0^0^0^0^0^0^
+10109^SurvivorMale_Chest_Jacket_Puffy.adr^0^1^^1^0^^0^0^0^0^0^0^
+10110^SurvivorFemale_Chest_Jacket_Puffy.adr^0^1^^2^0^^0^0^0^0^0^0^
+10111^SurvivorMale_Back_Backpack_Urban.adr^0^1^^1^0^^0^0^0^0^0^0^
+10112^SurvivorFemale_Back_Backpack_Urban.adr^0^1^^2^0^^0^0^0^0^0^0^
+10113^SurvivorMale_Head_Hat_Beanie.adr^0^1^^1^0^^0^0^0^0^0^0^
+10114^SurvivorFemale_Head_Hat_Beanie.adr^0^1^^2^0^^0^0^0^0^0^0^
+10115^SurvivorMale_Head_Helmet_Aviator.adr^0^1^^1^0^^0^0^0^0^0^0^
+10116^SurvivorFemale_Head_Helmet_Aviator.adr^0^1^^2^0^^0^0^0^0^0^0^

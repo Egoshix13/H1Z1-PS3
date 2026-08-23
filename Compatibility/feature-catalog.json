@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "features": [
+    {
+      "id": "identity.login-roster",
+      "area": "identity",
+      "status": "verified",
+      "targetCritical": true,
+      "clientProof": true,
+      "dependencies": [],
+      "evidence": ["client-exe-161178", "click-round38-latest", "server-selftests-r39"],
+      "automatedTests": ["--selftest-accounts", "--selftest-soe"],
+      "notes": "Character creation, persistence, selection and login-to-zone correlation are exercised by the target client and offline tests."
+    },
+    {
+      "id": "menu.camera-wardrobe",
+      "area": "menu",
+      "status": "verified",
+      "targetCritical": true,
+      "clientProof": true,
+      "dependencies": ["identity.login-roster"],
+      "evidence": ["click-round37-core", "server-selftests-r39", "captured-appearance-table"],
+      "automatedTests": ["--selftest-gender", "--selftest-render", "--selftest-appearance"],
+      "notes": "Menu camera, mannequin and wardrobe selection work in the retained real-client corpus."
+    },
+    {
+      "id": "world.loot-inventory",
+      "area": "world",
+      "status": "partial",
+      "targetCritical": true,
+      "clientProof": false,
+      "dependencies": ["identity.login-roster"],
+      "evidence": ["click-round37-core", "click-round38-latest", "server-selftests-r39", "reference-ground-item-identity-1087", "runtime-errorbaditem-correlation"],
+      "automatedTests": ["--selftest-world", "--selftest-inventory", "--selftest-reach"],
+      "notes": "Core pickup, drop, re-pickup, stack, equipment and shredding paths are click-proven. The reference-proven ClientNpcComponent NAME_ID correction is implemented and byte-regressed, but remains partial until a fresh target-client session proves the retained ErrorBadItem diagnostics are gone."
+    },
+    {
+      "id": "world.doors",
+      "area": "world",
+      "status": "verified",
+      "targetCritical": true,
+      "clientProof": true,
+      "dependencies": ["identity.login-roster"],
+      "evidence": ["click-round37-core", "server-selftests-r39"],
+      "automatedTests": ["--selftest-world"],
+      "notes": "Door streaming, interaction, ninety-degree toggle and held-key suppression are click-proven."
+    },
+    {
+      "id": "vehicle.core",
+      "area": "vehicle",
+      "status": "verified",
+      "targetCritical": true,
+      "clientProof": true,
+      "dependencies": ["identity.login-roster"],
+      "evidence": ["click-round38-latest", "server-selftests-r39"],
+      "automatedTests": ["--selftest-vehicle"],
+      "notes": "Enter, possess, drive, relay, passenger and exit paths work; population and retail balance are tracked separately."
+    },
+    {
+      "id": "protocol.target-flow-coverage",
+      "area": "protocol",
+      "status": "partial",
+      "targetCritical": true,
+      "clientProof": false,
+      "dependencies": [],
+      "evidence": ["client-registration-1087", "protocol-xref-1087"],
+      "automatedTests": ["--selftest-soe"],
+      "notes": "The packet-registration catalogue is broad, but hundreds of binary-only layouts remain and target-flow coverage is not yet computed automatically."
+    },
+    {
+      "id": "combat.remote-player",
+      "area": "combat",
+      "status": "partial",
+      "targetCritical": true,
+      "clientProof": false,
+      "dependencies": ["world.loot-inventory"],
+      "evidence": ["server-selftests-r39", "click-round38-latest"],
+      "automatedTests": ["--selftest-combat", "--selftest-weapondefs"],
+      "notes": "The practice target proves the internal hit-to-death path, but two real clients have not yet certified remote damage, death and corpse state."
+    },
+    {
+      "id": "combat.throwables",
+      "area": "combat",
+      "status": "partial",
+      "targetCritical": true,
+      "clientProof": false,
+      "dependencies": ["combat.remote-player"],
+      "evidence": ["click-round38-latest", "runtime-warning-ledger", "runtime-errorbaditem-correlation"],
+      "automatedTests": ["--selftest-combat"],
+      "notes": "Packet-clock correlation disproves the earlier ErrorBadItem grenade attribution. Throwables remain partial because a complete target-client projectile, fuse, effect and damage lifecycle has not yet been certified."
+    },
+    {
+      "id": "match.drop-parachute",
+      "area": "match",
+      "status": "provisional",
+      "targetCritical": true,
+      "clientProof": true,
+      "dependencies": ["identity.login-roster"],
+      "evidence": ["click-round38-latest", "runtime-warning-ledger", "server-selftests-r39"],
+      "automatedTests": ["--selftest-match", "--selftest-vehicle"],
+      "notes": "Drop and parachute function, but rail position, span and plane representation are provisional rather than retail-proven."
+    },
+    {
+      "id": "match.gas",
+      "area": "match",
+      "status": "provisional",
+      "targetCritical": true,
+      "clientProof": false,
+      "dependencies": ["match.drop-parachute"],
+      "evidence": ["runtime-warning-ledger", "server-selftests-r39"],
+      "automatedTests": ["--selftest-match"],
+      "notes": "The ten-wave state machine exists, while radii, holds, anchors, decay and damage still contain derived or guessed values."
+    },
+    {
+      "id": "match.endgame-reset",
+      "area": "match",
+      "status": "partial",
+      "targetCritical": true,
+      "clientProof": false,
+      "dependencies": ["match.gas", "combat.remote-player"],
+      "evidence": ["server-selftests-r39"],
+      "automatedTests": ["--selftest-match", "--selftest-combat"],
+      "notes": "Offline tests cover death, winner and reset seams; a complete real-client match has not certified the entire sequence."
+    },
+    {
+      "id": "match.airdrops",
+      "area": "match",
+      "status": "missing",
+      "targetCritical": true,
+      "clientProof": false,
+      "dependencies": ["match.drop-parachute"],
+      "evidence": ["source-missing-managers"],
+      "automatedTests": [],
+      "notes": "Payload data exists but no runtime airdrop manager currently spawns or advances an airdrop."
+    },
+    {
+      "id": "match.spectator",
+      "area": "match",
+      "status": "missing",
+      "targetCritical": true,
+      "clientProof": false,
+      "dependencies": ["combat.remote-player", "match.endgame-reset"],
+      "evidence": ["server-selftests-r39"],
+      "automatedTests": [],
+      "notes": "Late-join flags exist, but the target-client spectator flow and protocol have not been implemented or certified."
+    },
+    {
+      "id": "social.groups-duo-fives",
+      "area": "social",
+      "status": "planned",
+      "targetCritical": false,
+      "clientProof": false,
+      "dependencies": ["combat.remote-player"],
+      "evidence": ["source-groups-phase2"],
+      "automatedTests": [],
+      "notes": "Solo is the first certification playlist; Group opcodes and team semantics are required before duo and fives can enter the target contract."
+    },
+    {
+      "id": "vehicle.retail-population",
+      "area": "vehicle",
+      "status": "provisional",
+      "targetCritical": true,
+      "clientProof": false,
+      "dependencies": ["vehicle.core"],
+      "evidence": ["runtime-warning-ledger"],
+      "automatedTests": ["--selftest-vehicle"],
+      "notes": "Vehicle caps, target counts and placement fallbacks are implementation decisions rather than retail-proven distributions."
+    },
+    {
+      "id": "world.retail-loot-population",
+      "area": "world",
+      "status": "provisional",
+      "targetCritical": true,
+      "clientProof": true,
+      "dependencies": ["world.loot-inventory"],
+      "evidence": ["runtime-warning-ledger", "click-round38-latest"],
+      "automatedTests": ["--selftest-world", "--selftest-reach"],
+      "notes": "Loot works mechanically, but population and distribution use measured reference sessions and derived retail targets rather than authoritative 2017 server data."
+    },
+    {
+      "id": "appearance.female-coverage",
+      "area": "appearance",
+      "status": "partial",
+      "targetCritical": true,
+      "clientProof": false,
+      "dependencies": ["menu.camera-wardrobe"],
+      "evidence": ["captured-appearance-table", "runtime-warning-ledger", "server-selftests-r39"],
+      "automatedTests": ["--selftest-gender", "--selftest-render"],
+      "notes": "Gender substitution is tested, while several granted apparel items still use a male-mesh fallback on female bodies."
+    },
+    {
+      "id": "progression.daily-challenges",
+      "area": "progression",
+      "status": "missing",
+      "targetCritical": false,
+      "clientProof": false,
+      "dependencies": ["match.endgame-reset"],
+      "evidence": ["source-missing-managers"],
+      "automatedTests": [],
+      "notes": "No challenge manager or authoritative 2017 challenge backend is currently implemented."
+    },
+    {
+      "id": "voice.backend",
+      "area": "voice",
+      "status": "partial",
+      "targetCritical": false,
+      "clientProof": true,
+      "dependencies": ["identity.login-roster"],
+      "evidence": ["click-round38-latest", "server-selftests-r39"],
+      "automatedTests": ["--selftest-console"],
+      "notes": "The client-facing acknowledgement and alert are implemented; no actual Vivox-equivalent voice service is connected."
+    },
+    {
+      "id": "scale.real-150-clients",
+      "area": "scale",
+      "status": "missing",
+      "targetCritical": true,
+      "clientProof": false,
+      "dependencies": ["match.endgame-reset"],
+      "evidence": ["server-selftests-r39"],
+      "automatedTests": [],
+      "notes": "Synthetic population checks are not equivalent to 150 protocol clients under latency, loss, jitter and retransmission pressure."
+    },
+    {
+      "id": "just-survive.crafting-building",
+      "area": "excluded",
+      "status": "out-of-scope",
+      "targetCritical": false,
+      "clientProof": false,
+      "dependencies": [],
+      "evidence": ["client-exe-161178"],
+      "automatedTests": [],
+      "notes": "Just Survive crafting and base building are not part of the King of the Kill Preseason 3 target."
+    }
+  ]
+}

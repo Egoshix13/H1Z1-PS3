@@ -1,0 +1,26 @@
+# .NET build output
+**/bin/
+**/obj/
+publish/
+release/
+
+# Local server state
+accounts/
+out/
+clientlogs/
+*.log
+*.tmp
+
+# IDE and OS files
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Local overrides and secrets
+.env
+.env.*
+!.env.example
+ClientConfig.ini

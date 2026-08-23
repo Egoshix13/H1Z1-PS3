@@ -1,0 +1,1364 @@
+{
+  "model": "KOTK 2017 loot - ground, containers and magazines",
+  "origin": "r25-loot-feel, 2026-08-21, over r24-kotk-containers' model. The user's verdict on the round-24 build was 'the looting is Just Survive loot not KOTK, a few bullets here and there'. The content was already 100% KOTK (39,828 of 39,828 ground items in the roster) - what was wrong was the COMPOSITION: ammunition was 40.4% of everything on the floor and outnumbered guns 1.67 to 1, and 8,992 of those 16,085 ammunition placements were INJECTED by a round-23 pairing rule that round 24's own bundled reserve stack had made redundant. Round 25 makes the two complementary, cuts the ammunition weight in the two big ground pools, makes each stack worth taking, gives the weapons spawner the gear tail it never had (it drew guns and bullets and NOTHING else - which is why a whole city block of interiors produced zero medical items in the 19:24 session), and lifts the density to retail's measured ~3 per interior room. Every deviation is in 'changes' with its evidence class, and the server prints the whole ledger at boot.",
+  "density": {
+    "note": "Retail KOTK rooms hold 0-6 loose items, mean about 3 - ten rooms counted across two houses in compr.mp4 t=165-207, frames in out\\wave20260821-r24\\kotk-containers\\retail\\ (0, ~3, ~3, 1, 1-2, ~5, ~6, ~5, ~2, ~4), every count a floor because part of each room is off camera. TWO numbers describe our world: the per-ITEM figure round 23 used, which can never read below 1, and the per-SPAWNER-ROOM figure round 24 added, which is what a player walks through and which read 0.50 with 61% of rooms empty on the round-23 world. The cap bounds the top; spawnChance sets the floor. ROUND 25: the floor is retail's own number now. The per-INTERIOR-ROOM census reads mean 2.83, median 3 against retail's ten counted rooms (0, ~3, ~3, 1, 1-2, ~5, ~6, ~5, ~2, ~4, mean ~3); round 24 read 2.29 and asserted only >=1.5.",
+    "roomRadius": 4.0,
+    "roomYTolerance": 2.0,
+    "maxItemsPerRoom": 6,
+    "maxWeaponsPerRoom": 2,
+    "symmetricRoomCap": true,
+    "singletonCategories": [
+      "backpack",
+      "armour",
+      "helmet"
+    ],
+    "pairWeaponsWithAmmo": true,
+    "maxItemsPerPanel": 4,
+    "pairOnlyWhenNoReserve": true
+  },
+  "loadedAmmo": {
+    "note": "RETAIL-PROVEN: a gun on the floor has an EMPTY magazine. compr.mp4, ammo HUD (mag/reserve, just above the health bar), one second after each take and before any reload - 12GA Pump Shotgun 0/12 at t=180 (retail\\hud_025.jpg, prompt '[F] Take 12GA Pump Shotgun' at retail\\pr_023.jpg), Wildstyle AK-47 0/30 at t=202 (retail\\hotbar_ak.jpg), Frostbite AR-15 0/0 at t=208.5 (retail\\hb_208.5.jpg, a three-weapon hotbar reading 6/6, 0/60, 0/0). Three pickups, three empty magazines. The RESERVE is the part that varies: the shotgun and the AK carried a magazine or two of their calibre with them and the AR-15 carried nothing, with no ammunition pickup anywhere in the 4 fps prompt scan before them - so reserveChance 0.66 (2 of 3) and one to two magazines, DERIVED from n=3. Loose ammunition also spawns as its own floor item in every room ('[F] Take .223 Round' on a green blob, retail\\pr_223.jpg), which is what the pairWeaponsWithAmmo rule reproduces.",
+    "enabled": true,
+    "defaultFractionMin": 0.0,
+    "defaultFractionMax": 0.0,
+    "rounds": {
+      "10": {
+        "min": 0,
+        "max": 0
+      },
+      "2229": {
+        "min": 0,
+        "max": 0
+      },
+      "1374": {
+        "min": 0,
+        "max": 0
+      },
+      "1718": {
+        "min": 0,
+        "max": 0
+      },
+      "2": {
+        "min": 0,
+        "max": 0
+      },
+      "1997": {
+        "min": 0,
+        "max": 0
+      },
+      "1991": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "reserveChance": 0.66,
+    "reserveMagazinesMin": 1,
+    "reserveMagazinesMax": 2
+  },
+  "categories": {
+    "weapon": [
+      10,
+      2229,
+      1374,
+      1718,
+      2,
+      1997,
+      1991,
+      1986,
+      83,
+      84
+    ],
+    "ammo": [
+      1429,
+      2325,
+      1511,
+      1428,
+      1998,
+      1719,
+      1992,
+      112
+    ],
+    "backpack": [
+      2124,
+      2112,
+      2113,
+      2114,
+      2115,
+      2116,
+      2117
+    ],
+    "armour": [
+      2271
+    ],
+    "helmet": [
+      2168,
+      2170,
+      2169,
+      2171,
+      2172
+    ],
+    "throwable": [
+      65,
+      2235,
+      2236,
+      2237,
+      14
+    ],
+    "med": [
+      2423,
+      2424
+    ],
+    "duct": [
+      134
+    ],
+    "waist": [
+      1803
+    ],
+    "shoes": [
+      2215,
+      2216,
+      2217,
+      2218,
+      2206,
+      2207,
+      2208,
+      2209
+    ],
+    "clothing": [
+      2127,
+      2128,
+      2137,
+      2138,
+      2139,
+      2140,
+      2141,
+      2142,
+      2143,
+      2145,
+      2173,
+      2174,
+      2175,
+      2176,
+      2177,
+      2178,
+      2096,
+      2100,
+      2102,
+      2104,
+      2105,
+      2106,
+      2162,
+      2166
+    ]
+  },
+  "ammoFor": {
+    "10": 1429,
+    "2229": 2325,
+    "1374": 1511,
+    "1718": 1719,
+    "2": 1428,
+    "1997": 1998,
+    "1991": 1992,
+    "1986": 112
+  },
+  "ammoCount": {
+    "1429": {
+      "min": 30,
+      "max": 30
+    },
+    "2325": {
+      "min": 30,
+      "max": 30
+    },
+    "1511": {
+      "min": 6,
+      "max": 6
+    },
+    "1719": {
+      "min": 6,
+      "max": 6
+    },
+    "1428": {
+      "min": 7,
+      "max": 7
+    },
+    "1998": {
+      "min": 15,
+      "max": 15
+    },
+    "1992": {
+      "min": 7,
+      "max": 7
+    },
+    "112": {
+      "min": 5,
+      "max": 5
+    }
+  },
+  "changes": [
+    {
+      "change": "removed",
+      "item": 2246,
+      "name": "Crossbow",
+      "evidence": "UNPROVEN-BY-ABSENCE",
+      "why": "No crossbow is in the retail 2017 weapon roster (Steam guide 891429833) and none is visible anywhere in compr.mp4. Its only ammunition in this data is the Wooden Arrow, a Just Survive crafting item. Named by the user in round 22."
+    },
+    {
+      "change": "removed",
+      "item": 112,
+      "name": "Wooden Arrow",
+      "evidence": "UNPROVEN-BY-ABSENCE",
+      "why": "Crossbow ammunition; removed with the crossbow. Named by the user verbatim."
+    },
+    {
+      "change": "removed",
+      "item": [
+        2112,
+        2113,
+        2115,
+        2116,
+        2117
+      ],
+      "name": "Black / Blue / Green / Orange / Red Backpack",
+      "evidence": "UNPROVEN-BY-ABSENCE",
+      "why": "The civilian coloured backpacks are the 'survival packs' the user named. Retail KOTK's ground backpack is the MILITARY backpack."
+    },
+    {
+      "change": "added",
+      "item": 1991,
+      "name": "R380",
+      "evidence": "PROVEN item, DERIVED weight",
+      "why": "Retail 2017 pistol. Round 23 added it with an analogy weight of 20/40 and it became the most common gun on the map (831 of 4,705). Round 24 re-weights it from the client's own KOTK skin catalogue: the R380 carries ONE branded skin in build 1087 against the AR-15's fifteen, so it is a low-tier gun and is weighted like one."
+    },
+    {
+      "change": "added",
+      "item": 1992,
+      "name": ".380 Round",
+      "evidence": "PROVEN item, UNPROVEN weight",
+      "why": "The R380's ammunition; without it the R380 is a paperweight."
+    },
+    {
+      "change": "added",
+      "item": 14,
+      "name": "Molotov Cocktail",
+      "evidence": "PROVEN item, UNPROVEN weight",
+      "why": "KOTK 2017 throwable: item 14, weapon definition 7, WORLD_MODEL_ID 9449, item class 25078 - the class of the four grenades already in the gear table."
+    },
+    {
+      "change": "not added",
+      "item": 2751,
+      "name": "Hellfire 4-6",
+      "evidence": "REFUSED",
+      "why": "No WORLD_MODEL_ID in ServerItemDefinitions and no 4.6x30mm ammunition item anywhere in the 2017 sheet, so it would be an unreloadable mystery model on the floor."
+    },
+    {
+      "change": "not added",
+      "item": null,
+      "name": "vehicle parts (battery / turbo / sparkplug)",
+      "evidence": "REFUSED",
+      "why": "Retail KOTK vehicles are driveable where they stand; battery and sparkplug hunting is Just Survive."
+    },
+    {
+      "change": "re-weighted",
+      "item": [
+        10,
+        2229,
+        1374,
+        1373,
+        1718,
+        2,
+        1997,
+        1991
+      ],
+      "name": "the whole weapon pool",
+      "evidence": "DERIVED from the client's own 1087 catalogue",
+      "why": "Round 23 shipped pistols 2,784 against rifles+shotguns 1,921, which is backwards for a battle royale, and every weight in it was 'the reference's, kept' or 'by analogy'. There IS a retail-derived ranking of the KOTK roster in this build's own data and nobody had used it: the 2017 item sheet carries the KOTK skin catalogue, and the number of BRANDED SKINS a gun has is how prominent it was in the game people bought crates for. Distinct skin names in ServerItemDefinitions_2017: AR-15 15, Riot Shotgun 15, Sniper Rifle 12, AK-47 7, .44 Magnum 3, M1911A1 1, R380 1, M9 1. The pool is ordered that way and the boot census prints the resulting counts."
+    },
+    {
+      "change": "kept",
+      "item": [
+        2,
+        1428
+      ],
+      "name": "M1911A1 and the .45 Round",
+      "evidence": "PROVEN KOTK - the click-visual claim is REFUTED",
+      "why": "click-visual-report.md section 8 calls these 'the clearest surviving Just Survive loot entry'. They are not. The 1087 client's own catalogue carries 'Shallow Grave M1911A1' (item 3550 weapon / 3567 skin, NAME_ID 14655) - a KOTK crate skin line, which exists only for guns that are IN King of the Kill. The M1911A1 is also in the Steam-guide roster round 23 cited. It stays, at the bottom tier its single skin argues for; the .45 Round stays because it is the M1911A1's calibre."
+    },
+    {
+      "change": "added",
+      "item": [
+        2169,
+        2171,
+        2290
+      ],
+      "name": "Gray / White Motorcycle Helmet, Camo Tactical Helmet",
+      "evidence": "PROVEN items, DERIVED weights",
+      "why": "click-visual-report.md section 8: 'the coloured helmet variants (Red Motorcycle Helmet) are Just Survive craftables rather than KOTK's plain Motorcycle Helmet'. There is no plain one - 2168 Black / 2169 Gray / 2170 Red / 2171 White ARE the base helmets (ITEM_CLASS 25000); the branded ones (Dr DisRespect, ANGRYPUG, Rasta ...) are the 25034 skins. The ground pool now draws the colour family instead of only red. 2168 Black is REFUSED: it has an ITEM_APPEARANCE_DEFINITIONS row but no WORLD_MODEL_ID, so it would lie on the floor as the fallback model."
+    },
+    {
+      "change": "removed",
+      "item": 1602,
+      "name": "Blue Camo Military Backpack",
+      "evidence": "PROVEN defect - it renders GREY",
+      "why": "1602 has WORLD_MODEL_ID 9093 so it looks right on the ground, and NO ITEM_APPEARANCE_DEFINITIONS row in dynamicappearance_1087.json, so the moment it is worn it goes out with an empty shader group - the defect the round-23 log flagged five times for helmet 2170. 2121 and 2124 both have rows. Its weight goes to them. (For equipment-resend: 2170 DOES have a row in that file - it is among the 714 ITEM_APPEARANCE_DEFINITIONS ITEM_IDs - so the grey helmet is a LOADER defect, not missing data.)"
+    },
+    {
+      "change": "re-weighted",
+      "item": null,
+      "name": "the gear pool's ammunition share",
+      "evidence": "DERIVED from the 18:05 session",
+      "why": "ItemSpawner_KotK_Gear01 is 100,250 of Z2's 166,158 spawner positions - 60 per cent of the world - and round 23's gear pool was 29 per cent ammunition and 12 per cent bandages by weight. The 18:05 player looted a hospital and a strip mall for two and a half minutes and came away with 'five ammo stacks and nothing else' (click-visual-report.md section 8), never seeing an AK-47, a shotgun, an M9, armour, a first aid kit or a grenade. Ammunition is cut in the gear pool because the pairing rule already puts a gun's own calibre within four metres of it; the weight goes to armour, helmets, throwables, medical and guns."
+    },
+    {
+      "change": "raised",
+      "item": null,
+      "name": "spawnChance: weapons 18->34, gear 12->28, hospital 50->65, backpack 25->16",
+      "evidence": "CALIBRATED against the new per-SPAWNER-ROOM census",
+      "why": "Round 23 measured density per ITEM - 'for each item, how many items are within 4 m' - a figure that can never read below 1 and is blind to every room that got nothing. It read a healthy 2.39 over a world in which 61 per cent of Z2's 40,225 spawner rooms held NOTHING and the mean room held 0.50 items, which is the world the 18:05 player called empty. The new census measures rooms, so it can read low, and these chances are tuned against it. Backpacks go DOWN because round 23 put 1,925 of them on the ground against 1,866 rifles and shotguns; a player needs one."
+    },
+    {
+      "change": "fixed",
+      "item": null,
+      "name": "the per-room cap is now symmetric",
+      "evidence": "PROVEN by the boot census: cap and measured MAX now agree",
+      "why": "Round 23 asked 'how full is the ball around the spot I am about to use?' Room balls overlap, so three placements at 3 m spacing are each legal and the middle one ends up with three neighbours inside its own four metres. The census measures every item-centred ball, so it printed 6 against a cap of 3 and the round-23 report explained it away as geometry. It is not geometry - the player standing on the middle item sees the middle item's ball. The rule is now applied to every already-placed neighbour as well, and cap and measurement agree."
+    },
+    {
+      "change": "raised",
+      "item": null,
+      "name": "maxItemsPerRoom 3 -> 6",
+      "evidence": "PROVEN from retail footage: ten rooms counted, 0-6 items, mean ~3",
+      "why": "Round 23 set the cap at 3 from a reading of compr.mp4 that sampled at 1 fps and counted 'bathroom 1, living room 1, bedroom 1'. A denser re-sample of the same video (frames in out\\wave20260821-r24\\kotk-containers\\retail\\) counted ten distinct rooms across two houses: 0, ~3, ~3, 1, 1-2, ~5, ~6, ~5, ~2, ~4 - mean about 3, and five-to-six item rooms are common rather than exceptional (house B's tiled utility room, floor_ak.jpg, holds about six including the AK-47). Every count is a FLOOR, because part of each room is off camera. So retail's band is 0-6, not 0-2, and the cap that matches it is 6. The singleton categories are what stop that becoming round 22's pile of three backpacks and two vests."
+    },
+    {
+      "change": "added",
+      "item": null,
+      "name": "an EMPTY magazine in every gun on the floor",
+      "evidence": "PROVEN from retail footage: three pickups, all mag 0",
+      "why": "Round 23 left the world with no opinion about how loaded a ground gun is, so ZoneCombat handed every picked-up weapon a FULL clip by default. Retail does the opposite and the footage is unambiguous - the ammo HUD reads mag/reserve just above the health bar, and one second after each take, before any reload: 12GA Pump Shotgun 0/12 (hud_025.jpg, t=180), Wildstyle AK-47 0/30 (hotbar_ak.jpg, t=202), Frostbite AR-15 0/0 (hb_208.5.jpg, t=208.5). The magazine is empty every time. So the spawner now states 0 rounds, the pickup carries it into ZoneCombat, and r23-weapon-tail's ItemAdd tail reports it - the gun you find needs an R press, exactly as retail's did."
+    },
+    {
+      "change": "added",
+      "item": null,
+      "name": "a reserve stack bundled with the gun",
+      "evidence": "DERIVED from the same three pickups (n=3)",
+      "why": "The other half of what those three HUD readings say: the RESERVE is not always empty. The shotgun arrived with 12 rounds behind it (two magazines) and the AK-47 with 30 (one), with no ammunition pickup anywhere in the four-frames-per-second prompt scan that preceded them; the AR-15 arrived with none. So retail bundles a magazine or two of the right calibre with SOME ground weapons. Two of three carried one, so reserveChance is 0.66 and the roll is one or two magazines. n=3 - the chance is derived, the mechanism is proven."
+    },
+    {
+      "change": "replaced",
+      "item": null,
+      "name": "all 47 container loot tables",
+      "evidence": "PROVEN unreachable on Z2 / PROVEN airdrop consumer",
+      "why": "The reference ships 47 container tables that can draw 122 distinct Just Survive ids (canned food, seeds, syringes, locker keys, 'Refrigerator Note', civilian clothing) and nothing in this server had ever read the directory. On KOTK the reference makes them unreachable twice over - worldobjectmanager.ts:36-38 sets Z1_lootableProps to an empty array under USE_Z2_ZONEDATA, and createProps :1009 is gated behind isSurvival() - leaving exactly ONE consumer: createAirdropContainer :853, which indexes the container tables by one of six names (Farmer, Demolitioner, Medic, Builder, Fighter, Supplier). Those six now carry KOTK 2017 payloads; the other 41 are installed EMPTY, because retail KOTK has no searchable furniture."
+    },
+    {
+      "change": "fixed",
+      "item": null,
+      "name": "the weapon/ammunition pairing is now COMPLEMENTARY to the bundled reserve",
+      "evidence": "PROVEN redundant by round 24's own change; retail-supported by compr.mp4",
+      "why": "THE fix for 'a few bullets here and there'. Round 23 added the pairing rule when a ground gun carried nothing at all: every gun got a loose stack of its calibre dropped in the same room. Round 24 then ALSO bundled a reserve stack into two ground guns in three (retail-proven: 12GA 0/12, AK-47 0/30) and nobody removed the first rule, so a gun was supplied TWICE. The loose half was 8,992 placements - 56% of the 19:24 world's 16,085 ammunition items - and every one of them held a room slot and a proximity-panel row that a helmet, a vest or a medkit could have had. The retail footage says the same thing: the only loose-ammunition prompt in the whole 4 fps prompt scan ('[F] Take .223 Round', retail/pr_223.jpg) is the calibre of the AR-15 that was picked up at 0/0 with NO reserve, while the AK-47 (0/30) and the 12GA (0/12) brought their own. So a gun that already carries a reserve is left alone. Coverage is unchanged - 99.6% of ground guns can be fed - and 0 are supplied twice. density.pairOnlyWhenNoReserve=false restores round 24."
+    },
+    {
+      "change": "re-weighted",
+      "item": null,
+      "name": "ammunition's weight in both big ground pools",
+      "evidence": "DERIVED from the 19:24 census and the retail room counts",
+      "why": "Weapons01 was 22% ammunition by weight and Gear01 15%, on top of the injected pairing. Cut to 9% and 10%. Ammunition ends at 21.6% of the ground and 0.85 stacks per gun, against round 24's 40.4% and 1.67. It is still the second most common thing on the floor, which is what retail looks like: the living room at compr.mp4 t=208 (retail/z_208_floor.jpg) holds an AR-15, TWO green Common_Props_AmmoBox02 ammunition boxes and one round green first-aid tin - a gun and a medkit alongside the bullets, not bullets alone."
+    },
+    {
+      "change": "raised",
+      "item": [
+        1429,
+        2325,
+        1511,
+        1469,
+        1428,
+        1998,
+        1719,
+        1992
+      ],
+      "name": "the size of a loose ammunition stack - one to two magazines, not seven rounds",
+      "evidence": "DERIVED from the round-24 reserve model (clip x 1-2), which is retail-measured",
+      "why": "The 19:24 player picked up .44 x8, .44 x8, .380 x8, .223 x7, 9mm x10, 7.62 x11 and 7.62 x7 - four of those in a row before he found anything else. Seven rounds is not a find. A loose stack now holds the same one-to-two magazines the bundled reserve holds, per calibre: .223 and 7.62 20-40 (AR-15/AK-47 clip 30), 9mm 18-36 (M9 clip 15), .45 and .380 12-24 (clip 7), 12ga, .308 and .44 8-16 (clip 5-6). Fewer stacks, each one worth stopping for."
+    },
+    {
+      "change": "added",
+      "item": [
+        2271,
+        2170,
+        2169,
+        2171,
+        2172,
+        2290,
+        65,
+        14,
+        2236,
+        2237,
+        2235,
+        78,
+        24
+      ],
+      "name": "a gear and medical tail on ItemSpawner_KotK_Weapons01",
+      "evidence": "PROVEN GAP from the 19:24 session",
+      "why": "Weapons01 drew GUNS AND AMMUNITION AND NOTHING ELSE - no armour, no helmet, no throwable, no medical item at all. The 19:24 player landed in a block where Weapons01 is 44.8% of the spawner positions against the map's 28.6% (analysis/spawner-mix.json), and the visual report's tally for the whole session is 4 guns, 13 ammunition sightings, 3 wearables, 1 grenade and ZERO medical items. That is the table, not chance. Weapons01 now carries a 25%-by-weight tail of vest / helmet / throwable / first aid kit / bandage, so a gun room hands you a gun AND something to wear."
+    },
+    {
+      "change": "raised",
+      "item": null,
+      "name": "spawnChance: weapons 34->52, gear 28->44, firstaidkit 35->48, backpack 16->30",
+      "evidence": "CALIBRATED against retail's measured ~3 items per room",
+      "why": "Round 24 reached 2.29 items per building-interior room and asserted only >=1.5; retail's ten counted rooms mean about 3 and every count is a floor. Cutting the injected ammunition took 3,300 items out of the world, so the chances go up to put GEAR back in their place rather than bullets. The census now reads mean 2.83, median 3, 3.6% of interior rooms empty (round 24: 8.3%) and 30.4% of all spawner rooms empty (round 24: 40.4%)."
+    },
+    {
+      "change": "raised",
+      "item": null,
+      "name": "maxItemsPerPanel 3 -> 4",
+      "evidence": "PROVEN on this client by the reference oracle",
+      "why": "The 3 was ours. The click-proven TS-1087 reference sent a 302-byte ProximateItems.List - FOUR rows - at t=106.261 of out/refsessions/20260821-193623, and its config.yaml:5 proximityItemsDistance: 2 is our radius exactly. Its whole distribution over 45 sends is 0x31 / 1x8 / 2x3 / 3x2 / 4x1; ours over the 19:24 session was 0x26 / 1x31 / 2x20 / 3x5. OUR PANEL WAS ALREADY FULLER THAN THE REFERENCE'S - so the panel geometry is not why the loot felt thin, and widening it further would be inventing. 4 is the reference's proven maximum."
+    },
+    {
+      "change": "re-weighted",
+      "item": [
+        24,
+        78
+      ],
+      "name": "medical: the First Aid Kit becomes the medical item you SEE, not the Bandage",
+      "evidence": "DERIVED - from the two world models and the 19:24 visual tally",
+      "why": "The 19:24 session put ~20 medical items on the floor of the block the player looted and he reported ZERO medical sightings (click-visual-report.md section 3). Two causes, both fixed here. (1) ItemSpawner_KotK_Weapons01 - 44.8% of that block's spawner positions - drew no medical item at all; it now carries first aid kits and bandages. (2) 58% of the world's medical items were item 24 Bandage, whose WORLD_MODEL_ID 9066 is Common_Props_Bandages_BandageRoll.adr - a small WHITE roll, lying on interiors the same report describes as covered in 'paper litter'. Item 78's model 9221 is Common_Props_FirstAidKit.adr, and the one medical item legible on a retail floor is the round green tin beside the AR-15 at compr.mp4 t=208 (retail/z_208_floor.jpg). The medical weight is unchanged in total and now falls about 2:1 toward the first aid kit. Models.txt rows 9066 / 9221 are the evidence; whether a white roll is genuinely invisible in play is NOT proven and is a click-test question."
+    }
+  ],
+  "tables": {
+    "ItemSpawner_KotK_Weapons01.adr": {
+      "type": "ground",
+      "spawnChance": 52,
+      "pools": [
+        {
+          "conditions": [],
+          "entries": [
+            {
+              "type": "empty",
+              "weight": 110
+            },
+            {
+              "item": 10,
+              "weight": 44
+            },
+            {
+              "item": 2229,
+              "weight": 34
+            },
+            {
+              "item": 1374,
+              "weight": 36
+            },
+            {
+              "item": 1373,
+              "weight": 12
+            },
+            {
+              "item": 1718,
+              "weight": 16
+            },
+            {
+              "item": 2,
+              "weight": 13
+            },
+            {
+              "item": 1997,
+              "weight": 13
+            },
+            {
+              "item": 1991,
+              "weight": 13
+            },
+            {
+              "item": 1429,
+              "weight": 11,
+              "count": {
+                "min": 20,
+                "max": 40
+              }
+            },
+            {
+              "item": 2325,
+              "weight": 10,
+              "count": {
+                "min": 20,
+                "max": 40
+              }
+            },
+            {
+              "item": 1511,
+              "weight": 9,
+              "count": {
+                "min": 8,
+                "max": 16
+              }
+            },
+            {
+              "item": 1469,
+              "weight": 5,
+              "count": {
+                "min": 8,
+                "max": 16
+              }
+            },
+            {
+              "item": 1428,
+              "weight": 6,
+              "count": {
+                "min": 12,
+                "max": 24
+              }
+            },
+            {
+              "item": 1998,
+              "weight": 6,
+              "count": {
+                "min": 18,
+                "max": 36
+              }
+            },
+            {
+              "item": 1719,
+              "weight": 4,
+              "count": {
+                "min": 8,
+                "max": 16
+              }
+            },
+            {
+              "item": 1992,
+              "weight": 4,
+              "count": {
+                "min": 12,
+                "max": 24
+              }
+            },
+            {
+              "item": 2271,
+              "weight": 20
+            },
+            {
+              "item": 2169,
+              "weight": 4
+            },
+            {
+              "item": 2171,
+              "weight": 4
+            },
+            {
+              "item": 2170,
+              "weight": 4
+            },
+            {
+              "item": 2172,
+              "weight": 3
+            },
+            {
+              "item": 2290,
+              "weight": 3
+            },
+            {
+              "item": 65,
+              "weight": 10
+            },
+            {
+              "item": 14,
+              "weight": 8
+            },
+            {
+              "item": 2236,
+              "weight": 6
+            },
+            {
+              "item": 2237,
+              "weight": 6
+            },
+            {
+              "item": 2235,
+              "weight": 6
+            },
+            {
+              "item": 78,
+              "weight": 17
+            },
+            {
+              "item": 24,
+              "weight": 7,
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ItemSpawner_KotK_Gear01.adr": {
+      "type": "ground",
+      "spawnChance": 44,
+      "pools": [
+        {
+          "conditions": [],
+          "entries": [
+            {
+              "type": "empty",
+              "weight": 200
+            },
+            {
+              "item": 24,
+              "weight": 30,
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            },
+            {
+              "item": 78,
+              "weight": 62
+            },
+            {
+              "item": 2271,
+              "weight": 78
+            },
+            {
+              "item": 2170,
+              "weight": 24
+            },
+            {
+              "item": 2169,
+              "weight": 24
+            },
+            {
+              "item": 2171,
+              "weight": 24
+            },
+            {
+              "item": 2172,
+              "weight": 16
+            },
+            {
+              "item": 2290,
+              "weight": 16
+            },
+            {
+              "item": 65,
+              "weight": 30
+            },
+            {
+              "item": 14,
+              "weight": 24
+            },
+            {
+              "item": 2236,
+              "weight": 20
+            },
+            {
+              "item": 2237,
+              "weight": 18
+            },
+            {
+              "item": 2235,
+              "weight": 18
+            },
+            {
+              "item": 10,
+              "weight": 20
+            },
+            {
+              "item": 2229,
+              "weight": 16
+            },
+            {
+              "item": 1374,
+              "weight": 16
+            },
+            {
+              "item": 2,
+              "weight": 14
+            },
+            {
+              "item": 1997,
+              "weight": 14
+            },
+            {
+              "item": 1991,
+              "weight": 14
+            },
+            {
+              "item": 1718,
+              "weight": 12
+            },
+            {
+              "item": 1429,
+              "weight": 15,
+              "count": {
+                "min": 20,
+                "max": 40
+              }
+            },
+            {
+              "item": 2325,
+              "weight": 14,
+              "count": {
+                "min": 20,
+                "max": 40
+              }
+            },
+            {
+              "item": 1511,
+              "weight": 12,
+              "count": {
+                "min": 8,
+                "max": 16
+              }
+            },
+            {
+              "item": 1428,
+              "weight": 9,
+              "count": {
+                "min": 12,
+                "max": 24
+              }
+            },
+            {
+              "item": 1998,
+              "weight": 9,
+              "count": {
+                "min": 18,
+                "max": 36
+              }
+            },
+            {
+              "item": 1992,
+              "weight": 9,
+              "count": {
+                "min": 12,
+                "max": 24
+              }
+            },
+            {
+              "item": 1719,
+              "weight": 8,
+              "count": {
+                "min": 8,
+                "max": 16
+              }
+            },
+            {
+              "item": 1469,
+              "weight": 5,
+              "count": {
+                "min": 8,
+                "max": 16
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ItemSpawner_KotK_Backpack01.adr": {
+      "type": "ground",
+      "spawnChance": 30,
+      "pools": [
+        {
+          "conditions": [],
+          "entries": [
+            {
+              "item": 2124,
+              "weight": 50
+            },
+            {
+              "item": 2121,
+              "weight": 50
+            }
+          ]
+        }
+      ]
+    },
+    "ItemSpawner_KotK_FirstAidKit01.adr": {
+      "type": "ground",
+      "spawnChance": 48,
+      "pools": [
+        {
+          "conditions": [],
+          "entries": [
+            {
+              "item": 78,
+              "weight": 72
+            },
+            {
+              "item": 24,
+              "weight": 28,
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ItemSpawner_BattleRoyale_Ammo01.adr": {
+      "type": "ground",
+      "spawnChance": 60,
+      "pools": [
+        {
+          "conditions": [],
+          "entries": [
+            {
+              "item": 1429,
+              "weight": 25,
+              "count": {
+                "min": 20,
+                "max": 40
+              }
+            },
+            {
+              "item": 2325,
+              "weight": 25,
+              "count": {
+                "min": 20,
+                "max": 40
+              }
+            },
+            {
+              "item": 1511,
+              "weight": 20,
+              "count": {
+                "min": 8,
+                "max": 16
+              }
+            },
+            {
+              "item": 1428,
+              "weight": 15,
+              "count": {
+                "min": 12,
+                "max": 24
+              }
+            },
+            {
+              "item": 1998,
+              "weight": 15,
+              "count": {
+                "min": 18,
+                "max": 36
+              }
+            },
+            {
+              "item": 1992,
+              "weight": 15,
+              "count": {
+                "min": 12,
+                "max": 24
+              }
+            },
+            {
+              "item": 1719,
+              "weight": 10,
+              "count": {
+                "min": 8,
+                "max": 16
+              }
+            },
+            {
+              "item": 1469,
+              "weight": 10,
+              "count": {
+                "min": 8,
+                "max": 16
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ItemSpawner_BattleRoyale_FirstAidKit01.adr": {
+      "type": "ground",
+      "spawnChance": 100,
+      "pools": [
+        {
+          "conditions": [],
+          "entries": [
+            {
+              "item": 78,
+              "weight": 100
+            }
+          ]
+        }
+      ]
+    },
+    "ItemSpawnerHospital.adr": {
+      "type": "ground",
+      "spawnChance": 65,
+      "pools": [
+        {
+          "conditions": [],
+          "entries": [
+            {
+              "item": 78,
+              "weight": 65
+            },
+            {
+              "item": 24,
+              "weight": 35,
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "containers": {
+    "Armoire": {
+      "type": "container",
+      "pools": []
+    },
+    "Builder": {
+      "type": "container",
+      "pools": [
+        {
+          "conditions": [],
+          "rolls": {
+            "min": 1,
+            "max": 1
+          },
+          "entries": [
+            {
+              "item": 1373,
+              "weight": 1
+            },
+            {
+              "item": 1469,
+              "weight": 1,
+              "count": {
+                "min": 30,
+                "max": 30
+              }
+            },
+            {
+              "item": 2290,
+              "weight": 1
+            },
+            {
+              "item": 2271,
+              "weight": 1
+            },
+            {
+              "item": 78,
+              "weight": 1,
+              "count": {
+                "min": 4,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "Cabinets": {
+      "type": "container",
+      "pools": []
+    },
+    "Cabinets_Bathroom": {
+      "type": "container",
+      "pools": []
+    },
+    "Cabinets_Cube": {
+      "type": "container",
+      "pools": []
+    },
+    "Cabinets_Kitchen": {
+      "type": "container",
+      "pools": []
+    },
+    "Crate": {
+      "type": "container",
+      "pools": []
+    },
+    "Demolitioner": {
+      "type": "container",
+      "pools": [
+        {
+          "conditions": [],
+          "rolls": {
+            "min": 1,
+            "max": 1
+          },
+          "entries": [
+            {
+              "item": 65,
+              "weight": 1,
+              "count": {
+                "min": 4,
+                "max": 4
+              }
+            },
+            {
+              "item": 14,
+              "weight": 1,
+              "count": {
+                "min": 4,
+                "max": 4
+              }
+            },
+            {
+              "item": 2236,
+              "weight": 1,
+              "count": {
+                "min": 3,
+                "max": 3
+              }
+            },
+            {
+              "item": 2237,
+              "weight": 1,
+              "count": {
+                "min": 3,
+                "max": 3
+              }
+            },
+            {
+              "item": 2235,
+              "weight": 1,
+              "count": {
+                "min": 3,
+                "max": 3
+              }
+            },
+            {
+              "item": 2271,
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "Desk": {
+      "type": "container",
+      "pools": []
+    },
+    "Dresser": {
+      "type": "container",
+      "pools": []
+    },
+    "Drug_Cabinets": {
+      "type": "container",
+      "pools": []
+    },
+    "Dryer": {
+      "type": "container",
+      "pools": []
+    },
+    "Dumpster": {
+      "type": "container",
+      "pools": []
+    },
+    "Farmer": {
+      "type": "container",
+      "pools": [
+        {
+          "conditions": [],
+          "rolls": {
+            "min": 1,
+            "max": 1
+          },
+          "entries": [
+            {
+              "item": 1374,
+              "weight": 1
+            },
+            {
+              "item": 1511,
+              "weight": 1,
+              "count": {
+                "min": 30,
+                "max": 30
+              }
+            },
+            {
+              "item": 1718,
+              "weight": 1
+            },
+            {
+              "item": 1719,
+              "weight": 1,
+              "count": {
+                "min": 24,
+                "max": 24
+              }
+            },
+            {
+              "item": 24,
+              "weight": 1,
+              "count": {
+                "min": 10,
+                "max": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "Fighter": {
+      "type": "container",
+      "pools": [
+        {
+          "conditions": [],
+          "rolls": {
+            "min": 1,
+            "max": 1
+          },
+          "entries": [
+            {
+              "item": 10,
+              "weight": 1
+            },
+            {
+              "item": 2229,
+              "weight": 1
+            },
+            {
+              "item": 1429,
+              "weight": 1,
+              "count": {
+                "min": 60,
+                "max": 60
+              }
+            },
+            {
+              "item": 2325,
+              "weight": 1,
+              "count": {
+                "min": 60,
+                "max": 60
+              }
+            },
+            {
+              "item": 2271,
+              "weight": 1
+            },
+            {
+              "item": 2172,
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "File_Cabinet": {
+      "type": "container",
+      "pools": []
+    },
+    "Fridge": {
+      "type": "container",
+      "pools": []
+    },
+    "Garbage_Can": {
+      "type": "container",
+      "pools": []
+    },
+    "Grossing_Station": {
+      "type": "container",
+      "pools": []
+    },
+    "Hospital": {
+      "type": "container",
+      "pools": []
+    },
+    "Hospital_Cabinets": {
+      "type": "container",
+      "pools": []
+    },
+    "Hospital_Desk": {
+      "type": "container",
+      "pools": []
+    },
+    "Hospital_Refrigerator": {
+      "type": "container",
+      "pools": []
+    },
+    "Locker": {
+      "type": "container",
+      "pools": []
+    },
+    "Medic": {
+      "type": "container",
+      "pools": [
+        {
+          "conditions": [],
+          "rolls": {
+            "min": 1,
+            "max": 1
+          },
+          "entries": [
+            {
+              "item": 78,
+              "weight": 1,
+              "count": {
+                "min": 8,
+                "max": 8
+              }
+            },
+            {
+              "item": 24,
+              "weight": 1,
+              "count": {
+                "min": 20,
+                "max": 20
+              }
+            },
+            {
+              "item": 2271,
+              "weight": 1
+            },
+            {
+              "item": 2290,
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "Medical_Station": {
+      "type": "container",
+      "pools": []
+    },
+    "Ottoman": {
+      "type": "container",
+      "pools": []
+    },
+    "Supplier": {
+      "type": "container",
+      "pools": [
+        {
+          "conditions": [],
+          "rolls": {
+            "min": 1,
+            "max": 1
+          },
+          "entries": [
+            {
+              "item": 2124,
+              "weight": 1
+            },
+            {
+              "item": 2271,
+              "weight": 1
+            },
+            {
+              "item": 2172,
+              "weight": 1
+            },
+            {
+              "item": 78,
+              "weight": 1,
+              "count": {
+                "min": 5,
+                "max": 5
+              }
+            },
+            {
+              "item": 1429,
+              "weight": 1,
+              "count": {
+                "min": 45,
+                "max": 45
+              }
+            },
+            {
+              "item": 2325,
+              "weight": 1,
+              "count": {
+                "min": 45,
+                "max": 45
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "Tool_Cabinet": {
+      "type": "container",
+      "pools": []
+    },
+    "Washer": {
+      "type": "container",
+      "pools": []
+    },
+    "Weapons_Locker": {
+      "type": "container",
+      "pools": []
+    },
+    "Wrecked_Car": {
+      "type": "container",
+      "pools": []
+    },
+    "Wrecked_Truck": {
+      "type": "container",
+      "pools": []
+    },
+    "Wrecked_Van": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/Cabinets_pv": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/Desk_common": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/Desk_desoto": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/Desk_military": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/Desk_residential": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/Dresser_clothing": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/Dresser_residential": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/File_junk": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/File_military": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/File_rare": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/File_residential": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/File_uncommon": {
+      "type": "container",
+      "pools": []
+    },
+    "sub/Vehicles_common": {
+      "type": "container",
+      "pools": []
+    }
+  }
+}

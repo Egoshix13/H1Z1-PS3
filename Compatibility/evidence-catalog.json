@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "client-exe-161178",
+      "kind": "client-binary",
+      "confidence": "authoritative",
+      "locator": "Compatibility/target-manifest.json",
+      "claim": "The compatibility target is client build 0.23.4.161178 with the pinned length and SHA-256 recorded in the manifest. The client itself is not distributed."
+    },
+    {
+      "id": "client-registration-1087",
+      "kind": "binary-analysis",
+      "confidence": "authoritative",
+      "locator": "Zone/ZonePacketHandler.cs",
+      "claim": "Static analysis of the pinned executable identified the protocol-1087 packet registrations used to route implemented client flows."
+    },
+    {
+      "id": "protocol-xref-1087",
+      "kind": "protocol-analysis",
+      "confidence": "derived",
+      "locator": "Compatibility/target-manifest.json",
+      "claim": "The implementation targets ClientProtocol 1087 and LoginUdp 11; a packet-name match is not treated as proof of its binary layout."
+    },
+    {
+      "id": "captured-weapon-table",
+      "kind": "reference-capture",
+      "confidence": "capture-proven",
+      "locator": "Data/capturedWeaponDefinitions.bin",
+      "claim": "Repeated reference sessions produced the same 41,281-byte weapon-definition packet for the pinned client."
+    },
+    {
+      "id": "captured-appearance-table",
+      "kind": "reference-capture",
+      "confidence": "capture-proven",
+      "locator": "Data/capturedDynamicAppearance.bin",
+      "claim": "The packaged dynamic-appearance payload is integrity checked, decoded and repacked byte-for-byte before use."
+    },
+    {
+      "id": "click-round37-core",
+      "kind": "real-client-session",
+      "confidence": "click-proven",
+      "locator": "docs/VALIDATION.md",
+      "claim": "Manual target-client sessions exercised doors, pickup, drop, re-pickup, shredding, equipment and the core inventory loop."
+    },
+    {
+      "id": "click-round38-latest",
+      "kind": "real-client-session",
+      "confidence": "click-proven",
+      "locator": "docs/VALIDATION.md",
+      "claim": "A retained target-client session reached Z2 and exercised loot, skins, weapons and vehicles without a server crash."
+    },
+    {
+      "id": "reference-ground-item-identity-1087",
+      "kind": "reference-capture",
+      "confidence": "capture-proven",
+      "locator": "Zone/ZoneLoot.cs",
+      "claim": "Captured ground-item traffic established the target-client name-id placement used by the current spawn implementation."
+    },
+    {
+      "id": "runtime-errorbaditem-correlation",
+      "kind": "real-client-session",
+      "confidence": "derived",
+      "locator": "docs/VALIDATION.md",
+      "claim": "Client and server timestamps were correlated while correcting retained bad-item diagnostics in worn-item and ground-item flows."
+    },
+    {
+      "id": "server-selftests-r39",
+      "kind": "automated-test",
+      "confidence": "implementation-proven",
+      "locator": "Program.cs",
+      "claim": "The offline server self-test modes validate implementation and packet invariants; they do not by themselves prove retail behavior."
+    },
+    {
+      "id": "runtime-warning-ledger",
+      "kind": "implementation-diagnostic",
+      "confidence": "provisional",
+      "locator": "Compatibility/feature-catalog.json",
+      "claim": "The feature catalog explicitly labels provisional gas, drop, population, appearance and scale decisions."
+    },
+    {
+      "id": "source-missing-managers",
+      "kind": "source-audit",
+      "confidence": "implementation-proven",
+      "locator": "Zone/ZoneAdminCommands.cs",
+      "claim": "The current implementation has no complete runtime airdrop or daily-challenge manager."
+    },
+    {
+      "id": "source-groups-phase2",
+      "kind": "source-audit",
+      "confidence": "implementation-proven",
+      "locator": "Account/MatchLedger.cs",
+      "claim": "Duo and fives require Group opcode support that is not implemented in the current solo-focused release."
+    }
+  ]
+}
