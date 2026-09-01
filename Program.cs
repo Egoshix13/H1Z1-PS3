@@ -8,6 +8,15 @@ using LoginServer.Zone;
 // historical deterministic seeds. This must run before ZoneDropPoint / ZoneMatch initialize.
 ZoneRuntime.Configure(args);
 
+// 2026-09-01: a live server run gets a wall-clock prefix on every console line, so its log can
+// be aligned with the client's own timestamped logs. Tool modes (--dump-*, --selftest-*, ...)
+// keep bare lines because their transcripts are diffed. H1Z1_LOG_TIMESTAMPS=0 turns it off.
+if (args.Length == 0
+    && Environment.GetEnvironmentVariable("H1Z1_LOG_TIMESTAMPS") != "0")
+{
+    LoginServer.TimestampedConsole.Install();
+}
+
 CompatibilitySnapshot compatibility;
 try
 {

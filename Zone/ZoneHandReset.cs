@@ -204,6 +204,7 @@ internal static class ZoneHandReset
             ZoneCharacterEquipment.EquipmentGuidOf(attachment),
             attachment,
             session.Character.ModelGender));
+        ZoneCharacterEquipment.MarkSlotSynced(session);
 
         Console.WriteLine(
             $"[HAND] {session.Remote}    RHAND (equipment slot {clearedEquipmentSlot}) emptied by "

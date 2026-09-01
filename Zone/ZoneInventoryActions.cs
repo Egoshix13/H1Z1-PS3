@@ -817,6 +817,10 @@ internal static class ZoneInventoryActions
     /// </summary>
     internal static byte[] UnsetCharacterEquipmentSlot(ZoneSession session, uint slotId)
     {
+        // 2026-09-01: a per-slot change the client is told about directly. See
+        // ZoneCharacterEquipment.TrustSlotUpdatesOnReassert.
+        ZoneCharacterEquipment.MarkSlotSynced(session);
+
         var w = new PacketWriter(24);
 
         w.WriteUInt8(0x95);

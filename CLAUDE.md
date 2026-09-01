@@ -31,6 +31,13 @@ $env:H1Z1_ZONE_PORT='60000'; $env:H1Z1_ZONE_ADDRESS='127.0.0.1:60000'
 
 Attendre **`[login] listening on UDP 20042`** ET **`[zone] listening on UDP 60000`**.
 
+Depuis le 2026-09-01 chaque ligne du serveur porte l'heure (`HH:mm:ss.fff`,
+`H1Z1_LOG_TIMESTAMPS=0` pour l'enlever) : c'est ce qui permet d'aligner son
+journal avec ceux du client. Pour garder **un fichier par lancement** :
+```powershell
+.\bin\Release\net10.0\H1Z1.Server.exe 2>&1 | Tee-Object ".\logs\server-$(Get-Date -Format yyyyMMdd-HHmmss).log"
+```
+
 Puis la config client (une fois) et le jeu :
 ```powershell
 Copy-Item '.\ClientConfig.example.ini' 'D:\H1Z1_KotK_2017\ClientConfig.ini' -Force

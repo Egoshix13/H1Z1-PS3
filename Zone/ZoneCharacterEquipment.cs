@@ -1200,6 +1200,7 @@ internal static class ZoneCharacterEquipment
     {
         LastSent.AddOrUpdate(session, packet);
         RecordDressedSlots(session);            // round 27 - the full packet re-describes them all
+        ClearSlotSynced(session);
         SentRedresses++;
         Record(reason, true, packet.Length, "sent directly by the caller");
 
@@ -1241,6 +1242,27 @@ internal static class ZoneCharacterEquipment
             Record(reason, true, packet.Length, "SuppressIdenticalRedress is off");
             return [packet];
         }
+
+        // 2026-09-01: every change since the last full dress went out slot by slot, so the client
+        // already HAS this outfit - the full packet would only tear the group down to rebuild the
+        // same thing. Record it as the current dress and send nothing. See
+        // TrustSlotUpdatesOnReassert for the measurement.
+        if (TrustSlotUpdatesOnReassert && had && IsSlotSynced(session))
+        {
+            LastSent.AddOrUpdate(session, packet);
+            RecordDressedSlots(session);
+            ClearSlotSynced(session);
+            SuppressedRedresses++;
+            Record(reason, false, packet.Length, "kept in sync slot by slot since the last full dress");
+            Console.WriteLine(
+                $"[SKIN] re-dress suppressed ({reason}): the outfit changed since the last full "
+                    + $"0x9501 ({(previous!.Length)} B -> {packet.Length} B) but every change went "
+                    + "out as a per-slot 0x9502/0x9503, so the client already wears it; a full "
+                    + "packet here would be the attachment-group teardown of law 3 for nothing "
+                    + $"(TrustSlotUpdatesOnReassert; suppressed {SuppressedRedresses}, sent "
+                    + $"{SentRedresses})");
+            return [];
+        }
 #pragma warning restore CS0162
 
         if (had && previous!.AsSpan().SequenceEqual(packet))
@@ -1258,6 +1280,7 @@ internal static class ZoneCharacterEquipment
 
         LastSent.AddOrUpdate(session, packet);
         RecordDressedSlots(session);            // round 27 - the full packet re-describes them all
+        ClearSlotSynced(session);
         SentRedresses++;
 
         string why = !had
@@ -1275,7 +1298,64 @@ internal static class ZoneCharacterEquipment
 
     /// <summary>Forget what a session was last sent - after anything that can strip the client
     /// copy, so the next re-dress is never mistaken for a no-op.</summary>
-    public static void ForgetLastSent(ZoneSession session) => LastSent.Remove(session);
+    public static void ForgetLastSent(ZoneSession session)
+    {
+        LastSent.Remove(session);
+        ClearSlotSynced(session);
+    }
+
+    // ---- 2026-09-01: THE TAB-KEY TEARDOWN -----------------------------------------------------
+
+    /// <summary>
+    /// <b>OFF-SWITCH.</b> True (default): a change-checked re-assert (the inventory window's
+    /// closing <c>95</c>, <see cref="Reassert"/>) sends NO full <c>0x9501</c> when every outfit
+    /// change since the last full dress was already announced slot by slot. False: the round-26
+    /// behaviour, where that re-assert compares against the last FULL packet only.
+    ///
+    /// <para>
+    /// <b>MEASURED, 2026-09-01 21:53, click-test "the weapon swap key is sometimes ignored".</b>
+    /// With this off, every Tab press after a weapon pickup or hotbar draw produced
+    /// <c>[SKIN] re-dress SENT (SetLoadoutSlots): … the outfit changed (825 B -&gt; 966 B)</c>,
+    /// then <c>(966 B -&gt; 1096 B)</c> — because the per-slot paths deliberately do not touch
+    /// <c>LastSent</c> ("the recorded dress is still the last FULL packet"), so the window
+    /// bundle's change-check ALWAYS saw a difference after any per-slot change. The client's
+    /// <c>AttachmentProcessor.log</c> shows the price, once per Tab: 21:53:26 and 21:53:43, a
+    /// complete group teardown — every garment AND the weapon in hand removed and re-added,
+    /// <c>FirstPersonArms.log</c> rebuilding the arms each time. That is exactly the window in
+    /// which a hotbar press can be swallowed by the client, and the server log of that match
+    /// shows it dropped none itself: two <c>87 06</c> received, two answered.
+    /// </para>
+    /// <para>
+    /// The per-slot paths keep <c>session.Outfit</c> in step with the client, and the full packet
+    /// is a pure function of <c>session.Outfit</c>, so after a per-slot burst the client's dress
+    /// IS <see cref="Build(ZoneSession)"/>. This flag records that fact. Anything that can strip
+    /// the client (<see cref="ForgetLastSent"/>) clears it, so a genuine re-assert still fires.
+    /// </para>
+    /// <para>
+    /// <b>RISK, stated.</b> The full re-dress on Tab was also, by accident, healing any per-slot
+    /// packet the client had ignored. The one known case is the open question in CLAUDE.md — a
+    /// <c>95 02</c> on slot 1 whose ITEM changes. If a worn item ever fails to appear until the
+    /// next loading screen, this is the switch to flip while that question is settled.
+    /// </para>
+    /// </summary>
+    internal const bool TrustSlotUpdatesOnReassert = true;
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ZoneSession, object>
+        SlotSynced = new();
+
+    /// <summary>The client has been told, slot by slot, about every outfit change since the last
+    /// full dress. Called by every per-slot emitter; cleared by every full dress and every strip.</summary>
+    public static void MarkSlotSynced(ZoneSession session)
+    {
+        if (!SlotSynced.TryGetValue(session, out _))
+        {
+            SlotSynced.Add(session, new object());
+        }
+    }
+
+    private static bool IsSlotSynced(ZoneSession session) => SlotSynced.TryGetValue(session, out _);
+
+    private static void ClearSlotSynced(ZoneSession session) => SlotSynced.Remove(session);
 
     /// <summary>
     /// ONE slot changing, in the capture shape: <c>0x9502</c> for that slot, then the full
@@ -1311,6 +1391,7 @@ internal static class ZoneCharacterEquipment
             // genuine re-assert after a strip still fires.
             packets.AddRange(DrainVacatedSlots(session, reason));
             DressedSlots(session).Add(attachment.Slot);
+            MarkSlotSynced(session);
             return packets;
         }
 #pragma warning restore CS0162
@@ -1681,6 +1762,7 @@ internal static class ZoneCharacterEquipment
 #pragma warning disable CS0162 // const off-switch
         if (!FullRedressAfterAutoEquip)
         {
+            MarkSlotSynced(session);
             Console.WriteLine(
                 $"[SKIN] no full 0x9501 after {reason} - the per-slot 0x9502 already said it, and "
                     + "a full one costs the client a whole attachment-group teardown (216 ms of "
