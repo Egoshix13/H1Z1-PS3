@@ -117,6 +117,55 @@ internal static class Program
     /// <summary>--any-build: patch a binary whose hash is not in <see cref="KnownBuilds"/>.</summary>
     private static bool _anyBuild;
 
+    /// <summary>
+    /// <c>--no-observer</c>: skip the 5-byte ObserverCamera NOP and open ONLY the console gate.
+    ///
+    /// <para>
+    /// <b>2026-09-01.</b> With the NOP on, attaching the watcher crashed this client twice out of
+    /// two (0xc0000005; once at process birth, once mid-load without a keypress) while five
+    /// unattached sessions never crashed. The gate byte alone (<c>0x75 -&gt; 0xEB</c>) is the only
+    /// patch the console actually needs; the ObserverCamera NOP is a convenience so opening it does
+    /// not flip to free-cam, and it is the untested suspect. This flag isolates it: run with
+    /// <c>--no-observer</c>, and if the client survives, the NOP was the crash.
+    /// </para>
+    /// </summary>
+    private static bool _patchObserver = true;
+
+    /// <summary>
+    /// <c>--sticky-patch</c>: leave the patches in memory for the whole session, the way this tool
+    /// behaved before 2026-09-01. Default false — the patches are applied only for the instant of
+    /// a toggle and reverted immediately after.
+    ///
+    /// <para>
+    /// <b>MEASURED, five attaches on 2026-09-01.</b> A patched client crashes (0xc0000005, fault
+    /// offset 0xc06373) at the <b>next world transition</b> — a zone load or a teleport with a
+    /// forced loading screen — and never before it:
+    /// </para>
+    /// <list type="bullet">
+    /// <item>21:25:34 patched at process birth → crash 3 s later, in the initial load.</item>
+    /// <item>21:26:43 patched in the lobby → survived the lobby, crashed loading into the match.</item>
+    /// <item>21:43:20 patched at the title screen, <c>--no-observer</c> → crashed in
+    ///   WaitForFirstZone. <b>So the gate byte ALONE is enough; the ObserverCamera NOP is not the
+    ///   culprit.</b></item>
+    /// <item>21:45:32 patched while idle in the world → survived, and the console WORKED: F8
+    ///   opened it and <c>/startmatch</c> reached the server with Dev rights.</item>
+    /// <item>21:46:34 that same patched client → crashed on the drop teleport.</item>
+    /// </list>
+    /// <para>
+    /// The gate byte is the JNZ inside the toggle function <c>FUN_1409d2fd0</c>. Leaving it
+    /// inverted rewrites a branch the client also takes on its normal path, which is why the next
+    /// loading screen dies. <see cref="Fire"/> already blocks on the remote thread
+    /// (<c>WaitForSingleObject</c>), so the gate only has to be open for that call: patch, fire,
+    /// revert. Between toggles the process is byte-identical to an unpatched client.
+    /// </para>
+    /// </summary>
+    private static bool _stickyPatch;
+
+    /// <summary>The bytes this tool overwrote, captured before the first patch so the revert puts
+    /// back exactly what was there rather than a constant from a comment.</summary>
+    private static byte _gateOriginal;
+    private static byte[] _observerOriginal = [];
+
     /// <summary>Cache of (path, size, lastWrite) -> verdict, so the 54 MB hash runs once.</summary>
     private static readonly Dictionary<string, (bool Known, string Detail)> BuildVerdicts = new();
 
@@ -135,6 +184,8 @@ internal static class Program
             else if (args[i] == "--watch") watch = true;
             else if (args[i] == "--verify") verify = true;
             else if (args[i] == "--any-build") _anyBuild = true;
+            else if (args[i] == "--no-observer") _patchObserver = false;
+            else if (args[i] == "--sticky-patch") _stickyPatch = true;
             else if (args[i] == "--log" && i + 1 < args.Length) _logPath = args[++i];
             else if (args[i] == "--key" && i + 1 < args.Length) key = Convert.ToInt32(args[++i], 16);
             else if (args[i] is "--help" or "-h" or "/?") { Usage(); return 0; }
@@ -142,7 +193,8 @@ internal static class Program
         }
 
         Log($"ToggleConsole starting — mode={(watch ? "watch" : verify ? "verify" : "one-shot")} "
-            + $"key=0x{key:X2} anyBuild={_anyBuild}");
+            + $"key=0x{key:X2} anyBuild={_anyBuild} observerNop={_patchObserver} "
+            + $"stickyPatch={_stickyPatch}");
 
         if (verify)
         {
@@ -197,6 +249,10 @@ internal static class Program
             "ToggleConsole — opens the 2017 H1Z1 client's debug console by an in-memory patch.\n"
             + "  --watch              resident hotkey watcher (this is what you want)\n"
             + "  --key <hex VK>       hotkey, default 77 (F8). Insert=2D, Home=24, F9=78\n"
+            + "  --no-observer        patch ONLY the console gate; skip the ObserverCamera NOP\n"
+            + "  --sticky-patch       leave the patches in memory all session (pre-2026-09-01\n"
+            + "                       behaviour). The default patches only around each toggle,\n"
+            + "                       because a resident patch kills the next loading screen.\n"
             + "  --verify             report whether the client is patchable; change nothing\n"
             + "  --cmd \"<line>\"       type a line into the console as it opens\n"
             + "  --pid <n>            target one process instead of searching for H1Z1.exe\n"
@@ -303,7 +359,20 @@ internal static class Program
                 continue;
             }
 
+            // Patching here validates the build's bytes and captures the originals. Unless
+            // --sticky-patch is set we immediately put them back: a resident patch kills the
+            // client's next loading screen (see _stickyPatch), so the gate only goes down for the
+            // instant of a toggle, below.
             if (!OpenGate(hProc, moduleBase)) { CloseHandle(hProc); Thread.Sleep(2000); continue; }
+
+            if (!_stickyPatch)
+            {
+                RevertPatches(hProc, moduleBase);
+                Log("patches REVERTED — this process is byte-identical to an unpatched client "
+                    + "again. They go back in only for the instant of each toggle, which is what "
+                    + "keeps the next loading screen alive.");
+            }
+
             long funcVa = moduleBase + (nint)ToggleRva;
 
             if (!PrologueMatches(hProc, funcVa))
@@ -326,7 +395,23 @@ internal static class Program
             while (!proc.HasExited)
             {
                 bool now = (GetAsyncKeyState(key) & 0x8000) != 0;
-                if (now && !down) { Fire(hProc, stubAddr); Log("toggled"); }
+                if (now && !down)
+                {
+                    if (_stickyPatch)
+                    {
+                        Fire(hProc, stubAddr);
+                        Log("toggled");
+                    }
+                    else
+                    {
+                        // Open, fire, close. Fire blocks on the remote thread, so the gate is
+                        // inverted only while the toggle actually runs.
+                        OpenGate(hProc, moduleBase);
+                        Fire(hProc, stubAddr);
+                        RevertPatches(hProc, moduleBase);
+                        Log("toggled (patch reverted immediately after)");
+                    }
+                }
                 down = now;
                 Thread.Sleep(20);
             }
@@ -454,21 +539,42 @@ internal static class Program
         if (!ReadProcessMemory(hProc, gateAddr, b, 1, out _)) { Log($"ReadProcessMemory(gate) failed: {Marshal.GetLastWin32Error()}", error: true); return false; }
         if (b[0] == 0x75)
         {
+            _gateOriginal = 0x75;
             VirtualProtectEx(hProc, gateAddr, 1, PageExecuteReadWrite, out uint old);
             WriteProcessMemory(hProc, gateAddr, new byte[] { 0xEB }, 1, out _);
             VirtualProtectEx(hProc, gateAddr, 1, old, out _);
             Log($"PATCH OK — gate opened in memory at 0x{gateAddr:x} (0x75 -> 0xEB).");
         }
-        else if (b[0] == 0xEB) Log($"PATCH OK — gate already open at 0x{gateAddr:x}.");
+        else if (b[0] == 0xEB)
+        {
+            // Already inverted, so the byte underneath was the JNZ. Remember it, otherwise a
+            // process left patched by an older --sticky-patch run could never be reverted.
+            _gateOriginal = 0x75;
+            Log($"PATCH OK — gate already open at 0x{gateAddr:x}.");
+        }
         else { Log($"Unexpected gate byte 0x{b[0]:x2} — aborting (client build differs?).", error: true); return false; }
 
         // NOP the ObserverCamera dispatch so opening the console doesn't force spectator/free-cam.
+        // Skipped by --no-observer; see _patchObserver for why that flag exists.
+        if (!_patchObserver)
+        {
+            Log("ObserverCamera NOP SKIPPED (--no-observer) — the console gate is the only patch "
+                + "in this process. Opening the console may flip the camera to free-cam.");
+            return true;
+        }
+
         nint obsAddr = moduleBase + (nint)ObserverRva;
         byte[] o = new byte[1];
         if (ReadProcessMemory(hProc, obsAddr, o, 1, out _))
         {
             if (o[0] == 0xE8)
             {
+                if (_observerOriginal.Length == 0)
+                {
+                    byte[] keep = new byte[5];
+                    if (ReadProcessMemory(hProc, obsAddr, keep, 5, out _)) _observerOriginal = keep;
+                }
+
                 VirtualProtectEx(hProc, obsAddr, 5, PageExecuteReadWrite, out uint oldO);
                 WriteProcessMemory(hProc, obsAddr, new byte[] { 0x90, 0x90, 0x90, 0x90, 0x90 }, 5, out _);
                 VirtualProtectEx(hProc, obsAddr, 5, oldO, out _);
@@ -495,6 +601,30 @@ internal static class Program
         page[p++] = 0x48; page[p++] = 0x83; page[p++] = 0xC4; page[p++] = 0x28;
         page[p++] = 0xC3;
         return page;
+    }
+
+    /// <summary>
+    /// Put back the bytes <see cref="OpenGate"/> overwrote, so that between two toggles the client
+    /// is byte-identical to an unpatched one. This is what stops a patched process from dying on
+    /// its next loading screen — see <see cref="_stickyPatch"/> for the five measurements.
+    /// </summary>
+    private static void RevertPatches(nint hProc, nint moduleBase)
+    {
+        if (_gateOriginal != 0)
+        {
+            nint gateAddr = moduleBase + (nint)GateRva;
+            VirtualProtectEx(hProc, gateAddr, 1, PageExecuteReadWrite, out uint old);
+            WriteProcessMemory(hProc, gateAddr, new[] { _gateOriginal }, 1, out _);
+            VirtualProtectEx(hProc, gateAddr, 1, old, out _);
+        }
+
+        if (_observerOriginal.Length == 5)
+        {
+            nint obsAddr = moduleBase + (nint)ObserverRva;
+            VirtualProtectEx(hProc, obsAddr, 5, PageExecuteReadWrite, out uint oldO);
+            WriteProcessMemory(hProc, obsAddr, _observerOriginal, 5, out _);
+            VirtualProtectEx(hProc, obsAddr, 5, oldO, out _);
+        }
     }
 
     private static void Fire(nint hProc, nint stubAddr)
