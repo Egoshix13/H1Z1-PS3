@@ -93,6 +93,16 @@ Détail complet : `..\Z1Emu\knowledge\protocol\proximite-un-octet.md`.
    collision : c'est l'id de définition `Doors.txt`.)
 6. **Lire `PASSIVE_EQUIP_SLOT_ID` pour un portable, `ACTIVE` pour une arme.**
    `ACTIVE` vaut **zéro** pour tous les portables du feuillet 2017.
+7. **Un octet de statut à zéro veut dire REFUS, pas succès.** Répondre
+   `status 0` à `CharacterSelectSessionRequest` ferme le client dans la
+   seconde, et il écrit lui-même sa raison : `reason ClientNoSession`. Zéro est
+   la valeur que `/kick` envoie pour éjecter. L'amont envoie pourtant zéro —
+   son client 2016 ne prend jamais cette branche. **Quand la capture et ce
+   client se contredisent, c'est ce client qui a raison** (loi 1).
+8. **Ne jamais laisser un patch mémoire résident dans le client.** Un client
+   patché plante à la **transition de monde suivante** — chargement de zone ou
+   téléport à écran de chargement — et jamais avant, ce qui déplace le
+   plantage loin de sa cause. Poser, agir, retirer. Voir `tools/ToggleConsole`.
 
 ## LES DIAGNOSTICS GRATUITS — les regarder AVANT de supposer
 
@@ -146,16 +156,52 @@ quotidiens, service vocal réel.
 tourne sur cette machine, aucune obligation. Au premier partage, il faudra
 publier les sources.
 
-## ÉTAT AU 2026-09-01
+## LA CONSOLE DÉVELOPPEUR — elle marche, mais pas comme le README le dit
 
-Le client **entre en jeu** sur ce serveur. C'est le point de départ.
+```powershell
+# 1. LE JEU D'ABORD, le surveillant ENSUITE. Jamais l'inverse.
+dotnet build .\tools\ToggleConsole\ToggleConsole.csproj -c Release
+.\tools\ToggleConsole\bin\Release\net10.0\ToggleConsole.exe --watch --key 4B
+```
 
-Rien n'a encore été exploré au-delà : la prochaine séance devrait **jouer et
-observer** pour mesurer l'écart réel avec ce qu'on veut, avant de toucher au
-code.
+`--key 4B` = **K**, `--key 77` = F8 (défaut). Le compte local est **Dev**, donc
+les 104 commandes sont ouvertes ; `/help` les liste, `/help <cmd>` détaille.
 
-Question technique restée ouverte côté Z1Emu, et que ce serveur peut trancher
-en servant d'oracle : **pourquoi un `95 02` sur le slot 1 est-il ignoré quand
-l'objet CHANGE** (casquette → casque), alors que les slots 3, 4 et 5
-ré-affirmant le même objet passent ?
-Voir `..\Z1Emu\knowledge\packets\Equipement-chaine-complete.md`.
+⚠️ **Un patch mémoire résident tue le chargement suivant** — voir la loi 8. Le
+surveillant pose donc la porte, bascule, et la retire dans la foulée.
+`--sticky-patch` restaure l'ancien comportement, qui plantait. Détail et les
+six mesures : commentaire de `_stickyPatch` dans `tools/ToggleConsole`.
+
+## ÉTAT AU 2026-09-01, fin de la 2ᵉ séance
+
+Le serveur est **jouable et joué**. La séance a été passée à jouer et mesurer,
+comme prévu. Trois blocages trouvés et corrigés, chacun derrière un
+interrupteur nommé, chacun vérifié en jeu :
+
+| symptôme | cause | interrupteur |
+|---|---|---|
+| rechargements **2× trop longs**, animation qui redémarre | un `InteractCancel` du client tuait le rechargement en cours ; la prémisse était fausse | `InteractCancelInterruptsReload=false` |
+| bouton **EXIT MATCH** sans effet, puis chargement infini, puis fermeture | `09 4e 00` jamais géré, puis `0xc4` jamais géré, puis `status 0` = refus | `AnswerStartLogoutRequest`, `AnswerCharacterSelectSession`, `CharacterSelectSessionOk=1` |
+| **console** qui ferme le jeu | patch mémoire résident | `--sticky-patch` (OFF) |
+
+**EXIT MATCH est la première re-connexion en cours de session jamais observée
+ici** : déconnexion, retour au serveur de login, personnage et garde-robe
+restaurés, lobby, en 4 s. C'est la réserve exacte pour laquelle
+`ZoneEndgame.LeaveMatchOnEnd` est encore OFF — **elle peut maintenant être
+levée**, le chemin est prouvé.
+
+### Ce qui reste ouvert
+
+1. ⚠️ **L'onglet TWITCH du lobby ferme le client.** Il émet un opcode `0xf4`
+   qu'**aucune des trois sources ne connaît** — ni h1emu, ni Z1Emu, ni ici — et
+   plante 2 s plus tard. Non reproduit dans une session vierge : à confirmer
+   avant d'accuser l'onglet. `MARKETPLACE` et `TWITCH` sont justement les deux
+   entrées « à décider » de `..\Z1Emu\knowledge\protocol\menu-objectif-cible.md`.
+2. Une reconstruction complète de tenue part parfois alors que **seul l'ordre
+   des slots a changé** (ramassage de chaussures, 828 o → 828 o). Coût : le
+   flash de corps nu de la loi 3. Trier les slots avant la comparaison suffirait.
+3. Question restée ouverte côté Z1Emu, que ce serveur peut trancher en servant
+   d'oracle : **pourquoi un `95 02` sur le slot 1 est-il ignoré quand l'objet
+   CHANGE** (casquette → casque), alors que les slots 3, 4 et 5 ré-affirmant le
+   même objet passent ?
+   Voir `..\Z1Emu\knowledge\packets\Equipement-chaine-complete.md`.
