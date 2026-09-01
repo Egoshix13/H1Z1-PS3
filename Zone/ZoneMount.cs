@@ -1071,7 +1071,13 @@ internal static class ZoneMount
         // vehicle's loadout, before the possession burst (session line 7206). Without it the
         // client holds no FUEL and no CONDITION for the vehicle, which is what
         // "This vehicle is missing one of its parts or has run out of fuel." means.
-        if (ZoneVehicles.SendVehicleResources)
+        //
+        // 2026-09-01: NOT for the parachute. ZoneChute strips the FUEL/CONDITION rows out of the
+        // chute's 0xdc, but this separate 0x8e ResourceEvent (207 B) still followed it (22:19:22
+        // in server-run3.log) and it is what put the CAR HUD - fuel gauge and all - on the
+        // player's screen for the whole descent. Same gate as the access burst.
+        if (ZoneVehicles.SendVehicleResources
+            && !(ZoneChute.ChuteIsNotAVehicle && vehicle.IsParachute))
         {
             packets.Add(ZoneVehicles.Resources(vehicle));
         }
@@ -1941,7 +1947,9 @@ internal static class ZoneMount
         // resources (entities/vehicle.ts:1299, inside the ready callback). Same slot as
         // RebuildResync's, because it is the same burst seen from the other trigger. the reference implementation's
         // puts it LAST in the group, which is where it already sat.
-        if (ZoneVehicles.SendVehicleResources)
+        // 2026-09-01: not for the parachute - see RebuildResync's twin of this block.
+        if (ZoneVehicles.SendVehicleResources
+            && !(ZoneChute.ChuteIsNotAVehicle && vehicle.IsParachute))
         {
             packets.Add(ZoneVehicles.Resources(vehicle));
         }

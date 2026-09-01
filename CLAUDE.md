@@ -141,6 +141,15 @@ datées et tests cliqués. `grep -rn "<symptôme>" Zone/` avant toute analyse.
 ⚠️ **Mais ce dépôt peut se tromper** — le correctif ci-dessus en est la preuve.
 Quand ses octets ne passent pas, comparer avec `..\Z1Emu`.
 
+**Le journal est sur le chemin critique.** Le serveur écrit des centaines de
+lignes par seconde depuis son propre fil. Un `TextWriter` qui relayait
+caractère par caractère vers la console redirigée (chaque caractère = un
+verrou + un flush) a mis le serveur 1 à 3 s en retard sur son horloge d'envoi,
+ce que le joueur a vu comme « 8000 de ping à l'atterrissage » et un parachute
+qui tombait à 1 m/s. Une ligne = un appel d'écriture, jamais moins. Mesuré le
+2026-09-01 : 41 et 69 rapports d'arriéré réseau par partie avec le défaut, 0
+après correction.
+
 **Chaque comportement derrière un interrupteur nommé**, dont la position OFF
 restaure exactement l'ancien comportement. C'est leur pratique, elle est bonne,
 et elle nous a permis de corriger le blocage en une ligne.

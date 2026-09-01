@@ -1134,6 +1134,11 @@ internal static class ZoneCharacterEquipment
             packets.Add(SetSlotOnly(session, worn));
         }
 
+        // 2026-09-01: remember when this went out, so the deferred landing re-assert can tell
+        // whether the dismount one just covered it. See SkipLandingReassertAfterDismount.
+        LastPerSlotReassert.Remove(session);
+        LastPerSlotReassert.Add(session, DateTime.UtcNow);
+
         Console.WriteLine(
             $"[SKIN] per-slot re-assert ({reason}): {packets.Count} x 0x9502, no full 0x9501 - "
                 + "the visual writer goes last (law 3) without the attachment-group teardown a "
@@ -1846,8 +1851,41 @@ internal static class ZoneCharacterEquipment
 
         LandingDue.Remove(session);
 
+        // 2026-09-01: the dismount re-assert usually fires first and covers exactly the same
+        // slots. Sending the landing one too made the client remove and re-add every worn
+        // slot TWICE in the same second and rebuild the first-person arms twice
+        // (AttachmentProcessor.log / FirstPersonArms.log, 22:27:53): the user's "je ne peux
+        // swap que 2-3 s après l'atterrissage". The landing re-assert exists for the session
+        // whose dismount packet was lost or whose chute the watchdog cleared, so it still fires
+        // when nothing per-slot went out recently.
+        if (SkipLandingReassertAfterDismount
+            && LastPerSlotReassert.TryGetValue(session, out object? last)
+            && DateTime.UtcNow - (DateTime)last < TimeSpan.FromMilliseconds(LandingDedupeMs))
+        {
+            Console.WriteLine(
+                $"[SKIN] landing re-assert SKIPPED - a per-slot re-assert went out "
+                    + $"{(DateTime.UtcNow - (DateTime)last).TotalMilliseconds:F0} ms ago (the "
+                    + "dismount's), and a second one would only make the client rebuild the "
+                    + "same attachments again (SkipLandingReassertAfterDismount)");
+            return [];
+        }
+
         return ReassertPerSlot(session, "landing");
     }
+
+    /// <summary>
+    /// <b>OFF-SWITCH (2026-09-01).</b> True (default): the deferred landing re-assert is skipped
+    /// when a per-slot re-assert (the dismount's) already went out within
+    /// <see cref="LandingDedupeMs"/>. False: round 24's behaviour, both fire.
+    /// </summary>
+    internal const bool SkipLandingReassertAfterDismount = true;
+
+    /// <summary>Wider than <see cref="LandingReassertMs"/> (400) with room for a slow tick, and
+    /// far shorter than anything that could legitimately strip the client in between.</summary>
+    private const int LandingDedupeMs = 1500;
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ZoneSession, object>
+        LastPerSlotReassert = new();
 
     // ---- ROUND 24: THE GROUND-ITEM APPEARANCE ROW ----------------------------------------------
 
@@ -3082,6 +3120,7 @@ internal static class ZoneCharacterEquipment
         int reassertAfterDismount;
         int landingArmed;
         int landingBefore;
+        int landingAlone;
         int expectedPerSlot;
 
         try
@@ -3111,10 +3150,19 @@ internal static class ZoneCharacterEquipment
             reassertAfterDismount = ReassertPerSlot(probe, "dismount").Count;
 
             // (6) the deferred landing re-assert: nothing before the deadline, the packet after.
+            //     2026-09-01: the dismount re-assert in (5) has JUST gone out, so with
+            //     SkipLandingReassertAfterDismount the landing one is skipped - that is the
+            //     22:27:53 double-rebuild fix. (6b) then proves the landing re-assert still fires
+            //     for a session whose dismount never re-dressed it.
             OnLanded(probe, "selftest");
             landingBefore = DrainDeferred(probe).Count;
             System.Threading.Thread.Sleep(LandingReassertMs + 50);
             landingArmed = DrainDeferred(probe).Count;
+
+            LastPerSlotReassert.Remove(probe);      // (6b) no recent per-slot re-assert on record
+            OnLanded(probe, "selftest, no dismount");
+            System.Threading.Thread.Sleep(LandingReassertMs + 50);
+            landingAlone = DrainDeferred(probe).Count;
         }
         finally
         {
@@ -3217,10 +3265,20 @@ internal static class ZoneCharacterEquipment
             $"{landingBefore} packet(s) at t=0 of {LandingReassertMs} ms");
 
         Check(
-            "the landing re-assert restores every worn slot incrementally after its deadline",
-            landingArmed == expectedPerSlot,
+            SkipLandingReassertAfterDismount
+                ? "2026-09-01: the landing re-assert is SKIPPED when the dismount's per-slot "
+                    + "re-assert just went out - one rebuild at the landing, not two"
+                : "the landing re-assert restores every worn slot incrementally after its deadline",
+            landingArmed == (SkipLandingReassertAfterDismount ? 0 : expectedPerSlot),
             $"{landingArmed}/{expectedPerSlot} per-slot 0x9502 packet(s) after {LandingReassertMs} ms "
-                + $"(ReassertAfterLanding={ReassertAfterLanding})");
+                + $"(ReassertAfterLanding={ReassertAfterLanding}, "
+                + $"SkipLandingReassertAfterDismount={SkipLandingReassertAfterDismount})");
+
+        Check(
+            "the landing re-assert still restores every worn slot for a session with no recent "
+                + "per-slot re-assert (a lost dismount, or the watchdog's landing)",
+            landingAlone == expectedPerSlot,
+            $"{landingAlone}/{expectedPerSlot} per-slot 0x9502 packet(s) after {LandingReassertMs} ms");
 
         ResetDecisionJournal();
         SuppressedRedresses = liveSuppressed;
