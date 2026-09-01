@@ -236,12 +236,21 @@ internal static class ZoneWorldSelfTest
             ZonePacketHandler.HandleZonePacketForTest(reloader, request);
         bool releasedSwing = releasedRequest.Count(IsDoorSwing) == 1;
 
-        failures += Expect(
-            "InteractCancel during reload terminates that reload and pushes the actor's "
-                + "Weapon.Reload state so the queued F input is released",
-            cancel.Count == 0 && interrupted && releaseNamedWeapon,
-            $"direct reply={cancel.Count}, IsReloading={ZoneCombat.IsReloading(reloader)}, "
-                + $"queued datagrams={reloadRelease.Count}, weapon guid present={releaseNamedWeapon}");
+        // 2026-09-01: the switch's OFF row is the reference's no-op — the cancel must leave the
+        // reload running and push nothing about the weapon. The ON row keeps round 27's claim.
+        failures += ZoneClientTelemetry.InteractCancelInterruptsReload
+            ? Expect(
+                "InteractCancel during reload terminates that reload and pushes the actor's "
+                    + "Weapon.Reload state so the queued F input is released",
+                cancel.Count == 0 && interrupted && releaseNamedWeapon,
+                $"direct reply={cancel.Count}, IsReloading={ZoneCombat.IsReloading(reloader)}, "
+                    + $"queued datagrams={reloadRelease.Count}, weapon guid present={releaseNamedWeapon}")
+            : Expect(
+                "InteractCancel during reload is the reference's no-op: the reload keeps running "
+                    + "and nothing about the weapon is pushed (InteractCancelInterruptsReload=false)",
+                cancel.Count == 0 && !interrupted && !releaseNamedWeapon,
+                $"direct reply={cancel.Count}, IsReloading={ZoneCombat.IsReloading(reloader)}, "
+                    + $"queued datagrams={reloadRelease.Count}, weapon guid present={releaseNamedWeapon}");
 
         failures += Expect(
             "the released door request swings immediately instead of waiting for the old reload timer",

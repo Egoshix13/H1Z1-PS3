@@ -125,6 +125,89 @@ internal static class ZoneClientTelemetry
     /// The count and the first bytes are logged either way.</summary>
     internal const bool StoreClientMetrics = false;
 
+    /// <summary>
+    /// <b>OFF-SWITCH (2026-09-01, click-tested).</b> True: a <c>Command.InteractCancel</c>
+    /// (<c>09 08 00</c>) that arrives while a reload is in flight ENDS that reload, on the theory
+    /// that the 1087 client holds its F press behind the reload and only sends the real request
+    /// once <c>Weapon.Reload</c> terminates. False (default): the reference's no-op
+    /// (<c>CommandInteractCancel</c> is <c>debug("Interaction Canceled")</c>, zonepackethandlers.ts:1158;
+    /// Z1Emu names the opcode and handles nothing).
+    ///
+    /// <para>
+    /// <b>Why the default is OFF — measured, 2026-09-01 20:58-21:05 session, server.log L9152-L11841.</b>
+    /// The first reload of EVERY gun picked up (M9 L9152, AK47 L9592, AR15 L11392) was killed
+    /// two datagrams later by a <c>09 08 00</c> the client emitted because the loot prompt it had
+    /// just used went away when the hands went to the magazine. No PlayerSelect/InteractRequest
+    /// followed in any of the three. The client then re-requested the reload from zero
+    /// (L9276, L9812, L11718), so every first reload cost 2x its time and visibly restarted —
+    /// the user's "les rechargements buggent et prennent plus de temps". The premise itself is
+    /// falsified at L11582-L11593: the door's InteractRequest arrived and was ACCEPTED while the
+    /// reload was still running, BEFORE the cancel. The client holds nothing behind a reload.
+    /// Real interruptions (fire / weapon swap) arrive as <c>Weapon.ReloadInterrupt</c>, which
+    /// <see cref="ZoneCombat"/> already handles.
+    /// </para>
+    /// </summary>
+    internal const bool InteractCancelInterruptsReload = false;
+
+    /// <summary>
+    /// <b>OFF-SWITCH (2026-09-01, click-tested).</b> True (default): the settings menu's
+    /// <b>EXIT MATCH</b> button is answered. The 1087 client sends <c>Command.StartLogoutRequest</c>
+    /// (<c>09 4e 00</c> + one byte, <c>command.ts:344</c>, right after SetInWater 0x4c / ClearInWater
+    /// 0x4d which this file already handles) once the ConfirmationDialogWindow closes, and then
+    /// WAITS: nothing happens on screen until the server sends
+    /// <c>ClientUpdate.CompleteLogoutProcess</c>. The reference's <c>CommandStartLogoutRequest</c>
+    /// (zonepackethandlers.ts:1165) sends that packet — after a 10 s HUD timer for a live Just
+    /// Survive character, immediately for a dead one. KOTK's exit is immediate, so this answers
+    /// at once. The client then runs its own logout: <c>ClientLogout 0x07</c> (retired by
+    /// <see cref="RetireOnClientLogout"/>), disconnect, and a fresh login → lobby, which is the
+    /// same path the 2026-09-01 20:58 session took after closing the game with the window button.
+    ///
+    /// <para>
+    /// <b>Wire, 1087:</b> <c>11 30 00</c>, 3 bytes, no fields (<c>clientupdate.ts:296</c> fields:
+    /// []). The sub is 0x30 on THIS client, not the 1080 table's 0x2f — Z1Emu corrected the whole
+    /// ClientUpdate block from the dispatcher (ZoneOpcodes.cs:125-135, the same correction that
+    /// gives NetworkProximityUpdatesComplete its proven <c>11 34</c>).
+    /// </para>
+    /// <para>
+    /// False: the packet is recorded and dropped, which is what "the exit match button does
+    /// nothing" was — server.log of the 21:14 session: ConfirmationDialogWindow close, then
+    /// <c>UNHANDLED c2s opcode=0x09 Command sub=0x004e 4 bytes 094e0000</c>.
+    /// </para>
+    /// </summary>
+    internal const bool AnswerStartLogoutRequest = true;
+
+    /// <summary>
+    /// <b>OFF-SWITCH (2026-09-01, click-tested).</b> The second half of EXIT MATCH, and the reason
+    /// the first half alone produced an INFINITE LOADING SCREEN.
+    ///
+    /// <para>
+    /// <b>MEASURED, 21:29:17 session 61913.</b> With only
+    /// <see cref="AnswerStartLogoutRequest"/> on, the button fired and the client ran its own
+    /// logout: <c>cClientRunStateRunning → cClientRunStateWaitingForReloginSession</c>,
+    /// <c>GAMESTATE_INGAME → GAMESTATE_LOADINGSCREEN</c>. It then asked
+    /// <c>CharacterSelectSessionRequest (0xc4)</c> — logged <c>UNHANDLED c2s opcode=0xc4</c> — and
+    /// waited. Nothing answered, so the loading screen never left, and 60 s later the client gave
+    /// up: <c>WaitingForReloginSession → cClientRunStateShuttingDown</c>. The game closed itself.
+    /// </para>
+    /// <para>
+    /// True (default): answer it the way the reference does —
+    /// <c>CharacterSelectSessionResponse</c> (<c>0xc5 | u8 status | String8 sessionId</c>) with
+    /// <c>status 0</c> and the client's own login session id (<c>CharacterSelectSessionRequest</c>,
+    /// zonepackethandlers.ts:1205-1214: <c>{ status: 0, sessionId: client.loginSessionId }</c>).
+    /// The id is recovered from the account key, which IS that string with a <c>sid:</c> prefix
+    /// (<c>Login\AccountIdentity.cs:123</c>), so the client re-logs into the same account and the
+    /// same character.
+    /// </para>
+    /// <para>
+    /// <b>UNPROVEN past this packet.</b> Nobody has yet watched this server's LOGIN side take a
+    /// re-login from a client that logged itself out mid-session — the same reservation
+    /// <see cref="ZoneEndgame.LeaveMatchOnEnd"/> is switched off for. If the loading screen still
+    /// hangs, the retreat is <see cref="AnswerStartLogoutRequest"/> = false, which puts the button
+    /// back to doing nothing at all rather than hanging.
+    /// </para>
+    /// </summary>
+    internal const bool AnswerCharacterSelectSession = true;
+
     /// <summary>Directory override for <see cref="StoreClientLogs"/>.</summary>
     internal const string ClientLogDirectoryVariable = "H1Z1_CLIENTLOG_DIR";
 
@@ -134,6 +217,9 @@ internal static class ZoneClientTelemetry
 
     // Non-const mirrors, so flipping one const above cannot produce CS0162 in a zero-warning build.
     private static readonly bool UseTelemetry = Enabled;
+    private static readonly bool UseInteractCancelReloadInterrupt = Enabled && InteractCancelInterruptsReload;
+    private static readonly bool UseStartLogoutAnswer = Enabled && AnswerStartLogoutRequest;
+    private static readonly bool UseCharacterSelectSessionAnswer = Enabled && AnswerCharacterSelectSession;
     private static readonly bool UseClientLogStore = Enabled && StoreClientLogs;
     private static readonly bool UseLobbyDefinitions = Enabled && AnswerLobbyGameDefinition;
     private static readonly bool UseFreeInteractionEcho = Enabled && EchoFreeInteractionNpc;
@@ -179,6 +265,40 @@ internal static class ZoneClientTelemetry
 
     /// <summary><c>Command.ClearInWater</c> — <c>command.ts:343</c>.</summary>
     internal const ushort ClearInWaterSub = 0x004D;
+
+    /// <summary><c>Command.StartLogoutRequest</c> — <c>command.ts:344</c>. The EXIT MATCH button.
+    /// See <see cref="AnswerStartLogoutRequest"/>.</summary>
+    internal const ushort StartLogoutRequestSub = 0x004E;
+
+    /// <summary><c>ClientUpdate.CompleteLogoutProcess</c> on the 1087 client — <c>11 30 00</c>,
+    /// header only. Z1Emu ZoneOpcodes.cs:125 (dispatcher-corrected; the 1080 table says 0x2f).</summary>
+    internal const ushort CompleteLogoutProcessSub = 0x0030;
+
+    /// <summary><c>CharacterSelectSessionRequest</c> — <c>0xc4</c>, a bare opcode byte
+    /// (Z1Emu ZoneOpcodes.cs:452). The SECOND half of EXIT MATCH: once the client has run its own
+    /// <c>UIBindingSystem.Logout()</c> it enters <c>cClientRunStateWaitingForReloginSession</c> and
+    /// asks for the session it should re-login with. See <see cref="AnswerCharacterSelectSession"/>.</summary>
+    internal const byte CharacterSelectSessionRequest = 0xC4;
+
+    /// <summary>
+    /// The <c>status</c> byte of <c>CharacterSelectSessionResponse</c> that means <b>granted</b>.
+    ///
+    /// <para>
+    /// <b>MEASURED, 21:35:00 session 61149 — status 0 is the REFUSAL.</b> That attempt answered
+    /// <c>c5 00 12000000 "0xf17e000000000001"</c>, correct in every field but this byte, and the
+    /// client read it, gave up in the same second and closed itself. Its own log names the reason:
+    /// <c>"Beginning to shutdown the game client reason <b>ClientNoSession</b>"</c>. Zero is the
+    /// value <see cref="ZoneAdmin.CharacterSelectSessionResponse"/> deliberately sends to EJECT a
+    /// kicked player ("status = 0 (failure -> back to character select)", ZoneAdmin.cs:1030), so
+    /// answering a re-login request with it tells the client its session does not exist.
+    /// </para>
+    /// <para>
+    /// The reference's <c>{ status: 0, … }</c> (zonepackethandlers.ts:1205) is a 2016 Just Survive
+    /// server whose client never takes this branch; on THIS 1087 client zero is fatal, which is
+    /// law 1 doing its job — the capture and the code disagreed, and the client settled it.
+    /// </para>
+    /// </summary>
+    internal const byte CharacterSelectSessionOk = 1;
 
     // -----------------------------------------------------------------------------------------
     // State
@@ -251,8 +371,46 @@ internal static class ZoneClientTelemetry
             ClientInitializationDetails => OnInitializationDetails(session, inner),
             Security => OnSecurity(session, inner),
             VehicleCollision => OnVehicleCollision(session, inner),
+            CharacterSelectSessionRequest => OnCharacterSelectSessionRequest(session, inner),
             _ => [],
         };
+    }
+
+    /// <summary>
+    /// <c>CharacterSelectSessionRequest</c> (<c>0xc4</c>) — the packet the EXIT MATCH loading
+    /// screen waits on. See <see cref="AnswerCharacterSelectSession"/> for the measurement that
+    /// found it.
+    /// </summary>
+    private static List<byte[]> OnCharacterSelectSessionRequest(
+        ZoneSession session, ReadOnlySpan<byte> inner)
+    {
+        if (!UseCharacterSelectSessionAnswer)
+        {
+            Record(session, "CharacterSelectSessionRequest (0xc4)",
+                "the client is waiting for its re-login session - answer switched OFF, the "
+                    + "loading screen will hang (AnswerCharacterSelectSession)",
+                inner);
+            return [];
+        }
+
+        // The reference sends client.loginSessionId. Ours is the account key with its "sid:"
+        // prefix removed - AccountIdentity files the ClientConfig.ini sessionId as "sid:<ticket>".
+        string key = Login.AccountStore.AccountOf(session.Character.CharacterId)?.Key
+            ?? string.Empty;
+        string sessionId = key.StartsWith("sid:", StringComparison.Ordinal) ? key[4..] : key;
+
+        var w = new PacketWriter(16 + sessionId.Length);
+        w.WriteUInt8(0xC5);
+        w.WriteUInt8(CharacterSelectSessionOk);
+        w.WriteString(sessionId);
+
+        Answer(session, "CharacterSelectSessionRequest (0xc4)",
+            $"EXIT MATCH step 2 - answered CharacterSelectSessionResponse 0xc5 status "
+                + $"{CharacterSelectSessionOk} sessionId \"{sessionId}\"; the client should now "
+                + "leave the loading screen and re-login",
+            inner);
+
+        return [w.ToArray()];
     }
 
     /// <summary>True for the top-level opcodes <see cref="Handle"/> serves. The one line
@@ -261,7 +419,8 @@ internal static class ZoneClientTelemetry
         UseTelemetry
         && opcode is ClientFinishedLoading or ClientLogout or ClientUpdateBase or SetLocale
             or LobbyGameDefinitionBase or ClientMetrics or ClientLog or NpcCollision
-            or ClientInitializationDetails or Security or VehicleCollision;
+            or ClientInitializationDetails or Security or VehicleCollision
+            or CharacterSelectSessionRequest;
 
     /// <summary>
     /// COMMAND SUBS. Called from <c>ZonePacketHandler.HandleCommand</c> just before its
@@ -281,15 +440,18 @@ internal static class ZoneClientTelemetry
         switch (sub)
         {
             case InteractCancelSub:
-                // Normally this remains the reference's no-op. During an active reload, however,
-                // the 1087 client emits this packet while holding the actual F action locally and
-                // does not send PlayerSelect/InteractRequest until Weapon.Reload terminates. End
-                // only that live reload so the already-queued interaction can dispatch now.
-                bool releasedReload = ZoneCombat.InterruptReloadForInteraction(session);
+                // The reference's no-op. The ON position of InteractCancelInterruptsReload ends a
+                // live reload here on the (disproven, see the switch) theory that the client holds
+                // its F press behind the reload; OFF leaves the reload alone, exactly as the
+                // reference and Z1Emu do.
+                bool releasedReload = UseInteractCancelReloadInterrupt
+                    && ZoneCombat.InterruptReloadForInteraction(session);
                 Record(session, "Command.InteractCancel (0x09/0x0008)",
                     releasedReload
                         ? "released a reload-blocked interaction"
-                        : "the player abandoned an interaction prompt (no active reload)",
+                        : UseInteractCancelReloadInterrupt || !ZoneCombat.IsReloading(session)
+                            ? "the player abandoned an interaction prompt (no active reload)"
+                            : "an interaction prompt went away mid-reload; the reload is left running (InteractCancelInterruptsReload=false)",
                     inner);
                 return true;
 
@@ -325,6 +487,33 @@ internal static class ZoneClientTelemetry
                 Record(session, "Command.ClearInWater (0x09/0x004d)",
                     "character is OUT of water", inner);
                 return true;
+
+            case StartLogoutRequestSub:
+            {
+                // EXIT MATCH. The client is now waiting for CompleteLogoutProcess and shows
+                // nothing until it arrives (zonepackethandlers.ts:1165). It then logs itself out:
+                // ClientLogout 0x07 (retired below), disconnect, fresh login, lobby.
+                if (!UseStartLogoutAnswer)
+                {
+                    Record(session, "Command.StartLogoutRequest (0x09/0x004e)",
+                        "EXIT MATCH pressed - answer switched OFF, the client keeps waiting", inner);
+                    return true;
+                }
+
+                var w = new PacketWriter(4);
+                w.WriteUInt8(0x11);
+                w.WriteUInt16(CompleteLogoutProcessSub);
+                reply = [w.ToArray()];
+                Answer(session, "Command.StartLogoutRequest (0x09/0x004e)",
+                    "EXIT MATCH pressed - answered ClientUpdate.CompleteLogoutProcess 11 30 00 at once "
+                        + "(the reference's CommandStartLogoutRequest; expect ClientLogout 0x07 next)",
+                    inner);
+                Console.WriteLine(
+                    $"[MATCH] {session.Remote}    EXIT MATCH - \"{session.Character.Name}\" asked to "
+                        + "leave; CompleteLogoutProcess sent, the client logs itself out and comes back "
+                        + "through the login server (AnswerStartLogoutRequest)");
+                return true;
+            }
 
             default:
                 return false;
