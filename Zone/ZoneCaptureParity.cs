@@ -67,7 +67,20 @@ internal static class ZoneCaptureParity
     /// <c>WaitForWorldReady</c> line calls <c>NetworkProximityUpdatesComplete</c>; a payload-less
     /// packet leaves it reading whatever followed in the buffer. PROVEN, 7/7 + reference.
     /// </summary>
-    internal const bool ProximityCompleteHasFlag = true;
+    // ⚠️ MIS A false PAR Z1Emu LE 2026-09-01 — mesure sur CE client, ce jour.
+    //
+    // Leur commentaire ci-dessus dit « PROVEN, 7/7 + reference ». Sur cette
+    // machine, c'est l'inverse qui se verifie : avec le drapeau (4 octets,
+    // 11 34 00 01) le client reste bloque sur NetworkProximityUpdateComplete=0
+    // et ne renvoie jamais son ClientIsReady #2 — teste quatre fois, dont une
+    // avec leur artefact de release, leur config, leurs variables et un
+    // magasin de comptes vierge.
+    //
+    // Z1Emu envoie ce paquet en TROIS octets (schema `0x11 0x34:u16` sans
+    // aucun champ) depuis le 2026-08-25, et franchit ce verrou a chaque
+    // lancement. L'exact-consume de ce client rend un octet EN TROP aussi
+    // fatal qu'un manquant — leur quatrieme octet le fait jeter en silence.
+    internal const bool ProximityCompleteHasFlag = false;
 
     /// <summary>
     /// <c>0f 3f</c> <b>with a u8 sub-opcode</b>: 38 bytes, not 39.
