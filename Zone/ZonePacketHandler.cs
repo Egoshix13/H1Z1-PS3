@@ -335,6 +335,7 @@ internal sealed class ZonePacketHandler
             // ROUND 34 — the census the sampled line above cannot give. Off unless
             // H1Z1_S2C_TRACE is set; see ZoneS2cTrace.
             ZoneS2cTrace.Outbound(target.Remote, zonePacket);
+            ZoneSwapTrace.Outbound(target, zonePacket);
 
             target.Soe.Output.Send(Tunnel(zonePacket, TunnelChannel));
         }
@@ -512,6 +513,7 @@ internal sealed class ZonePacketHandler
             {
                 // Everything after the single header byte is the tunnelled zone packet.
                 ReadOnlySpan<byte> inner = packet[1..];
+                ZoneSwapTrace.Inbound(session, inner);
 
                 // ROUND 25 combat-oracle hook (one call) — the same invariant, on the reply path.
                 foreach (byte[] zonePacket in
@@ -519,6 +521,7 @@ internal sealed class ZonePacketHandler
                 {
                     LogOutbound(remote, zonePacket);
                     ZoneS2cTrace.Outbound(remote, zonePacket);
+                    ZoneSwapTrace.Outbound(session, zonePacket);
 
                     replies.Add(Tunnel(zonePacket, TunnelChannel));
                 }

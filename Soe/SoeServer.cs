@@ -412,6 +412,7 @@ internal sealed class SoeServer(
                     if (opcode == SoeOpcode.Ack)
                     {
                         acked.Output.OnAck(header.Sequence);
+                        LoginServer.Zone.ZoneSwapTrace.TransportProgress(acked);
                     }
                     else
                     {
@@ -739,6 +740,8 @@ internal sealed class SoeServer(
             sent++;
         }
 
+        LoginServer.Zone.ZoneSwapTrace.TransportProgress(session);
+
         // Deliberately NOT debug-only, even though it is on the flush path: "<- 300 reliable
         // datagram(s)" is one of the strings a click test is judged by, and it is per FLUSH — one
         // line for up to three hundred datagrams — not per datagram. Guarded rather than passed to
@@ -839,10 +842,12 @@ internal sealed class SoeServer(
             {
                 Handler = (s, packet) =>
                 {
+                    int before = s.Output.DiagnosticLastQueued;
                     foreach (byte[] reply in dispatch(s, packet))
                     {
                         s.Output.Send(reply);
                     }
+                    LoginServer.Zone.ZoneSwapTrace.Queued(s, before);
                 },
             };
 

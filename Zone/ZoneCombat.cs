@@ -3132,6 +3132,9 @@ internal static class ZoneCombat
     /// shooter.
     /// </para>
     /// </summary>
+    internal static int SendRemoteResetToObservers(ZoneSession actor, byte[] packet) =>
+        FanOut(actor, actor.Character.CharacterId, packet);
+
     private static int FanOut(ZoneSession actor, ulong actorId, byte[] packet)
     {
         if (!FanOutEnabled)
@@ -4201,8 +4204,8 @@ internal static class ZoneCombat
         // them in the reference's 50-second session — and a viewer that never received one has no weapon
         // object for the later Update.FireState / Update.Chamber to land on. See
         // ZoneAbilities.RemoteWeaponReset; its OFF row restores the round-27 seven-packet shape.
-        int reset = ZoneAbilities.RemoteWeaponReset ? 1 : 0;
-        string expected = ZoneAbilities.RemoteWeaponReset
+        int reset = ZoneAbilities.RemoteWeaponReset && !ZoneAbilities.RemoteResetToObserversOnly ? 1 : 0;
+        string expected = reset != 0
             ? "a103 8300(Reset) 8300 8300 8704 a105 a103 0f20"
             : "a103 8300 8300 8704 a105 a103 0f20";
 

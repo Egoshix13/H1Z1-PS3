@@ -329,6 +329,11 @@ internal static class ZoneAbilities
     /// </para>
     /// </summary>
     public static List<byte[]> FollowLoadout(ZoneSession target, List<byte[]> packets)
+        => FollowLoadout(target, packets, RemoteResetToObserversOnly, DeduplicateIdenticalLoadoutOnDraw);
+
+    internal static List<byte[]> FollowLoadout(
+        ZoneSession target, List<byte[]> packets, bool remoteResetToObserversOnly,
+        bool deduplicateIdenticalLoadoutOnDraw = false)
     {
         if (!Enabled || !SendManager || packets.Count == 0)
         {
@@ -469,10 +474,18 @@ internal static class ZoneAbilities
                 // landed on nothing. Reset before the pair; see ZoneCombatWire.RemoteWeaponReset.
                 if (RemoteWeaponReset && RemoteWeaponsOf(target, burstSlot) is { Count: > 0 } arsenal)
                 {
-                    expanded.Add(ZoneCombatWire.RemoteWeaponReset(
+                    byte[] resetPacket = ZoneCombatWire.RemoteWeaponReset(
                         unchecked((uint)ZoneHeartbeat.ServerClockMs),
                         target.TransientId,
-                        arsenal));
+                        arsenal);
+                    if (remoteResetToObserversOnly)
+                    {
+                        ZoneCombat.SendRemoteResetToObservers(target, resetPacket);
+                    }
+                    else
+                    {
+                        expanded.Add(resetPacket);
+                    }
                 }
 
                 foreach (ulong weaponGuid in DrawPairGuids(target, burstSlot, state.LastCurrentSlot))
@@ -522,6 +535,25 @@ internal static class ZoneAbilities
             state.Seen = true;
         }
 
+        // Do this AFTER constructing the ability bracket: removing the raw second loadout
+        // would move UninitAbility(new) ahead of RHAND. This experiment removes only the
+        // repeated loadout packet, preserving both managers and every other packet's order.
+        if (switched && deduplicateIdenticalLoadoutOnDraw)
+        {
+            byte[]? previousLoadout = null;
+            for (int i = 0; i < expanded.Count; i++)
+            {
+                byte[] current = expanded[i];
+                if (!IsOwnLoadoutSlots(current, characterId)) continue;
+                if (previousLoadout is not null && current.AsSpan().SequenceEqual(previousLoadout))
+                {
+                    expanded.RemoveAt(i--);
+                    continue;
+                }
+                previousLoadout = current;
+            }
+        }
+
         return expanded;
     }
 
@@ -538,6 +570,38 @@ internal static class ZoneAbilities
     /// 27-32 exactly.
     /// </summary>
     internal const bool RemoteWeaponReset = true;
+
+    /// <summary>
+    /// Recipient correction, validated in the 2026-09-05/06 click tests. In the local h1emu
+    /// basefullcharacter.ts equipItem uses sendRemoteWeaponDataToAllOthers for Reset, but
+    /// sendRemoteWeaponUpdateData for the owner's SwitchFireMode. The old census did not
+    /// establish the Reset's subject/recipient. True sends Reset only to viewers that have the
+    /// player spawned; false restores the old owner-directed burst. The player's verdict after
+    /// this one-variable run was that swaps improved while ADS did not yet improve.
+    /// </summary>
+    internal static readonly bool RemoteResetToObserversOnly =
+        DefaultOn("H1Z1_SWAP_RESET_OBSERVERS_ONLY");
+
+    /// <summary>
+    /// Default ON after the one-variable 2026-09-06 click test; set
+    /// H1Z1_SWAP_DEDUP_LOADOUT=0 to restore the preceding two-loadout burst exactly.
+    /// The trace has two 660-byte 8704 packets with identical logged prefixes per draw;
+    /// the offline full-burst check confirms equal payloads from this builder. The rifle gate is
+    /// ~1265 ms, consistent with 2*EQUIP_MS(550)+UNEQUIP_MS(150); the baseline .380 gate
+    /// was ~650 ms, consistent with 2*250+150. That timing relationship remains an
+    /// observation, not a proven client mechanism. The player judged the resulting swap and ADS
+    /// acceptable in game; the remaining ~1.25 s rifle posture gate matches the weapon animation,
+    /// rather than the original abnormal 2-3 s symptom.
+    /// ON removes only the repeated own loadout after full burst expansion, leaving item
+    /// rows, both ability managers, both fire-mode updates and the ability bracket unchanged.
+    /// OFF restores the previous full burst. Unequal snapshots are always retained.
+    /// </summary>
+    internal static readonly bool DeduplicateIdenticalLoadoutOnDraw =
+        DefaultOn("H1Z1_SWAP_DEDUP_LOADOUT");
+
+    private static bool DefaultOn(string variableName) =>
+        (Environment.GetEnvironmentVariable(variableName) ?? "1")
+            is not ("0" or "false" or "FALSE" or "off" or "OFF" or "no" or "NO");
 
     /// <summary>
     /// Every weapon in this character's loadout, in the reference implementation's order — the one entering the

@@ -8,6 +8,7 @@ release/
 accounts/
 out/
 clientlogs/
+logs/
 *.log
 *.tmp
 

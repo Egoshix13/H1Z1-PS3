@@ -284,6 +284,11 @@ internal sealed class ReliableOutputStream
     /// <summary>Datagrams still cached un-acked. The backlog.</summary>
     public int Pending => _sendCache.Count;
 
+    // Unwrapped counters for opt-in swap timing; no transport state is modified by the probe.
+    internal int DiagnosticLastQueued => _sequence;
+    internal int DiagnosticLastReleased => _released;
+    internal int DiagnosticLastAck => _previousAck;
+
     /// <summary>
     /// Starts a flush's release budget. Called by the server before it drains this stream; a
     /// caller that forgets simply gets the old unpaced behaviour for that flush, which is why the

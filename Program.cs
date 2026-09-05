@@ -638,6 +638,12 @@ if (args is ["--selftest-reach"])
 // unequip, bandage + ResourceEvent, backpack capacity, drop, and the refusals. Same placement and
 // the same reason as --selftest-world: it mutates session state, so it lives below the byte-frozen
 // dumps. See Zone\ZoneInventorySelfTest.cs.
+if (args is ["--selftest-swap"])
+{
+    Environment.ExitCode = ZoneSwapSelfTest.Run() ? 0 : 1;
+    return;
+}
+
 if (args is ["--selftest-inventory"])
 {
     // ROUND 33 r33-items: the drop / shred / SelectLoadout chain-order checks. Here rather than at
