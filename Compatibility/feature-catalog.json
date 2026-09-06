@@ -46,6 +46,17 @@
       "notes": "Door streaming, interaction, ninety-degree toggle and held-key suppression are click-proven."
     },
     {
+      "id": "world.projectile-destructibles",
+      "area": "world",
+      "status": "verified",
+      "targetCritical": false,
+      "clientProof": true,
+      "dependencies": ["identity.login-roster"],
+      "evidence": ["click-projectile-destructibles-20260906", "server-selftests-r39"],
+      "automatedTests": ["--selftest-vehicle"],
+      "notes": "Z2 windows, farm fences and posts are target-client proven through the streamed simple-proxy hit path; vehicle collision destruction remains available through the existing DTO path."
+    },
+    {
       "id": "vehicle.core",
       "area": "vehicle",
       "status": "verified",

@@ -1,8 +1,9 @@
-# H1Z1 C# Server for 29 March 2017
+# H1Z1 PreSeason 3 — C# Server for 29 March 2017
 
 An unofficial C# server implementation for the 2017 H1Z1: King of the Kill
-Preseason 3 client, built for preservation, research, and community
-development. There are still many bugs and issues but I am no longer going to work on it.
+PreSeason 3 client, built for preservation, research, and community development.
+This maintained fork continues the work from
+[Mixcria/H1Z1-C-Server-for-29-March-2017](https://github.com/Mixcria/H1Z1-C-Server-for-29-March-2017).
 
 
 
@@ -22,6 +23,7 @@ duo/fives groups, daily challenges and a real voice service are not complete.
 - Random parachute drop and a new safe-zone route each match
 - Fast ground looting, proximity inventory, equipment, dropping and crafting
 - Shooting, reloads, projectiles, damage, healing and weapon skins
+- Destructible Z2 windows and fences for gunfire and vehicle collisions
 - Doors that remain usable during reloads and medical actions
 - Cars, pickup trucks, ATVs and off-roaders with fuel, condition and boost
 - Clothing, backpacks, armour, wardrobe selections and persistent skins

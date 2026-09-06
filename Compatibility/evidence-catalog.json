@@ -51,6 +51,13 @@
       "claim": "A retained target-client session reached Z2 and exercised loot, skins, weapons and vehicles without a server crash."
     },
     {
+      "id": "click-projectile-destructibles-20260906",
+      "kind": "real-client-session",
+      "confidence": "click-proven",
+      "locator": "Compatibility/projectile-destructibles-validation.md",
+      "claim": "The pinned target client consumed streamed AddSimpleNpc proxies, reported their exact ids on projectile hits, and exercised damage and destruction for a tinted window, farm fences and fence posts."
+    },
+    {
       "id": "reference-ground-item-identity-1087",
       "kind": "reference-capture",
       "confidence": "capture-proven",
