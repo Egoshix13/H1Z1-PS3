@@ -1,17 +1,7 @@
 # H1Z1 PreSeason 3 — C# Server for 29 March 2017
 
 An unofficial C# server implementation for the 2017 H1Z1: King of the Kill
-PreSeason 3 client, built for preservation, research, and community development.
-This maintained fork continues the work from
-[Mixcria/H1Z1-C-Server-for-29-March-2017](https://github.com/Mixcria/H1Z1-C-Server-for-29-March-2017).
-
-
-
-https://github.com/user-attachments/assets/57b5035f-99f7-4f60-bf2e-95d55b8d7e9d
-
-
-Full youtube video here: https://www.youtube.com/watch?v=xYZ_iCj9jV4
-
+PreSeason 3 client, built for preservation, research, and community development
 
 
 This is an alpha focused on local solo play. Airdrops, spectator mode,
