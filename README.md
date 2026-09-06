@@ -7,19 +7,6 @@ PreSeason 3 client, built for preservation, research, and community development
 This is an alpha focused on local solo play. Airdrops, spectator mode,
 duo/fives groups, daily challenges and a real voice service are not complete.
 
-## Features
-
-- Login, character creation, local account saving and Z2 world streaming
-- Random parachute drop and a new safe-zone route each match
-- Fast ground looting, proximity inventory, equipment, dropping and crafting
-- Shooting, reloads, projectiles, damage, healing and weapon skins
-- Destructible Z2 windows and fences for gunfire and vehicle collisions
-- Doors that remain usable during reloads and medical actions
-- Cars, pickup trucks, ATVs and off-roaders with fuel, condition and boost
-- Clothing, backpacks, armour, wardrobe selections and persistent skins
-- Gas progression, match completion, reset and lobby admission handling
-- F8 developer console with commands such as `/help`, `/give`, `/tp`,
-  `/spawncar`, `/godmode`, `/heal`, `/gas`, `/startmatch` and `/lobby`
 
 ---
 
@@ -86,20 +73,6 @@ Leave the server window open while you play.
    `/help`, `/give`, `/tp`, `/spawncar`, `/godmode`, `/heal`, `/gas`,
    `/startmatch`, `/lobby`.
 
-## Troubleshooting
-
-- **Windows Defender / SmartScreen warns about the EXEs.** The files are
-  unsigned. Click "More info → Run anyway". `ToggleConsole.exe` reads the
-  game's memory to toggle the console flag, so antivirus may flag it — allow
-  it, or delete it if you don't need F8 (the server still runs without it).
-- **Game closes about 1 second after launch.** This is a known client-side
-  issue. Just launch `H1Z1.exe` again; it usually works on a retry.
-- **Stuck at "connecting" / login fails.** Make sure the server window is open
-  and shows both "listening" lines, and that `ClientConfig.ini` is next to
-  `H1Z1.exe` and contains `Server=127.0.0.1:20042`.
-- **"This package is incomplete" message.** You extracted only part of the ZIP.
-  Extract the whole archive again.
-- **Want a fresh start?** Close the server and delete `Server\accounts\`.
 
 ## Important
 
