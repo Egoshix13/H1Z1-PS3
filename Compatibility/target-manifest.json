@@ -139,9 +139,9 @@
     },
     {
       "path": "Data/kotk/z2-destructibles.json",
-      "length": 2239127,
+      "length": 7748564,
       "hashMode": "text-lf",
-      "sha256": "53ed89318a716578d781e7f4b4a28426e6265b49b02236c02cbd1fb3489d772d"
+      "sha256": "9c33ec4682951f87b732c30a40dbe98ab68b5389b4ca99f1728d34be88b0ed15"
     }
   ]
 }

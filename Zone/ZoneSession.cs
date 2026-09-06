@@ -382,6 +382,19 @@ internal sealed class ZoneSession(SoeSession soe, PlayerCharacter character)
     /// <see cref="ZoneDestructibles.ReplayFor"/>.</summary>
     public int DestructiblesReplayed { get; set; }
 
+    /// <summary>Terrain-object ids whose static copy this client has replaced with an
+    /// <c>AddSimpleNpc</c> projectile proxy. Per-client because proximity streaming sends each
+    /// player a different subset; cleared with every zone session.</summary>
+    public HashSet<uint> SpawnedDestructibles { get; } = [];
+
+    public float LastDestructibleStreamX { get; set; }
+
+    public float LastDestructibleStreamZ { get; set; }
+
+    public bool HasStreamedDestructibles { get; set; }
+
+    public bool DestructibleStreamPending { get; set; }
+
     /// <summary>In-world position updates counted by the streaming gate. Deliberately NOT
     /// <see cref="InWorldPositionSamples"/>: that one stops being incremented the moment the
     /// movement-speed fix fires, so it cannot pace anything afterwards.</summary>
@@ -635,6 +648,11 @@ internal sealed class ZoneSession(SoeSession soe, PlayerCharacter character)
         WorldReleased = false;
         WorldSamples = 0;
         DestructiblesReplayed = 0;
+        SpawnedDestructibles.Clear();
+        LastDestructibleStreamX = 0;
+        LastDestructibleStreamZ = 0;
+        HasStreamedDestructibles = false;
+        DestructibleStreamPending = false;
         HasStreamed = false;
         StreamPending = false;
 

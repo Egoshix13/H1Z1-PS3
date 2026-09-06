@@ -1196,6 +1196,40 @@ internal static class ZoneCombat
             return [];
         }
 
+        // Z2 terrain props do not emit ProjectileHitReport at all. ZoneDestructibles replaces a
+        // nearby static prop with the reference server's AddSimpleNpc form, and that form arrives
+        // here through the exact same client hit path as every other entity. Resolve it before
+        // looking for a connected-player session because its guid deliberately is not a player.
+        if (ZoneDestructibles.TryProjectileHit(
+                session,
+                report.CharacterId,
+                hint.ItemDefinitionId,
+                hint.X,
+                hint.Y,
+                hint.Z,
+                out int propDamage,
+                out bool propBroke))
+        {
+            if (propDamage > 0)
+            {
+                state.FireHints.Remove(report.SessionProjectileCount);
+                state.HitsRegistered++;
+                state.DamageDealt += propDamage;
+
+                ZonePacketHandler.PushTo(
+                    session, [ZoneCombatWire.ConfirmHit(false, false, false, false)]);
+
+                ZoneCombatWeapons.WeaponProfile propWeapon =
+                    ZoneCombatWeapons.For(hint.ItemDefinitionId);
+
+                Console.WriteLine(
+                    $"[COMBAT] hit {session.Character.Name} -> destructible with "
+                        + $"{propWeapon.Name}, damage {propDamage}, broke={propBroke}");
+            }
+
+            return [];
+        }
+
         ZoneSession? victim = SessionFor(report.CharacterId);
 
         if (victim is null)

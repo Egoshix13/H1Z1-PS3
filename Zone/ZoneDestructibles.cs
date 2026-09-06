@@ -86,6 +86,33 @@ internal static class ZoneDestructibles
     internal static readonly bool VehicleDestructibles = true;
 
     /// <summary>
+    /// <b>OFF-SWITCH (projectile destructibles), DEFAULT TRUE.</b> A nearby static Z2 prop is
+    /// hidden and replaced by the reference server's <c>AddSimpleNpc</c> proxy. The client then
+    /// names that proxy in its normal <c>Weapon.ProjectileHitReport</c>, so walls and crates keep
+    /// doing the client's own occlusion and the server never guesses what a ray passed through.
+    /// False restores the vehicle-only behaviour byte for byte: no 0x92, no static replacement
+    /// while streaming, and projectile reports naming world props remain inert.
+    /// </summary>
+    internal static readonly bool ProjectileDestructibles = true;
+
+    /// <summary>The reference uses per-family render distances from 50 to 1,000. 150 is the
+    /// existing Z2 object-stream radius and covers every ordinary gunfight without putting all
+    /// 65,362 proxies on one client at load.</summary>
+    internal const float ProjectileStreamRadiusMetres = 150f;
+
+    /// <summary>Keep already-spawned proxies for another 50 m so walking along the stream edge
+    /// does not alternate the same terrain object between its static and proxy forms.</summary>
+    internal const float ProjectileDespawnRadiusMetres = 200f;
+
+    /// <summary>Each proxy costs one small DTO replacement plus one 0x92. Pacing twenty per
+    /// position tick keeps the stream below the entity stream's established byte budget.</summary>
+    internal const int ProjectileStreamBudgetPerPass = 20;
+
+    private const float ProjectileRescanDistanceMetres = 10f;
+    private const ulong ProjectileGuidBase = 0xE000000000000000UL;
+    private const uint ProjectileTransientBase = 20_000_000;
+
+    /// <summary>
     /// 4.5 m — the reference's own radius, twice: <c>_gridRange(pos, 4.5, …)</c> picks the buckets
     /// and <c>isPosInRadius(4.5, …)</c> filters them (<c>zonepackethandlers.ts:917-931</c>).
     /// </summary>
@@ -116,13 +143,39 @@ internal static class ZoneDestructibles
     private const ushort DtoStateChangeSub = 0x0002;
 
     internal readonly record struct Prop(
-        uint ObjectId, float X, float Y, float Z, uint EffectId, string Model);
+        int Index,
+        uint ObjectId,
+        uint ModelId,
+        float X,
+        float Y,
+        float Z,
+        float RotationX,
+        float RotationY,
+        float RotationZ,
+        float ScaleX,
+        float ScaleY,
+        float ScaleZ,
+        float ScaleW,
+        uint EffectId,
+        string Model)
+    {
+        internal bool CanProxy => ModelId != 0;
+
+        internal ulong CharacterId => ProjectileGuidBase | ObjectId;
+
+        internal uint TransientId => ProjectileTransientBase + (uint)Index;
+
+        internal int MaxHealth =>
+            Model.Contains("Window", StringComparison.OrdinalIgnoreCase) ? 2_000 : 5_000;
+    }
 
     private static Prop[]? props;
     private static Dictionary<(int Cx, int Cz), List<int>>? grid;
+    private static Dictionary<uint, int>? byObjectId;
     private static string note = "not loaded";
 
     private static readonly HashSet<uint> Destroyed = [];
+    private static readonly Dictionary<uint, int> Health = [];
     private static readonly List<byte[]> DestroyedPackets = [];
     private static readonly Lock Gate = new();
 
@@ -156,11 +209,12 @@ internal static class ZoneDestructibles
     {
         if (props is not null) { return; }
 
-        if (!VehicleDestructibles)
+        if (!VehicleDestructibles && !ProjectileDestructibles)
         {
             props = [];
             grid = [];
-            note = "DISABLED (ZoneDestructibles.VehicleDestructibles=false)";
+            byObjectId = [];
+            note = "DISABLED (both destructible switches are false)";
             return;
         }
 
@@ -175,25 +229,41 @@ internal static class ZoneDestructibles
 
             foreach (DestructibleType type in file.Types)
             {
-                foreach (float[] row in type.Instances)
+                foreach (double[] row in type.Instances)
                 {
                     if (row.Length < 4) { continue; }
 
                     kept.Add(new Prop(
-                        (uint)row[0], row[1], row[2], row[3], type.EffectId, type.Model));
+                        kept.Count,
+                        checked((uint)row[0]),
+                        row.Length >= 11 ? type.ModelId : 0,
+                        (float)row[1], (float)row[2], (float)row[3],
+                        row.Length >= 11 ? (float)row[4] : 0f,
+                        row.Length >= 11 ? (float)row[5] : 0f,
+                        row.Length >= 11 ? (float)row[6] : 0f,
+                        row.Length >= 11 ? (float)row[7] : 1f,
+                        row.Length >= 11 ? (float)row[8] : 1f,
+                        row.Length >= 11 ? (float)row[9] : 1f,
+                        row.Length >= 11 ? (float)row[10] : 1f,
+                        type.EffectId,
+                        type.Model));
                 }
             }
 
             props = [.. kept];
-            note = $"{props.Length:N0} prop(s) in {file.Types.Count} family(ies) from {file.Source}";
+            int proxyCapable = props.Count(static prop => prop.CanProxy);
+            note = $"{props.Length:N0} prop(s) in {file.Types.Count} family(ies) from {file.Source}; "
+                + $"{proxyCapable:N0} have a 1087 model id and full transform";
         }
         catch (Exception error)
         {
             props = [];
+            byObjectId = [];
             note = $"UNAVAILABLE ({error.GetType().Name}: {error.Message})";
         }
 
         var built = new Dictionary<(int, int), List<int>>((props.Length / 4) + 1);
+        var ids = new Dictionary<uint, int>(props.Length);
 
         for (int i = 0; i < props.Length; i++)
         {
@@ -206,13 +276,379 @@ internal static class ZoneDestructibles
             }
 
             bucket.Add(i);
+            ids[props[i].ObjectId] = i;
         }
 
         grid = built;
+        byObjectId = ids;
     }
 
     private static (int Cx, int Cz) Cell(float x, float z) =>
         ((int)MathF.Floor(x / GridSizeMetres), (int)MathF.Floor(z / GridSizeMetres));
+
+    /// <summary>
+    /// Replaces nearby static terrain props with the reference server's simple-NPC form and
+    /// restores their static form after the player leaves the wider retirement radius. Each DTO
+    /// change and proxy add/remove are sent together: the client never keeps both forms.
+    /// </summary>
+    public static List<byte[]> StreamFor(ZoneSession session)
+    {
+        if (!ProjectileDestructibles
+            || !session.WorldReleased
+            || !session.HasPlayerPosition)
+        {
+            return [];
+        }
+
+        EnsureLoaded();
+
+        float movedX = session.PlayerX - session.LastDestructibleStreamX;
+        float movedZ = session.PlayerZ - session.LastDestructibleStreamZ;
+        bool movedEnough = !session.HasStreamedDestructibles
+            || (movedX * movedX) + (movedZ * movedZ)
+                >= ProjectileRescanDistanceMetres * ProjectileRescanDistanceMetres;
+
+        if (!movedEnough && !session.DestructibleStreamPending)
+        {
+            return [];
+        }
+
+        float radiusSquared = ProjectileStreamRadiusMetres * ProjectileStreamRadiusMetres;
+        float despawnRadiusSquared =
+            ProjectileDespawnRadiusMetres * ProjectileDespawnRadiusMetres;
+        var candidates = new List<(int Index, float DistanceSquared)>();
+        var retirements = new List<(int Index, float DistanceSquared)>();
+
+        lock (Gate)
+        {
+            foreach (uint objectId in session.SpawnedDestructibles)
+            {
+                if (!byObjectId!.TryGetValue(objectId, out int index)) { continue; }
+
+                Prop prop = props![index];
+                float dx = prop.X - session.PlayerX;
+                float dz = prop.Z - session.PlayerZ;
+                float distanceSquared = (dx * dx) + (dz * dz);
+
+                if (distanceSquared > despawnRadiusSquared
+                    || MathF.Abs(prop.Y - session.PlayerY) > ProjectileDespawnRadiusMetres)
+                {
+                    retirements.Add((index, distanceSquared));
+                }
+            }
+
+            (int cx, int cz) = Cell(session.PlayerX, session.PlayerZ);
+            int reach = (int)MathF.Ceiling(ProjectileStreamRadiusMetres / GridSizeMetres);
+
+            for (int gx = cx - reach; gx <= cx + reach; gx++)
+            {
+                for (int gz = cz - reach; gz <= cz + reach; gz++)
+                {
+                    if (!grid!.TryGetValue((gx, gz), out List<int>? bucket)) { continue; }
+
+                    foreach (int index in bucket)
+                    {
+                        Prop prop = props![index];
+
+                        if (!prop.CanProxy
+                            || Destroyed.Contains(prop.ObjectId)
+                            || session.SpawnedDestructibles.Contains(prop.ObjectId))
+                        {
+                            continue;
+                        }
+
+                        float dx = prop.X - session.PlayerX;
+                        float dz = prop.Z - session.PlayerZ;
+                        float distanceSquared = (dx * dx) + (dz * dz);
+
+                        if (distanceSquared > radiusSquared
+                            || MathF.Abs(prop.Y - session.PlayerY) > ProjectileStreamRadiusMetres)
+                        {
+                            continue;
+                        }
+
+                        candidates.Add((index, distanceSquared));
+                    }
+                }
+            }
+        }
+
+        candidates.Sort(static (left, right) =>
+            left.DistanceSquared.CompareTo(right.DistanceSquared));
+        retirements.Sort(static (left, right) =>
+            right.DistanceSquared.CompareTo(left.DistanceSquared));
+
+        var packets = new List<byte[]>(ProjectileStreamBudgetPerPass * 2);
+        int retired = 0;
+        int sent = 0;
+
+        foreach ((int index, _) in retirements)
+        {
+            if (retired >= ProjectileStreamBudgetPerPass) { break; }
+
+            Prop prop = props![index];
+
+            lock (Gate)
+            {
+                if (!session.SpawnedDestructibles.Remove(prop.ObjectId)) { continue; }
+
+                packets.Add(RemoveProxy(prop.CharacterId, effectId: 0));
+                packets.Add(StateChange(prop.ObjectId, prop.Model, effectId: 0));
+                retired++;
+            }
+        }
+
+        foreach ((int index, _) in candidates)
+        {
+            if (retired + sent >= ProjectileStreamBudgetPerPass) { break; }
+
+            Prop prop = props![index];
+
+            lock (Gate)
+            {
+                if (Destroyed.Contains(prop.ObjectId)
+                    || !session.SpawnedDestructibles.Add(prop.ObjectId))
+                {
+                    continue;
+                }
+
+                int health = Health.TryGetValue(prop.ObjectId, out int remaining)
+                    ? remaining
+                    : prop.MaxHealth;
+
+                packets.Add(StateChange(prop.ObjectId, EmptyModel, effectId: 0));
+                packets.Add(SimpleNpc(prop, 100f * health / prop.MaxHealth));
+                sent++;
+            }
+        }
+
+        session.LastDestructibleStreamX = session.PlayerX;
+        session.LastDestructibleStreamZ = session.PlayerZ;
+        session.HasStreamedDestructibles = true;
+        session.DestructibleStreamPending =
+            retirements.Count > retired || candidates.Count > sent;
+
+        if (retired > 0 || sent > 0)
+        {
+            Console.WriteLine(
+                $"[DESTRUCT] {session.Remote} retired {retired}/{retirements.Count}, proxied "
+                    + $"{sent}/{candidates.Count} prop(s), "
+                    + $"{(retirements.Count - retired) + (candidates.Count - sent)} pending; "
+                    + $"{session.SpawnedDestructibles.Count} shootable prop(s) held by client "
+                    + $"({packets.Sum(static packet => packet.Length):N0} bytes)");
+        }
+
+        return packets;
+    }
+
+    /// <summary>
+    /// Applies one accepted projectile report to a simple-NPC prop. Returns false only when the
+    /// guid is not in this subsystem's namespace; a malformed or forged destructible report is
+    /// still handled here and refused here rather than falling through to the player path.
+    /// </summary>
+    public static bool TryProjectileHit(
+        ZoneSession shooter,
+        ulong characterId,
+        uint itemDefinitionId,
+        float fireX,
+        float fireY,
+        float fireZ,
+        out int damage,
+        out bool broke)
+    {
+        damage = 0;
+        broke = false;
+
+        if ((characterId & 0xFFFFFFFF00000000UL) != ProjectileGuidBase)
+        {
+            return false;
+        }
+
+        EnsureLoaded();
+
+        uint objectId = (uint)characterId;
+        Prop prop;
+        int health;
+
+        lock (Gate)
+        {
+            if (!byObjectId!.TryGetValue(objectId, out int index))
+            {
+                Console.WriteLine(
+                    $"[DESTRUCT] {shooter.Remote} hit REFUSED — unknown proxy "
+                        + $"0x{characterId:x16}");
+                return true;
+            }
+
+            prop = props![index];
+
+            if (!prop.CanProxy || !shooter.SpawnedDestructibles.Contains(objectId))
+            {
+                Console.WriteLine(
+                    $"[DESTRUCT] {shooter.Remote} hit REFUSED — {prop.Model} #{objectId} was not "
+                        + "spawned for that client");
+                return true;
+            }
+
+            if (Destroyed.Contains(objectId))
+            {
+                return true;
+            }
+
+            double dx = prop.X - fireX;
+            double dy = prop.Y - fireY;
+            double dz = prop.Z - fireZ;
+            double distance = Math.Sqrt((dx * dx) + (dy * dy) + (dz * dz));
+
+            if (distance > ProjectileStreamRadiusMetres + 25f)
+            {
+                Console.WriteLine(
+                    $"[DESTRUCT] {shooter.Remote} hit REFUSED — {prop.Model} #{objectId} is "
+                        + $"{distance:0.0} m from the shot origin");
+                return true;
+            }
+
+            damage = ZoneCombatWeapons.DamageFor(itemDefinitionId, distance);
+            health = Health.TryGetValue(objectId, out int remaining)
+                ? remaining
+                : prop.MaxHealth;
+            health = Math.Max(0, health - damage);
+
+            if (health > 0)
+            {
+                Health[objectId] = health;
+            }
+            else
+            {
+                Health.Remove(objectId);
+                Destroyed.Add(objectId);
+                DestroyedPackets.Add(
+                    StateChange(prop.ObjectId, EmptyModel, prop.EffectId));
+                broke = true;
+            }
+        }
+
+        if (broke)
+        {
+            BroadcastDestroyed([prop]);
+        }
+        else
+        {
+            byte[] update = SimpleProxyHealth(prop.CharacterId, 100f * health / prop.MaxHealth);
+            int told = 0;
+
+            foreach (ZoneSession viewer in PlayerRegistry.Sessions)
+            {
+                if (!viewer.WorldReleased
+                    || !viewer.SpawnedDestructibles.Contains(prop.ObjectId))
+                {
+                    continue;
+                }
+
+                ZonePacketHandler.PushTo(viewer, [update]);
+                told++;
+            }
+
+            Console.WriteLine(
+                $"[DESTRUCT] projectile damaged {prop.Model} #{prop.ObjectId}: "
+                    + $"-{damage}, {health}/{prop.MaxHealth}, health update to {told} client(s)");
+        }
+
+        return true;
+    }
+
+    /// <summary><c>AddSimpleNpc</c> = 0x92. The 1080 reference layout is unchanged in this
+    /// client's 1087 opcode map; its live destroyables use this compact form specifically.</summary>
+    internal static byte[] SimpleNpc(Prop prop, float healthPercentage)
+    {
+        var w = new PacketWriter(80);
+        w.WriteUInt8(0x92);
+        w.WriteUInt64(prop.CharacterId);
+        w.WriteUInt2b(prop.TransientId);
+        w.WriteUInt8(0);                         // unknownByte1
+        w.WriteVector3(prop.X, prop.Y, prop.Z);
+
+        // ZONE v5 stores yaw in rotation.x. h1emu performs the same x/y swap when it builds a
+        // Destroyable, because AddSimpleNpc's vec3 is ordinary (pitch, yaw, roll).
+        w.WriteVector3(prop.RotationY, prop.RotationX, prop.RotationZ);
+        w.WriteUInt32(0);                        // unknownDword1
+        w.WriteUInt32(0);                        // terrainObjectId — reference leaves it default 0
+        w.WriteUInt32(prop.ModelId);
+        w.WriteVector4(prop.ScaleX, prop.ScaleY, prop.ScaleZ, prop.ScaleW);
+        w.WriteUInt32(0);                        // unknownDword3
+        w.WriteUInt8(0);                         // unknownByte2
+        w.WriteSingle(healthPercentage);
+        return w.ToArray();
+    }
+
+    /// <summary><c>Character.UpdateSimpleProxyHealth</c> = 0f 5f | u64 | f32.</summary>
+    private static byte[] SimpleProxyHealth(ulong characterId, float percentage)
+    {
+        var w = new PacketWriter(16);
+        w.WriteUInt8(0x0f);
+        w.WriteUInt8(0x5f);
+        w.WriteUInt64(characterId);
+        w.WriteSingle(percentage);
+        return w.ToArray();
+    }
+
+    /// <summary>Character.RemovePlayer with the destructible family's break effect.</summary>
+    private static byte[] RemoveProxy(ulong characterId, uint effectId)
+    {
+        var w = new PacketWriter(40);
+        w.WriteUInt8(0x0f);
+        w.WriteUInt8(0x01);
+        w.WriteUInt64(characterId);
+        w.WriteUInt16(1);
+        w.WriteBool(false);
+        w.WriteUInt32(0);
+        w.WriteUInt32(0);
+        w.WriteUInt32(effectId);
+        w.WriteUInt32(0);
+        w.WriteUInt32(0);
+        return w.ToArray();
+    }
+
+    /// <summary>
+    /// Tells every released client about one or more newly broken props. Clients holding a proxy
+    /// receive RemovePlayer with the break effect and a silent DTO final state; clients that had
+    /// only the terrain copy receive the original one-packet DtoStateChange path unchanged.
+    /// </summary>
+    private static int BroadcastDestroyed(IReadOnlyList<Prop> broken)
+    {
+        int told = 0;
+
+        foreach (ZoneSession viewer in PlayerRegistry.Sessions)
+        {
+            if (!viewer.WorldReleased) { continue; }
+
+            var packets = new List<byte[]>(broken.Count * 2);
+
+            foreach (Prop prop in broken)
+            {
+                if (viewer.SpawnedDestructibles.Remove(prop.ObjectId))
+                {
+                    packets.Add(RemoveProxy(prop.CharacterId, prop.EffectId));
+                    packets.Add(StateChange(prop.ObjectId, EmptyModel, effectId: 0));
+                }
+                else
+                {
+                    packets.Add(StateChange(prop.ObjectId, EmptyModel, prop.EffectId));
+                }
+            }
+
+            ZonePacketHandler.PushTo(viewer, packets);
+            viewer.DestructiblesReplayed = DestroyedPackets.Count;
+            told++;
+        }
+
+        Console.WriteLine(
+            $"[DESTRUCT] {broken.Count} prop(s) destroyed -> {told} released client(s): "
+                + string.Join(", ", broken.Select(
+                    static prop => $"{prop.Model} #{prop.ObjectId} fx {prop.EffectId}")));
+
+        return told;
+    }
 
     /// <summary>
     /// The reference's destructible arm of <c>CollisionDamage</c>, whole
@@ -232,6 +668,7 @@ internal static class ZoneDestructibles
 
         List<byte[]> burst = [];
         List<string> broken = [];
+        List<Prop> brokenProps = [];
 
         lock (Gate)
         {
@@ -258,6 +695,7 @@ internal static class ZoneDestructibles
                         DestroyedPackets.Add(packet);
                         burst.Add(packet);
                         broken.Add($"{prop.Model} #{prop.ObjectId} fx {prop.EffectId}");
+                        brokenProps.Add(prop);
                     }
                 }
             }
@@ -265,22 +703,7 @@ internal static class ZoneDestructibles
 
         if (burst.Count == 0) { return 0; }
 
-        int told = 0;
-
-        lock (Gate)
-        {
-            foreach (ZoneSession viewer in PlayerRegistry.Sessions)
-            {
-                // A client that is not in the world yet gets nothing now and everything on its
-                // first catch-up pass — law 6's spirit, and it keeps the two paths from sending
-                // the same DtoStateChange twice.
-                if (!viewer.WorldReleased) { continue; }
-
-                ZonePacketHandler.PushTo(viewer, burst);
-                viewer.DestructiblesReplayed = DestroyedPackets.Count;
-                told++;
-            }
-        }
+        int told = BroadcastDestroyed(brokenProps);
 
         Console.WriteLine(
             $"[DESTRUCT] vehicle 0x{vehicleGuid:x16} broke {burst.Count} prop(s) at "
@@ -308,7 +731,7 @@ internal static class ZoneDestructibles
     /// </summary>
     public static List<byte[]> ReplayFor(ZoneSession session)
     {
-        if (!VehicleDestructibles) { return []; }
+        if (!VehicleDestructibles && !ProjectileDestructibles) { return []; }
 
         lock (Gate)
         {
@@ -326,7 +749,7 @@ internal static class ZoneDestructibles
     /// </summary>
     public static void OnSweep()
     {
-        if (!VehicleDestructibles) { return; }
+        if (!VehicleDestructibles && !ProjectileDestructibles) { return; }
 
         lock (Gate)
         {
@@ -382,6 +805,7 @@ internal static class ZoneDestructibles
         lock (Gate)
         {
             Destroyed.Clear();
+            Health.Clear();
             DestroyedPackets.Clear();
         }
     }
@@ -416,7 +840,10 @@ internal static class ZoneDestructibles
 
         Console.WriteLine(
             $"[DESTRUCT] Z2 destructibles: {Note}. VehicleDestructibles={VehicleDestructibles} "
-                + $"radius {CollisionRadiusMetres} m, at most {MaxPerReport} per collision report, "
+                + $"ProjectileDestructibles={ProjectileDestructibles}, proxy radius "
+                + $"{ProjectileStreamRadiusMetres} m, retire after "
+                + $"{ProjectileDespawnRadiusMetres} m / {ProjectileStreamBudgetPerPass} per pass; "
+                + $"vehicle radius {CollisionRadiusMetres} m, at most {MaxPerReport} per report, "
                 + $"grid {GridSizeMetres} m -> {grid!.Count:N0} occupied bucket(s). A vehicle "
                 + "collision replaces each broken prop's terrain object with " + EmptyModel
                 + " by DtoStateChange (bb 02 00) and plays its own PFX_Damage_* effect.");
@@ -446,6 +873,8 @@ internal static class ZoneDestructibles
 
         public uint EffectId { get; set; }
 
-        public List<float[]> Instances { get; set; } = [];
+        // Object ids routinely exceed float's 24-bit exact integer range. double preserves every
+        // u32 id exactly while also carrying the zone file's single-precision transforms.
+        public List<double[]> Instances { get; set; } = [];
     }
 }

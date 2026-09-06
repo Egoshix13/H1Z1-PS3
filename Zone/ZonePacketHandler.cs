@@ -1923,6 +1923,11 @@ internal sealed class ZonePacketHandler
                 .. ZoneSpeed.OnPositionUpdate(session, update),
                 .. ZoneWorldStream.OnPositionUpdate(session),
 
+                // Static Z2 fences/windows do not produce a hit report. Once the ordinary world
+                // gate has released the client, replace nearby ones with the reference server's
+                // compact shootable proxy. It has its own movement threshold and packet budget.
+                .. ZoneDestructibles.StreamFor(session),
+
                 // ROUND 33 — STAMINA (one line + this comment). 99 of the reference implementation's 123
                 // ResourceEvents in a 50-second match are resource (6,6) for whichever players
                 // are moving, plus a 3-second re-announce for the ones that are not; this server
